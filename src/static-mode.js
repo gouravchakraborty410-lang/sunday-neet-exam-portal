@@ -222,7 +222,9 @@ export async function getStaticExamResponse() {
   };
 }
 
-export async function submitStaticAttempt(rawResponses = {}, autoSubmitted = false) {
+export async function submitStaticAttempt(rawResponses = {}, options = {}) {
+  const autoSubmitted = typeof options === 'boolean' ? options : Boolean(options?.autoSubmitted);
+  const meta = typeof options === 'object' && options ? options : {};
   const paper = await loadStaticPaper(false);
   const time = await getStaticTimePayload(paper.scheduledDate || '');
 
@@ -238,13 +240,26 @@ export async function submitStaticAttempt(rawResponses = {}, autoSubmitted = fal
   }
 
   const graded = gradeAttempt(paper.questions, rawResponses);
+  const submissionType = ['manual', 'time_up', 'violation'].includes(meta.submissionType)
+    ? meta.submissionType
+    : time.phase === 'ended'
+      ? 'time_up'
+      : autoSubmitted
+        ? 'violation'
+        : 'manual';
   const attempt = {
     id: `${paper.examVersion}_${time.windowKey}`,
     examVersion: paper.examVersion,
     examTitle: paper.title,
     windowKey: time.windowKey,
     submittedAt: new Date(time.epochMs).toISOString(),
-    autoSubmitted: time.phase === 'ended' || Boolean(autoSubmitted),
+    autoSubmitted: submissionType !== 'manual' || time.phase === 'ended' || autoSubmitted,
+    submissionType,
+    violationReason: submissionType === 'violation' ? String(meta.violationReason || 'Proctoring rule violation detected.').slice(0, 200) : '',
+    proctoringLog: Array.isArray(meta.proctoringLog) ? meta.proctoringLog.slice(-25) : [],
+    cameraVerified: Boolean(meta.cameraVerified),
+    fullscreenUsed: Boolean(meta.fullscreenUsed),
+    deviceLabel: String(meta.deviceLabel || '').slice(0, 40),
     locked: true,
     ...graded,
   };

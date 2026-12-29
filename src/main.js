@@ -1,14 +1,20 @@
 import './styles.css';
 import { formatIstDateTime, normalizeQuestionsPayload } from '../lib/exam-utils.js';
 import {
-  getStandaloneUrl,
-  isEmbeddedPreview,
-  normalizeLocalhostRedirect,
-  signInWithGoogle,
-  signOutUser,
-  subscribeAuth,
-  subscribeUserAttempts,
-} from './firebase.js';
+  getStaticExamResponse,
+  getStaticTimePayload,
+  submitStaticAttempt,
+} from './static-mode.js';
+
+const STATIC_MODE = import.meta.env.VITE_STATIC_MODE === 'true';
+let fbMod = null;
+async function loadFirebaseModule() {
+  if (STATIC_MODE) return null;
+  if (!fbMod) {
+    fbMod = await import('./firebase.js');
+  }
+  return fbMod;
+}
 import {
   acquireProctorCamera,
   detectDeviceLabel,
@@ -299,13 +305,19 @@ async function getAuthHeaders() {
 
 async function fetchExamPortalData() {
   try {
-    const headers = await getAuthHeaders();
-    const res = await fetch('/api/exam', { headers, cache: 'no-store' });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Failed to load exam portal.');
+    let data;
+    if (STATIC_MODE) {
+      data = await getStaticExamResponse();
+      state.pastAttempts = data.savedAttempts || [];
+    } else {
+      const headers = await getAuthHeaders();
+      const res = await fetch('/api/exam', { headers, cache: 'no-store' });
+      data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to load exam portal.');
+    }
 
     state.exam = data;
-    state.isAdmin = Boolean(data.isAdmin);
+    state.isAdmin = STATIC_MODE ? false : Boolean(data.isAdmin);
     if (!state.isAdmin && state.activeModal === 'admin') {
       state.activeModal = null;
     }
@@ -341,9 +353,14 @@ async function fetchExamPortalData() {
 
 async function syncServerTimeOnly() {
   try {
-    const res = await fetch('/api/time', { cache: 'no-store' });
-    if (!res.ok) return;
-    const nextTime = await res.json();
+    let nextTime;
+    if (STATIC_MODE) {
+      nextTime = await getStaticTimePayload(state.exam?.scheduledDate || '');
+    } else {
+      const res = await fetch('/api/time', { cache: 'no-store' });
+      if (!res.ok) return;
+      nextTime = await res.json();
+    }
     const prevPhase = state.lastSyncedPhase;
     setTimeAnchor(nextTime);
     state.lastSyncedPhase = nextTime.phase;
@@ -379,7 +396,37 @@ async function submitCurrentAttempt({ submissionType = 'manual', autoSubmitted =
   render();
 
   try {
-    if (state.user && state.exam?.persistenceAvailable) {
+    if (STATIC_MODE) {
+      const data = await submitStaticAttempt(state.responses, {
+        autoSubmitted,
+        submissionType,
+        violationReason,
+        proctoringLog: capturedLog,
+        cameraVerified: capturedCameraVerified,
+        fullscreenUsed: capturedFullscreenUsed,
+        deviceLabel: detectDeviceLabel(),
+      });
+      state.activeAttempt = data.attempt;
+      state.pastAttempts = data.savedAttempts || state.pastAttempts;
+      state.selectedReportId = data.attempt.id || 'active';
+      state.reviewPersisted = true;
+      state.violationLock = null;
+      state.error = null;
+      state.activeTab = 'reports';
+      if (data.time) {
+        setTimeAnchor(data.time);
+        state.lastSyncedPhase = data.time.phase;
+      }
+      showToast(
+        submissionType === 'violation'
+          ? `Auto-submitted: ${violationReason}`
+          : submissionType === 'time_up'
+            ? 'Time is up (5:00 PM IST). Exam locked and graded.'
+            : data.alreadySubmitted
+              ? 'Loaded your previously locked attempt.'
+              : 'Test submitted and locked!'
+      );
+    } else if (state.user && state.exam?.persistenceAvailable) {
       const headers = await getAuthHeaders();
       const res = await fetch('/api/attempts/submit', {
         method: 'POST',
@@ -481,8 +528,10 @@ async function submitCurrentAttempt({ submissionType = 'manual', autoSubmitted =
 }
 
 async function handleSignIn() {
+  if (STATIC_MODE) return null;
+  const fb = await loadFirebaseModule();
   state.authAlert = null;
-  const result = await signInWithGoogle();
+  const result = await fb.signInWithGoogle();
   if (result.redirected) return null;
   if (result.error) {
     state.authAlert = { message: result.error, showExternalLink: result.showExternalLink };
@@ -503,8 +552,8 @@ async function handleOpenPreflight() {
     showToast('This exam is locked until Sunday 1:45 PM IST.');
     return;
   }
-  // Require Google Sign-In before entering a proctored test so violation auto-submit always locks to Firestore
-  if (!state.user) {
+  // Require Google Sign-In in server mode so violation auto-submit always locks to Firestore
+  if (!STATIC_MODE && !state.user) {
     state.activeTab = 'account';
     showToast('Sign in with Google first to start the proctored test.');
     render();
@@ -726,9 +775,11 @@ function renderSidebar() {
                    <div style="font-size:11px;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(state.user.email || '')}</div>
                  </div>
                </div>`
-            : `<button type="button" class="btn btn-primary btn-sm" style="width:100%;" data-nav-tab="account">
-                 Sign in with Google
-               </button>`
+            : STATIC_MODE
+                ? `<div style="font-size:12px;color:var(--ink-muted);text-align:center;">Local Attempt History Enabled</div>`
+                : `<button type="button" class="btn btn-primary btn-sm" style="width:100%;" data-nav-tab="account">
+                     Sign in with Google
+                   </button>`
         }
       </div>
     </aside>
@@ -820,7 +871,7 @@ function renderAuthAlert() {
       </div>
       ${
         state.authAlert.showExternalLink
-          ? `<a class="btn btn-secondary btn-sm" href="${esc(getStandaloneUrl())}" target="_blank" rel="noopener noreferrer">Open in Browser</a>`
+          ? `<a class="btn btn-secondary btn-sm" href="${esc(fbMod ? fbMod.getStandaloneUrl() : window.location.href)}" target="_blank" rel="noopener noreferrer">Open in Browser</a>`
           : ''
       }
       <button type="button" class="btn btn-ghost btn-sm" id="btn-dismiss-auth">Dismiss</button>
@@ -846,7 +897,7 @@ function renderHomeView() {
   if (state.activeAttempt && state.activeAttempt.windowKey === state.time.windowKey) {
     ctaHtml = `<button type="button" class="btn btn-primary btn-cta-wide" id="btn-hero-report">View Full Report ${ICONS.arrowRight}</button>`;
   } else if (phase === 'active') {
-    ctaHtml = `<button type="button" class="btn btn-primary btn-cta-wide" id="btn-start-proctored">${state.user ? 'Start Proctored Test' : 'Sign in to Start Test'} ${ICONS.arrowRight}</button>`;
+    ctaHtml = `<button type="button" class="btn btn-primary btn-cta-wide" id="btn-start-proctored">${STATIC_MODE || state.user ? 'Start Proctored Test' : 'Sign in to Start Test'} ${ICONS.arrowRight}</button>`;
   } else if (phase === 'locked') {
     ctaHtml = `<button type="button" class="btn btn-primary btn-cta-wide" disabled>${ICONS.lock} Locked • Sun 1:45 PM IST</button>`;
   } else {
@@ -976,7 +1027,7 @@ function renderHomeView() {
               <div class="progress-fill" style="width:${progressPct}%;"></div>
             </div>
             <div class="metric-sub muted">
-              ${state.user ? `${targetTests - stats.count} left to next milestone` : 'Sign in to sync history'}
+              ${STATIC_MODE || state.user ? `${targetTests - stats.count} left to next milestone` : 'Sign in to sync history'}
             </div>
           </div>
         </div>
@@ -1066,7 +1117,7 @@ function renderAttemptsView() {
       </div>
 
       ${
-        !state.user
+        !STATIC_MODE && !state.user
           ? `<div class="card" style="text-align:center;padding:34px 20px;">
                <div class="list-icon-box primary" style="margin:0 auto 12px;width:54px;height:54px;">${ICONS.lock}</div>
                <h2 style="margin:0 0 6px;font-size:18px;">Sign in to view past results</h2>
@@ -1493,6 +1544,36 @@ function renderSavedBankView() {
 
 function renderAccountView() {
   const stats = computeUserStats();
+  if (STATIC_MODE) {
+    return `
+      ${renderTopGreeting()}
+      <div class="dashboard-stack" style="max-width:640px;margin:0 auto;">
+        <section class="card" style="text-align:center;padding:32px 22px;background:linear-gradient(180deg,#f3f0fd 0%,#fff 45%);border-color:var(--border-lavender);">
+          <div class="brand-row" style="justify-content:center;font-size:22px;margin-bottom:8px;">
+            <span class="brand-check" style="width:28px;height:28px;">${ICONS.checkCircle}</span>
+            <span>NEETFlow</span>
+          </div>
+          <h1 style="margin:6px 0 8px;font-size:22px;font-weight:800;">Student Exam Profile</h1>
+          <p style="margin:0 0 18px;color:var(--ink-secondary);font-size:14px;">
+            Your completed tests, scores, and proctoring reports are saved locally in this browser.
+          </p>
+          <div class="stat-cards-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));text-align:left;">
+            <div class="card metric-card">
+              <div class="metric-label">Tests Completed</div>
+              <div class="metric-value mono">${stats.count}</div>
+            </div>
+            <div class="card metric-card">
+              <div class="metric-label">Average Score</div>
+              <div class="metric-value mono">${stats.count ? `${stats.avgPercent}%` : '—'}</div>
+            </div>
+          </div>
+          <p style="margin:18px 0 0;font-size:12.5px;color:var(--ink-muted);">
+            Exam papers are managed exclusively by the site owner.
+          </p>
+        </section>
+      </div>
+    `;
+  }
   if (!state.user) {
     return `
       ${renderTopGreeting()}
@@ -2066,7 +2147,7 @@ function bindEvents() {
     state.unsubAttempts?.();
     state.unsubAttempts = null;
     teardownProctoring();
-    await signOutUser();
+    if (fbMod) await fbMod.signOutUser();
     state.isAdmin = false;
     state.activeAttempt = null;
     state.activeModal = null;
@@ -2194,27 +2275,36 @@ function bindEvents() {
 }
 
 // Boot
-if (!normalizeLocalhostRedirect()) {
-  if (isEmbeddedPreview()) {
-    // External browser fallback link automatically shown if popup blocked
-  }
-  subscribeAuth((user) => {
-    state.user = user;
+(async () => {
+  if (STATIC_MODE) {
     state.authReady = true;
-    state.unsubAttempts?.();
-    state.unsubAttempts = null;
-    state.pastAttempts = [];
-    if (user) {
-      state.unsubAttempts = subscribeUserAttempts(
-        user.uid,
-        (items) => {
-          state.pastAttempts = items;
-          render();
-        },
-        () => {}
-      );
+    await fetchExamPortalData();
+    startClockTicker();
+    return;
+  }
+  const fb = await loadFirebaseModule();
+  if (!fb.normalizeLocalhostRedirect()) {
+    if (fb.isEmbeddedPreview()) {
+      // External browser fallback link automatically shown if popup blocked
     }
-    fetchExamPortalData();
-  });
-  startClockTicker();
-}
+    fb.subscribeAuth((user) => {
+      state.user = user;
+      state.authReady = true;
+      state.unsubAttempts?.();
+      state.unsubAttempts = null;
+      state.pastAttempts = [];
+      if (user) {
+        state.unsubAttempts = fb.subscribeUserAttempts(
+          user.uid,
+          (items) => {
+            state.pastAttempts = items;
+            render();
+          },
+          () => {}
+        );
+      }
+      fetchExamPortalData();
+    });
+    startClockTicker();
+  }
+})();

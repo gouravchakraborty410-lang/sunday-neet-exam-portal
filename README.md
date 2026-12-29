@@ -1,33 +1,24 @@
-# Sunday NEET Exam Portal
+# NEETFlow — Sunday NEET Proctored Exam Portal
 
-Mobile-friendly single-page NEET exam portal with a strict **Sunday 1:45 PM – 5:00 PM IST** (`Asia/Kolkata`) time window, authoritative network time verification, question palette, NEET marking (`+4` correct, `−1` wrong, `0` skipped), automatic **5:00 PM IST** submission/locking, subject-wise score breakdown, explanations review, and simple `questions.json` swapping.
+Mobile-, tablet-, and laptop-friendly single-page NEET exam portal with:
+- **Strict Sunday 1:45 PM – 5:00 PM IST** (`Asia/Kolkata`) network time lock (device clock changes are ignored)
+- **Anti-Cheat Proctoring**: mandatory front camera check (on-device only, never uploaded), fullscreen lock, copy/paste & shortcut blocking, and **instant auto-submit & lock** on tab switch, app switch, window blur, fullscreen exit, camera disconnect/cover, or split-screen / small window resize (with safe 90° phone/tablet rotation immunity)
+- **NEETFlow Dashboard & Sections**: Home countdown hero card, `AVERAGE SCORE` ring, `TESTS TAKEN` progress bar, **Previous Attempts & Results**, **Full Exam Report** (SVG score trend chart, subject mastery bars, integrity audit log, filterable answer explanations, Print / Save PDF), **Mistake Revision Bank**, and **Google Login / Account**
+- **Owner-Only Admin**: Only the owner (`gouravchakraborty410@gmail.com` on Cloud Run, or the `gouravchakraborty410-lang` repository owner pushing `public/questions.json` on GitHub Pages) can swap question papers
 
-## Live Hosting Modes
+## Live Deployments
 
-This repository supports **two deployment modes** from the same codebase:
+- **GitHub Pages (Auto-deployed from `main`):** https://gouravchakraborty410-lang.github.io/sunday-neet-exam-portal/
+- **Cloud Run (Server-Enforced Lock & Firestore):** https://neet-sunday-mock.cloud.run
 
-1. **GitHub Pages (Static Mode — `.github/workflows/deploy-pages.yml`)**
-   - Builds with `VITE_STATIC_MODE=true npm run build` and deploys automatically on every push to `main`.
-   - Fetches authoritative IST time directly from CORS-enabled HTTPS network time APIs (`cloudflare.com/cdn-cgi/trace`, `timeapi.io`, `aisenseapi.com`) anchored to the browser's monotonic `performance.now()` clock — changing the device clock cannot bypass the lock or extend the timer.
-   - Loads `public/questions.json` (swap this file and push to update the test for everyone).
-   - Saves locked attempts and optional local paper previews in `localStorage`.
-   - *Security note:* Because GitHub Pages serves static files directly to the browser, `questions.json` is technically downloadable by someone inspecting network dev tools. For strict server-side answer hiding where answers never leave the backend during the live exam, use the included Node.js/Cloud Run server (`server.js`).
+## Swapping `questions.json` for Future Sunday Tests (Full 720 Marks = 180 Questions)
 
-2. **Cloud Run / Node.js Server Mode (`server.js`)**
-   - Live deployment: https://neet-sunday-mock.cloud.run
-   - Enforces the IST time window and strips answers/explanations strictly on the server before 5:00 PM IST or submission.
-   - Uses Firebase Auth (Google Sign-In) + Firestore Enterprise (`firestore.rules`) for persistent admin uploads and locked student attempts.
-
-## Swapping `questions.json` for Future Sunday Tests
-
-Replace [`public/questions.json`](./public/questions.json) (and commit/push to `main`) — GitHub Actions automatically rebuilds and redeploys GitHub Pages! You can also preview a new JSON locally via the in-app **Admin** button and download a ready-to-commit copy.
-
-Supported JSON format (also accepts a bare top-level array `[...]`):
+Replace [`public/questions.json`](./public/questions.json) with your **180-question** paper (45 Physics, 45 Chemistry, 90 Biology → automatically shows **720 max marks**, supports up to **300 questions / 1 MB**) and push to `main`. GitHub Actions automatically rebuilds and redeploys GitHub Pages.
 
 ```json
 {
-  "title": "Sunday NEET Mock Test — Set 01",
-  "description": "Physics, Chemistry & Biology full syllabus mock.",
+  "title": "Sunday NEET Full Mock Test #01",
+  "description": "180-question Physics, Chemistry & Biology mock (+4 / -1 / 0).",
   "scheduledDate": "",
   "questions": [
     {
@@ -45,21 +36,28 @@ Supported JSON format (also accepts a bare top-level array `[...]`):
 - Leave `"scheduledDate": ""` for **every Sunday 1:45 PM – 5:00 PM IST**, or set `"YYYY-MM-DD"` to pin to a specific Sunday.
 - `answer` accepts `"A"`–`"F"`, `0`-based `correctIndex`, `1`-based numeric index, or exact option text.
 
-## Local Development & Verification
+## Hosting Modes
+
+1. **GitHub Pages (Static Mode — `.github/workflows/deploy-pages.yml`)**
+   - Uses `cloudflare.com/cdn-cgi/trace`, `timeapi.io`, and `aisenseapi.com` (CORS-enabled HTTPS APIs) anchored to monotonic `performance.now()`.
+   - Stores attempts and proctoring integrity logs in `localStorage`.
+   - Zero public admin controls (`isAdmin: false`).
+   - *Note:* Static files are served directly to the browser, so determined users can inspect `questions.json` via DevTools. Use Cloud Run mode (`server.js`) when strict server-side answer hiding and cross-device Firestore persistence are required.
+
+2. **Cloud Run / Node.js Server Mode (`server.js`)**
+   - Strips answers & explanations server-side while locked or active.
+   - Verifies Google Sign-In ID tokens via Firebase Admin SDK and stores locked attempts in Firestore Enterprise (`firestore.rules`).
+
+## Local Development
 
 ```bash
 npm install
 
-# GitHub Pages static mode preview
+# GitHub Pages static build & preview
 VITE_STATIC_MODE=true npm run build
 npx vite preview --port 4173
 
-# Verify locked / active / 5:00 PM auto-submit timestamps
-VITE_STATIC_MODE=true VITE_TEST_TIME_OVERRIDE_ISO="2027-01-03T13:44:00+05:30" npm run build
-VITE_STATIC_MODE=true VITE_TEST_TIME_OVERRIDE_ISO="2027-01-03T14:30:00+05:30" npm run build
-VITE_STATIC_MODE=true VITE_TEST_TIME_OVERRIDE_ISO="2027-01-03T16:59:15+05:30" npm run build
-
-# Full server mode (with Express + Firestore)
+# Server mode
 npm run build
-TEST_TIME_OVERRIDE_ISO="2027-01-03T14:30:00+05:30" LOCAL_SAMPLE_ONLY=1 npm start
+LOCAL_SAMPLE_ONLY=1 npm start
 ```
