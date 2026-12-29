@@ -410,7 +410,26 @@ app.post('/api/attempts/submit', async (req, res) => {
     }
 
     const graded = gradeAttempt(exam.questions || [], rawResponses);
-    const autoSubmitted = time.phase === 'ended' || Boolean(req.body?.autoSubmitted);
+    const allowedSubTypes = new Set(['manual', 'time_up', 'violation']);
+    const rawSubType = String(req.body?.submissionType || '').trim();
+    const submissionType = allowedSubTypes.has(rawSubType)
+      ? rawSubType
+      : time.phase === 'ended'
+        ? 'time_up'
+        : req.body?.autoSubmitted
+          ? 'violation'
+          : 'manual';
+    const autoSubmitted = submissionType !== 'manual' || time.phase === 'ended' || Boolean(req.body?.autoSubmitted);
+    const violationReason = submissionType === 'violation'
+      ? String(req.body?.violationReason || 'Proctoring rule violation detected.').slice(0, 200)
+      : '';
+    const rawLog = Array.isArray(req.body?.proctoringLog) ? req.body.proctoringLog : [];
+    const proctoringLog = rawLog.slice(-25).map((entry) => ({
+      type: String(entry?.type || 'event').slice(0, 40),
+      label: String(entry?.label || 'Proctoring event').slice(0, 120),
+      timestamp: String(entry?.timestamp || '').slice(0, 40),
+      detail: String(entry?.detail || '').slice(0, 200),
+    }));
     const attemptDoc = {
       ownerId: decoded.uid,
       ownerEmail: String(decoded.email || '').slice(0, 200),
@@ -420,6 +439,12 @@ app.post('/api/attempts/submit', async (req, res) => {
       windowKey: time.windowKey,
       submittedAt: new Date(time.epochMs).toISOString(),
       autoSubmitted,
+      submissionType,
+      violationReason,
+      proctoringLog,
+      cameraVerified: Boolean(req.body?.cameraVerified),
+      fullscreenUsed: Boolean(req.body?.fullscreenUsed),
+      deviceLabel: String(req.body?.deviceLabel || '').slice(0, 40),
       locked: true,
       ...graded,
     };

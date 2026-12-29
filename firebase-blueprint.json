@@ -113,7 +113,34 @@
         },
         "autoSubmitted": {
           "type": "boolean",
-          "description": "Whether the attempt was auto-submitted at 5:00 PM IST"
+          "description": "Whether the attempt was auto-submitted at 5:00 PM IST or by a proctoring violation"
+        },
+        "submissionType": {
+          "type": "string",
+          "description": "manual, time_up, or violation",
+          "maxLength": 20
+        },
+        "violationReason": {
+          "type": "string",
+          "description": "Summary reason if auto-submitted due to leaving exam, split-screen, or camera interruption",
+          "maxLength": 200
+        },
+        "proctoringLog": {
+          "type": "array",
+          "description": "Timestamped client proctoring integrity events (max 25 entries)"
+        },
+        "cameraVerified": {
+          "type": "boolean",
+          "description": "Whether the front camera passed live pre-flight verification"
+        },
+        "fullscreenUsed": {
+          "type": "boolean",
+          "description": "Whether fullscreen lock was active when entering the exam"
+        },
+        "deviceLabel": {
+          "type": "string",
+          "description": "Device category (Mobile Phone, Tablet, Laptop / Desktop)",
+          "maxLength": 40
         },
         "locked": {
           "type": "boolean",
