@@ -848,7 +848,7 @@ function renderHomeView() {
   } else if (phase === 'active') {
     ctaHtml = `<button type="button" class="btn btn-primary btn-cta-wide" id="btn-start-proctored">${state.user ? 'Start Proctored Test' : 'Sign in to Start Test'} ${ICONS.arrowRight}</button>`;
   } else if (phase === 'locked') {
-    ctaHtml = `<button type="button" class="btn btn-primary btn-cta-wide" disabled>${ICONS.lock} Locked Until Sunday 1:45 PM IST</button>`;
+    ctaHtml = `<button type="button" class="btn btn-primary btn-cta-wide" disabled>${ICONS.lock} Locked • Sun 1:45 PM IST</button>`;
   } else {
     ctaHtml = `<button type="button" class="btn btn-secondary btn-cta-wide" data-nav-tab="attempts">View Previous Attempts ${ICONS.arrowRight}</button>`;
   }
