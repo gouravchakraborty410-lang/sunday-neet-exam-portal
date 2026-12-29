@@ -1,0 +1,21 @@
+{
+  "name": "sunday-neet-exam-portal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Mobile-friendly Sunday NEET exam portal with authoritative IST network time locking, subject-wise scoring, review explanations, and admin question uploads.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "node server.js",
+    "check": "node --check server.js && node --check lib/exam-utils.js && node --check src/main.js && node --check src/firebase.js && node --check src/static-mode.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "firebase-admin": "^13.4.0"
+  },
+  "devDependencies": {
+    "firebase": "^11.10.0",
+    "vite": "^6.3.5"
+  }
+}

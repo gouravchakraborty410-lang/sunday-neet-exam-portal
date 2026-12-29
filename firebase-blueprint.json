@@ -1,0 +1,198 @@
+{
+  "entities": {
+    "ExamConfig": {
+      "title": "Exam Configuration",
+      "description": "Server-managed active NEET exam paper containing full questions, correct answer indices, and explanations. Never exposed directly to clients via Firestore SDK.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Display title of the Sunday test",
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "description": "Brief instructions or syllabus coverage",
+          "maxLength": 600
+        },
+        "scheduledDate": {
+          "type": "string",
+          "description": "Optional specific Sunday date (YYYY-MM-DD) in IST, or empty string for every Sunday",
+          "maxLength": 16
+        },
+        "examVersion": {
+          "type": "string",
+          "description": "Unique version key generated when a paper is published",
+          "maxLength": 64
+        },
+        "questionCount": {
+          "type": "number",
+          "description": "Total number of questions in the active exam"
+        },
+        "maxMarks": {
+          "type": "number",
+          "description": "Total possible NEET marks (questionCount * 4)"
+        },
+        "subjects": {
+          "type": "array",
+          "description": "Ordered list of subjects in the paper"
+        },
+        "questions": {
+          "type": "array",
+          "description": "Normalized question objects with id, number, subject, question, options, correctIndex, and explanation"
+        },
+        "isSample": {
+          "type": "boolean",
+          "description": "Whether the built-in sample question paper is currently active"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO UTC timestamp of last update",
+          "maxLength": 40
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "Email of the administrator who uploaded this paper",
+          "maxLength": 200
+        },
+        "updatedByUid": {
+          "type": "string",
+          "description": "UID of the administrator who uploaded this paper",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "title",
+        "examVersion",
+        "questionCount",
+        "maxMarks",
+        "subjects",
+        "questions",
+        "updatedAt"
+      ]
+    },
+    "Attempt": {
+      "title": "Exam Attempt",
+      "description": "Server-graded and permanently locked student attempt for a Sunday exam window, readable only by its owner.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the student",
+          "maxLength": 128
+        },
+        "ownerEmail": {
+          "type": "string",
+          "description": "Verified email of the student",
+          "maxLength": 200
+        },
+        "ownerName": {
+          "type": "string",
+          "description": "Display name of the student",
+          "maxLength": 160
+        },
+        "examVersion": {
+          "type": "string",
+          "description": "Version key of the exam paper taken",
+          "maxLength": 64
+        },
+        "examTitle": {
+          "type": "string",
+          "description": "Title of the exam taken",
+          "maxLength": 160
+        },
+        "windowKey": {
+          "type": "string",
+          "description": "IST Sunday date key (YYYY-MM-DD)",
+          "maxLength": 16
+        },
+        "submittedAt": {
+          "type": "string",
+          "description": "ISO UTC timestamp when the attempt was locked",
+          "maxLength": 40
+        },
+        "autoSubmitted": {
+          "type": "boolean",
+          "description": "Whether the attempt was auto-submitted at 5:00 PM IST"
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "Always true once persisted"
+        },
+        "totalQuestions": {
+          "type": "number",
+          "description": "Total number of questions in the attempt"
+        },
+        "answeredCount": {
+          "type": "number",
+          "description": "Number of answered questions"
+        },
+        "correctCount": {
+          "type": "number",
+          "description": "Number of correct answers (+4 each)"
+        },
+        "wrongCount": {
+          "type": "number",
+          "description": "Number of wrong answers (-1 each)"
+        },
+        "skippedCount": {
+          "type": "number",
+          "description": "Number of unanswered questions (0 each)"
+        },
+        "score": {
+          "type": "number",
+          "description": "Total NEET score"
+        },
+        "maxScore": {
+          "type": "number",
+          "description": "Maximum possible score"
+        },
+        "accuracy": {
+          "type": "number",
+          "description": "Percentage accuracy among attempted questions"
+        },
+        "subjectBreakdown": {
+          "type": "array",
+          "description": "Per-subject counts, score, maxScore, and accuracy"
+        },
+        "responses": {
+          "type": "object",
+          "description": "Map from question ID to selected option index"
+        },
+        "review": {
+          "type": "array",
+          "description": "Per-question review items including user pick, correct answer, marks, and explanation"
+        }
+      },
+      "required": [
+        "ownerId",
+        "examVersion",
+        "examTitle",
+        "windowKey",
+        "submittedAt",
+        "autoSubmitted",
+        "locked",
+        "totalQuestions",
+        "answeredCount",
+        "correctCount",
+        "wrongCount",
+        "skippedCount",
+        "score",
+        "maxScore",
+        "accuracy",
+        "subjectBreakdown",
+        "review"
+      ]
+    }
+  },
+  "firestore": {
+    "/examConfigs/{configId}": {
+      "schema": "ExamConfig",
+      "description": "Server-only active and archived exam configurations containing answer keys and explanations"
+    },
+    "/attempts/{attemptId}": {
+      "schema": "Attempt",
+      "description": "Server-written locked exam attempts readable strictly by their owning user"
+    }
+  }
+}

@@ -1,0 +1,67 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// 1. Collection /examConfigs/{configId} (ID: "active" or "exam-<hash>")
+//    - title: string (required, <= 160)
+//    - description: string (optional, <= 600)
+//    - scheduledDate: string (optional, YYYY-MM-DD or "", <= 16)
+//    - examVersion: string (required, <= 64)
+//    - questionCount: number (required)
+//    - maxMarks: number (required)
+//    - subjects: list (required)
+//    - questions: list (required; includes answer keys and explanations)
+//    - isSample: bool (optional)
+//    - updatedAt: string (required, ISO UTC, <= 40)
+//    - updatedBy: string (optional, <= 200)
+//    - updatedByUid: string (optional, <= 128)
+//
+// 2. Collection /attempts/{attemptId} (ID: "<uid>_<examVersion>_<windowKey>")
+//    - ownerId: string (required, immutable, == student Firebase Auth UID, <= 128)
+//    - ownerEmail: string (optional, <= 200)
+//    - ownerName: string (optional, <= 160)
+//    - examVersion: string (required, <= 64)
+//    - examTitle: string (required, <= 160)
+//    - windowKey: string (required, YYYY-MM-DD IST Sunday date, <= 16)
+//    - submittedAt: string (required, ISO UTC, <= 40)
+//    - autoSubmitted: bool (required)
+//    - locked: bool (required, always true)
+//    - totalQuestions, answeredCount, correctCount, wrongCount, skippedCount: number (required)
+//    - score, maxScore, accuracy: number (required)
+//    - subjectBreakdown: list (required)
+//    - responses: map (optional)
+//    - review: list (required)
+//
+// Access Matrix:
+// - /examConfigs/{configId}:
+//     get/list/create/update/delete: denied to all direct Web SDK clients (server Admin SDK only,
+//     preventing answer-key leaks while the exam is locked or live and restricting uploads to the server-verified admin).
+// - /attempts/{attemptId}:
+//     get/list: authenticated owner only (resource.data.ownerId == request.auth.uid), aligned with
+//               client query where('ownerId', '==', uid) inside onAuthStateChanged.
+//     create/update/delete: denied to all direct Web SDK clients (server Admin SDK grades, locks, and persists attempts).
+// - All other paths: denied by default.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAttemptOwner() {
+      return isAuthenticated() && resource.data.ownerId == request.auth.uid;
+    }
+
+    match /examConfigs/{configId} {
+      allow read, write: if false;
+    }
+
+    match /attempts/{attemptId} {
+      allow get, list: if isAttemptOwner();
+      allow create, update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "title": "Sample Sunday NEET Mock Test",
+  "description": "Placeholder 18-question Physics, Chemistry, and Biology mock test loaded because no questions.json file was attached. Upload your own questions.json anytime from the Admin tab.",
+  "scheduledDate": "",
+  "questions": [
+    {
+      "id": "phy-1",
+      "subject": "Physics",
+      "question": "A particle moves along a straight line such that its displacement is given by s = t³ − 6t² + 3t + 4 metres. Its velocity when acceleration is zero is:",
+      "options": ["3 m/s", "−12 m/s", "42 m/s", "−9 m/s"],
+      "answer": "D",
+      "explanation": "Velocity v = ds/dt = 3t² − 12t + 3 and acceleration a = dv/dt = 6t − 12. Setting a = 0 gives t = 2 s. Substituting t = 2 into v gives 3(4) − 12(2) + 3 = 12 − 24 + 3 = −9 m/s."
+    },
+    {
+      "id": "phy-2",
+      "subject": "Physics",
+      "question": "The dimensions of Planck's constant (h) are identical to the dimensions of:",
+      "options": ["Linear momentum", "Angular momentum", "Force × Time", "Power"],
+      "answer": "B",
+      "explanation": "From E = hν, [h] = [Energy]/[Frequency] = [ML²T⁻²]/[T⁻¹] = [ML²T⁻¹]. Angular momentum L = mvr also has dimensions [ML²T⁻¹]."
+    },
+    {
+      "id": "phy-3",
+      "subject": "Physics",
+      "question": "Two capacitors of capacitance 3 µF and 6 µF are connected in series across a 120 V DC supply. What is the potential difference across the 3 µF capacitor?",
+      "options": ["40 V", "60 V", "80 V", "90 V"],
+      "answer": "C",
+      "explanation": "Equivalent capacitance C_eq = (3 × 6)/(3 + 6) = 2 µF. Charge q = C_eq × V = 2 × 120 = 240 µC. In series, charge is identical, so V₁ = q/C₁ = 240/3 = 80 V."
+    },
+    {
+      "id": "phy-4",
+      "subject": "Physics",
+      "question": "A wire of resistance 16 Ω is bent into the form of a closed circle. The effective resistance between the two ends of any diameter is:",
+      "options": ["16 Ω", "8 Ω", "4 Ω", "2 Ω"],
+      "answer": "C",
+      "explanation": "Each semicircle has half the total length, so resistance = 8 Ω each. Across a diameter, the two semicircles are in parallel: R_eff = (8 × 8)/(8 + 8) = 4 Ω."
+    },
+    {
+      "id": "phy-5",
+      "subject": "Physics",
+      "question": "In Young's double-slit experiment, if the separation between the slits is halved and the distance to the screen is doubled, the fringe width becomes:",
+      "options": ["Unchanged", "Half", "Two times", "Four times"],
+      "answer": "D",
+      "explanation": "Fringe width β = λD/d. With D' = 2D and d' = d/2, β' = λ(2D)/(d/2) = 4(λD/d) = 4β."
+    },
+    {
+      "id": "phy-6",
+      "subject": "Physics",
+      "question": "The work function of a metal surface is 2.2 eV. Light of photon energy 4.0 eV is incident on it. The maximum kinetic energy of emitted photoelectrons is:",
+      "options": ["1.8 eV", "2.2 eV", "4.0 eV", "6.2 eV"],
+      "answer": "A",
+      "explanation": "By Einstein's photoelectric equation, K_max = hν − φ₀ = 4.0 eV − 2.2 eV = 1.8 eV."
+    },
+    {
+      "id": "che-1",
+      "subject": "Chemistry",
+      "question": "Which of the following molecules has a linear geometry according to VSEPR theory?",
+      "options": ["SO₂", "H₂O", "BeCl₂", "O₃"],
+      "answer": "C",
+      "explanation": "In BeCl₂, Be undergoes sp hybridization with 2 bond pairs and 0 lone pairs, giving a linear shape with bond angle 180°. SO₂, H₂O, and O₃ are bent."
+    },
+    {
+      "id": "che-2",
+      "subject": "Chemistry",
+      "question": "The pH of a 0.001 M aqueous solution of HCl at 25 °C is:",
+      "options": ["1", "2", "3", "4"],
+      "answer": "C",
+      "explanation": "HCl is a strong monoprotic acid and dissociates completely, so [H⁺] = 10⁻³ M. Therefore, pH = −log₁₀(10⁻³) = 3."
+    },
+    {
+      "id": "che-3",
+      "subject": "Chemistry",
+      "question": "Which of the following has the highest first ionization enthalpy?",
+      "options": ["Boron (B)", "Carbon (C)", "Nitrogen (N)", "Oxygen (O)"],
+      "answer": "C",
+      "explanation": "Nitrogen has a half-filled stable 2p³ electronic configuration (1s² 2s² 2p³), making it harder to remove an electron than from oxygen (2p⁴), carbon (2p²), or boron (2p¹)."
+    },
+    {
+      "id": "che-4",
+      "subject": "Chemistry",
+      "question": "For a first-order reaction, the half-life (t₁/₂) is:",
+      "options": ["Directly proportional to initial concentration", "Inversely proportional to initial concentration", "Independent of initial concentration", "Proportional to the square of initial concentration"],
+      "answer": "C",
+      "explanation": "For a first-order reaction, t₁/₂ = ln(2)/k ≈ 0.693/k, which depends only on the rate constant k and is independent of initial reactant concentration [A]₀."
+    },
+    {
+      "id": "che-5",
+      "subject": "Chemistry",
+      "question": "The IUPAC name of CH₃–CH=CH–CHO is:",
+      "options": ["But-2-enal", "But-2-en-4-al", "But-3-enal", "2-Methylpropenal"],
+      "answer": "A",
+      "explanation": "The principal functional group is the aldehyde (–CHO), assigned carbon 1. The double bond starts at carbon 2 in the 4-carbon chain, so the IUPAC name is But-2-enal."
+    },
+    {
+      "id": "che-6",
+      "subject": "Chemistry",
+      "question": "Which reagent distinguishes between primary, secondary, and tertiary alcohols rapidly at room temperature?",
+      "options": ["Tollens' reagent", "Lucas reagent (conc. HCl + anhydrous ZnCl₂)", "Fehling's solution", "Bayer's reagent"],
+      "answer": "B",
+      "explanation": "Lucas reagent forms insoluble alkyl chlorides with turbidity immediately for 3° alcohols, within 5–10 minutes for 2° alcohols, and only on heating for 1° alcohols."
+    },
+    {
+      "id": "bio-1",
+      "subject": "Biology",
+      "question": "Which organelle is directly involved in the synthesis of ATP via oxidative phosphorylation in eukaryotic cells?",
+      "options": ["Golgi apparatus", "Mitochondrion", "Lysosome", "Smooth endoplasmic reticulum"],
+      "answer": "B",
+      "explanation": "Oxidative phosphorylation and the electron transport chain occur along the inner mitochondrial membrane, producing the majority of cellular ATP via ATP synthase."
+    },
+    {
+      "id": "bio-2",
+      "subject": "Biology",
+      "question": "During the cell cycle, DNA replication takes place strictly during which phase?",
+      "options": ["G₁ phase", "S phase", "G₂ phase", "M phase"],
+      "answer": "B",
+      "explanation": "In the Synthesis (S) phase of interphase, DNA content doubles from 2C to 4C while chromosome number remains unchanged."
+    },
+    {
+      "id": "bio-3",
+      "subject": "Biology",
+      "question": "The enzyme responsible for carbon fixation in the Calvin cycle (C₃ pathway) is:",
+      "options": ["PEP carboxylase", "RuBisCO", "Hexokinase", "Catalase"],
+      "answer": "B",
+      "explanation": "Ribulose-1,5-bisphosphate carboxylase/oxygenase (RuBisCO) catalyzes the carboxylation of RuBP into two molecules of 3-phosphoglyceric acid (3-PGA)."
+    },
+    {
+      "id": "bio-4",
+      "subject": "Biology",
+      "question": "Which hormone secreted by the anterior pituitary stimulates milk production in mammary glands?",
+      "options": ["Oxytocin", "Prolactin", "Vasopressin", "Relaxin"],
+      "answer": "B",
+      "explanation": "Prolactin (anterior pituitary) stimulates milk synthesis, whereas oxytocin (posterior pituitary) triggers milk ejection (let-down reflex)."
+    },
+    {
+      "id": "bio-5",
+      "subject": "Biology",
+      "question": "Which blood group is classically called the 'universal recipient' due to the absence of anti-A and anti-B antibodies in plasma?",
+      "options": ["O negative", "AB positive", "A positive", "B negative"],
+      "answer": "B",
+      "explanation": "Individuals with AB positive blood possess A, B, and Rh antigens on RBCs and lack anti-A, anti-B, and anti-Rh antibodies in their plasma."
+    },
+    {
+      "id": "bio-6",
+      "subject": "Biology",
+      "question": "In Mendel's dihybrid cross between round-yellow (RRYY) and wrinkled-green (rryy) pea plants, what is the phenotypic ratio in the F₂ generation?",
+      "options": ["3 : 1", "1 : 2 : 1", "9 : 3 : 3 : 1", "9 : 7"],
+      "answer": "C",
+      "explanation": "Independent assortment of two unlinked dominant-recessive traits produces the classic F₂ phenotypic ratio of 9 round-yellow : 3 round-green : 3 wrinkled-yellow : 1 wrinkled-green."
+    }
+  ]
+}
