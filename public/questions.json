@@ -1,151 +1,2527 @@
 {
-  "title": "Sample Sunday NEET Mock Test",
-  "description": "Placeholder 18-question Physics, Chemistry, and Biology mock test loaded because no questions.json file was attached. Upload your own questions.json anytime from the Admin tab.",
-  "scheduledDate": "",
+  "title": "Sunday NEET Full Mock Test — 3 Jan 2027",
+  "description": "180-question full NEET mock (Physics 45, Chemistry 45, Botany 45, Zoology 45) · +4 correct, −1 wrong, 0 skipped.",
+  "scheduledDate": "2027-01-03",
   "questions": [
     {
-      "id": "phy-1",
+      "id": 1,
       "subject": "Physics",
-      "question": "A particle moves along a straight line such that its displacement is given by s = t³ − 6t² + 3t + 4 metres. Its velocity when acceleration is zero is:",
-      "options": ["3 m/s", "−12 m/s", "42 m/s", "−9 m/s"],
-      "answer": "D",
-      "explanation": "Velocity v = ds/dt = 3t² − 12t + 3 and acceleration a = dv/dt = 6t − 12. Setting a = 0 gives t = 2 s. Substituting t = 2 into v gives 3(4) − 12(2) + 3 = 12 − 24 + 3 = −9 m/s."
+      "topic": "Mechanical Properties of Solids",
+      "question": "On a stress-strain curve for a ductile metal wire, Hooke's law is strictly obeyed up to which point?",
+      "options": [
+        "Proportional limit",
+        "Yield point",
+        "Ultimate tensile strength",
+        "Fracture point"
+      ],
+      "correct_index": 0,
+      "explanation": "Hooke's law states that stress is directly proportional to strain, which holds strictly up to the proportional limit where the curve is linear."
     },
     {
-      "id": "phy-2",
+      "id": 2,
       "subject": "Physics",
-      "question": "The dimensions of Planck's constant (h) are identical to the dimensions of:",
-      "options": ["Linear momentum", "Angular momentum", "Force × Time", "Power"],
-      "answer": "B",
-      "explanation": "From E = hν, [h] = [Energy]/[Frequency] = [ML²T⁻²]/[T⁻¹] = [ML²T⁻¹]. Angular momentum L = mvr also has dimensions [ML²T⁻¹]."
+      "topic": "Mechanical Properties of Solids",
+      "question": "A steel wire of length 2 m and cross-sectional area 1 mm² is stretched by 2 mm under a tensile force of 200 N. What is the Young's modulus of the steel?",
+      "options": [
+        "1 × 10¹¹ N/m²",
+        "2 × 10¹¹ N/m²",
+        "4 × 10¹¹ N/m²",
+        "2 × 10¹⁰ N/m²"
+      ],
+      "correct_index": 1,
+      "explanation": "Y = (F·L)/(A·ΔL) = (200 × 2)/(10⁻⁶ × 2×10⁻³) = 2 × 10¹¹ N/m²."
     },
     {
-      "id": "phy-3",
+      "id": 3,
       "subject": "Physics",
-      "question": "Two capacitors of capacitance 3 µF and 6 µF are connected in series across a 120 V DC supply. What is the potential difference across the 3 µF capacitor?",
-      "options": ["40 V", "60 V", "80 V", "90 V"],
-      "answer": "C",
-      "explanation": "Equivalent capacitance C_eq = (3 × 6)/(3 + 6) = 2 µF. Charge q = C_eq × V = 2 × 120 = 240 µC. In series, charge is identical, so V₁ = q/C₁ = 240/3 = 80 V."
+      "topic": "Mechanical Properties of Solids",
+      "question": "A uniform metal wire of Young's modulus Y is cut into two equal halves. What is the Young's modulus of each half?",
+      "options": [
+        "Y/2",
+        "Y",
+        "2Y",
+        "Y/4"
+      ],
+      "correct_index": 1,
+      "explanation": "Young's modulus is an intrinsic property of the material and does not depend on the dimensions of the wire."
     },
     {
-      "id": "phy-4",
+      "id": 4,
       "subject": "Physics",
-      "question": "A wire of resistance 16 Ω is bent into the form of a closed circle. The effective resistance between the two ends of any diameter is:",
-      "options": ["16 Ω", "8 Ω", "4 Ω", "2 Ω"],
-      "answer": "C",
-      "explanation": "Each semicircle has half the total length, so resistance = 8 Ω each. Across a diameter, the two semicircles are in parallel: R_eff = (8 × 8)/(8 + 8) = 4 Ω."
+      "topic": "Mechanical Properties of Solids",
+      "question": "A wire of length L and radius r elongates by ΔL under a load F. Another wire of the same material has length L/2 and radius 2r. What is its elongation under the same load F?",
+      "options": [
+        "ΔL/2",
+        "ΔL/4",
+        "ΔL/8",
+        "2ΔL"
+      ],
+      "correct_index": 2,
+      "explanation": "ΔL = FL/(πr²Y). Replacing L by L/2 and r by 2r gives ΔL' = (1/2)/(4) ΔL = ΔL/8."
     },
     {
-      "id": "phy-5",
+      "id": 5,
       "subject": "Physics",
-      "question": "In Young's double-slit experiment, if the separation between the slits is halved and the distance to the screen is doubled, the fringe width becomes:",
-      "options": ["Unchanged", "Half", "Two times", "Four times"],
-      "answer": "D",
-      "explanation": "Fringe width β = λD/d. With D' = 2D and d' = d/2, β' = λ(2D)/(d/2) = 4(λD/d) = 4β."
+      "topic": "Mechanical Properties of Solids",
+      "question": "A metal wire (Y = 2 × 10¹¹ N/m²) is subjected to a longitudinal stress of 2 × 10⁸ N/m². What is the elastic potential energy stored per unit volume?",
+      "options": [
+        "1 × 10⁵ J/m³",
+        "2 × 10⁵ J/m³",
+        "4 × 10⁵ J/m³",
+        "1 × 10⁴ J/m³"
+      ],
+      "correct_index": 0,
+      "explanation": "Energy density u = (Stress)² / (2Y) = (4 × 10¹⁶) / (4 × 10¹¹) = 10⁵ J/m³."
     },
     {
-      "id": "phy-6",
+      "id": 6,
       "subject": "Physics",
-      "question": "The work function of a metal surface is 2.2 eV. Light of photon energy 4.0 eV is incident on it. The maximum kinetic energy of emitted photoelectrons is:",
-      "options": ["1.8 eV", "2.2 eV", "4.0 eV", "6.2 eV"],
-      "answer": "A",
-      "explanation": "By Einstein's photoelectric equation, K_max = hν − φ₀ = 4.0 eV − 2.2 eV = 1.8 eV."
+      "topic": "Mechanical Properties of Solids",
+      "question": "The breaking force for a uniform wire of radius r is F. What is the breaking force for a wire of the same material with radius r/2 and twice the length?",
+      "options": [
+        "F/2",
+        "F/4",
+        "F/8",
+        "2F"
+      ],
+      "correct_index": 1,
+      "explanation": "Breaking force = Breaking stress × Area ∝ r², independent of length. Halving r reduces area and breaking force to F/4."
     },
     {
-      "id": "che-1",
+      "id": 7,
+      "subject": "Physics",
+      "topic": "Mechanical Properties of Solids",
+      "question": "A uniform wire of length L, density ρ, and Young's modulus Y hangs vertically from a rigid support. The elongation produced in the wire due to its own weight is:",
+      "options": [
+        "ρgL² / Y",
+        "ρgL² / (2Y)",
+        "2ρgL² / Y",
+        "ρgL / (2Y)"
+      ],
+      "correct_index": 1,
+      "explanation": "The average tension along the wire is Mg/2 = ρALg/2, so ΔL = (Mg/2)L/(AY) = ρgL²/(2Y)."
+    },
+    {
+      "id": 8,
+      "subject": "Physics",
+      "topic": "Mechanical Properties of Solids",
+      "question": "A metal has a breaking stress of 8 × 10⁸ N/m² and density 8 × 10³ kg/m³. Taking g = 10 m/s², what is the maximum length of a wire that can hang vertically without breaking under its own weight?",
+      "options": [
+        "1 km",
+        "5 km",
+        "10 km",
+        "20 km"
+      ],
+      "correct_index": 2,
+      "explanation": "Maximum stress at the top = ρgL_max = 8 × 10⁸ ⇒ L_max = (8 × 10⁸)/(8 × 10³ × 10) = 10⁴ m = 10 km."
+    },
+    {
+      "id": 9,
+      "subject": "Physics",
+      "topic": "Mechanical Properties of Solids",
+      "question": "A solid sphere of bulk modulus 2 × 10⁹ Pa is subjected to a uniform pressure increase of 10⁷ Pa. What is the percentage decrease in its volume?",
+      "options": [
+        "0.05%",
+        "0.5%",
+        "1.0%",
+        "2.0%"
+      ],
+      "correct_index": 1,
+      "explanation": "|ΔV/V| = ΔP/B = 10⁷ / (2 × 10⁹) = 0.005, which equals 0.5%."
+    },
+    {
+      "id": 10,
+      "subject": "Physics",
+      "topic": "Mechanical Properties of Solids",
+      "question": "Which elastic modulus is zero for ideal fluids (liquids and gases)?",
+      "options": [
+        "Bulk modulus",
+        "Shear modulus",
+        "Compressibility",
+        "None of these"
+      ],
+      "correct_index": 1,
+      "explanation": "Ideal fluids cannot sustain tangential (shearing) stress in equilibrium, so their shear modulus (modulus of rigidity) is zero."
+    },
+    {
+      "id": 11,
+      "subject": "Physics",
+      "topic": "Mechanical Properties of Solids",
+      "question": "A tangential force of 10⁵ N is applied to the top face of a cube of side 10 cm whose bottom face is fixed. If the top face shifts laterally by 0.5 mm, what is the shear modulus of the cube?",
+      "options": [
+        "2 × 10⁹ N/m²",
+        "2 × 10¹⁰ N/m²",
+        "5 × 10⁹ N/m²",
+        "1 × 10⁹ N/m²"
+      ],
+      "correct_index": 0,
+      "explanation": "G = (F/A)/(Δx/L) = (10⁵ / 10⁻²) / (5×10⁻⁴ / 0.1) = 10⁷ / (5×10⁻³) = 2 × 10⁹ N/m²."
+    },
+    {
+      "id": 12,
+      "subject": "Physics",
+      "topic": "Mechanical Properties of Solids",
+      "question": "What is the theoretical range of Poisson's ratio (σ) for a homogeneous, isotropic elastic solid?",
+      "options": [
+        "0 < σ < 1",
+        "-1 < σ < 0.5",
+        "-0.5 < σ < 0.5",
+        "0 < σ < 0.5"
+      ],
+      "correct_index": 1,
+      "explanation": "From Y = 3B(1 - 2σ) = 2G(1 + σ) with Y, B, G > 0, the theoretical range of σ is -1 < σ < 0.5."
+    },
+    {
+      "id": 13,
+      "subject": "Physics",
+      "topic": "Mechanical Properties of Solids",
+      "question": "When a wire is stretched longitudinally, its volume remains completely unchanged. What is the Poisson's ratio of the wire's material?",
+      "options": [
+        "0.25",
+        "0.33",
+        "0.5",
+        "1.0"
+      ],
+      "correct_index": 2,
+      "explanation": "Volumetric strain ΔV/V = (1 - 2σ)(ΔL/L). For ΔV = 0, 1 - 2σ = 0 ⇒ σ = 0.5."
+    },
+    {
+      "id": 14,
+      "subject": "Physics",
+      "topic": "Mechanical Properties of Solids",
+      "question": "For an isotropic material, if Young's modulus Y is related to shear modulus G by Y = 2.6 G, what is its Poisson's ratio?",
+      "options": [
+        "0.2",
+        "0.25",
+        "0.3",
+        "0.4"
+      ],
+      "correct_index": 2,
+      "explanation": "Using Y = 2G(1 + σ): 2.6 G = 2G(1 + σ) ⇒ 1 + σ = 1.3 ⇒ σ = 0.3."
+    },
+    {
+      "id": 15,
+      "subject": "Physics",
+      "topic": "Mechanical Properties of Solids",
+      "question": "Two wires A and B of the same material have lengths L and 2L and radii r and 2r respectively. Joined end-to-end and stretched by a load F, the ratio of elongation of wire A to wire B is:",
+      "options": [
+        "1 : 2",
+        "2 : 1",
+        "1 : 4",
+        "4 : 1"
+      ],
+      "correct_index": 1,
+      "explanation": "ΔL ∝ L/r². Thus ΔL_A / ΔL_B = (L/r²) / (2L/(4r²)) = 2 : 1."
+    },
+    {
+      "id": 16,
+      "subject": "Physics",
+      "topic": "Mechanical Properties of Solids",
+      "question": "A block of mass M is suspended gently from a vertical wire, causing an equilibrium extension x. How much heat is dissipated during this process?",
+      "options": [
+        "Zero",
+        "Mgx",
+        "1/2 Mgx",
+        "1/4 Mgx"
+      ],
+      "correct_index": 2,
+      "explanation": "Loss in gravitational PE = Mgx; elastic PE stored = (1/2)Mgx. The remaining (1/2)Mgx is dissipated as heat."
+    },
+    {
+      "id": 17,
+      "subject": "Physics",
+      "topic": "Mechanical Properties of Solids",
+      "question": "A metal rod of length L, area A, Young's modulus Y, and coefficient of linear expansion α is rigidly clamped at both ends. If its temperature rises by ΔT, the thermal stress developed depends on:",
+      "options": [
+        "L, Y, α, ΔT",
+        "A, Y, α, ΔT",
+        "Y, α, ΔT only",
+        "L, A, α, ΔT"
+      ],
+      "correct_index": 2,
+      "explanation": "Thermal stress = Y α ΔT, which is independent of both length L and cross-sectional area A."
+    },
+    {
+      "id": 18,
+      "subject": "Physics",
+      "topic": "Mechanical Properties of Solids",
+      "question": "Steel is considered more elastic than rubber because:",
+      "options": [
+        "Rubber stretches more easily under a small load",
+        "For the same applied stress, steel produces a smaller strain than rubber",
+        "Steel has a smaller Young's modulus than rubber",
+        "Steel has a larger plastic region than rubber"
+      ],
+      "correct_index": 1,
+      "explanation": "Elasticity is measured by the elastic modulus (Stress/Strain). Steel resists deformation more strongly, giving smaller strain for the same stress."
+    },
+    {
+      "id": 19,
+      "subject": "Physics",
+      "topic": "Mechanical Properties of Solids",
+      "question": "Which statement best describes the stress-strain curve of an elastomer such as human aorta tissue?",
+      "options": [
+        "It obeys Hooke's law over the entire range up to fracture",
+        "It has no well-defined plastic region and can undergo large elastic strains",
+        "It breaks immediately after the proportional limit with tiny strain",
+        "Its Young's modulus is higher than that of steel"
+      ],
+      "correct_index": 1,
+      "explanation": "Elastomers like rubber and aorta tissue do not obey Hooke's law over most of the range, lack a plastic region, and return to original shape after large strains."
+    },
+    {
+      "id": 20,
+      "subject": "Physics",
+      "topic": "Mechanical Properties of Solids",
+      "question": "On a stress-strain diagram, a material whose fracture point lies very close to its ultimate tensile strength is classified as:",
+      "options": [
+        "Ductile",
+        "Malleable",
+        "Brittle",
+        "Elastomer"
+      ],
+      "correct_index": 2,
+      "explanation": "Brittle materials undergo very little plastic deformation before breaking, so the fracture point is close to the ultimate strength."
+    },
+    {
+      "id": 21,
+      "subject": "Physics",
+      "topic": "Mechanical Properties of Solids",
+      "question": "For a rectangular beam of length L, breadth b, and depth d supported at its ends and loaded at the center with weight W, the depression δ at the center is proportional to:",
+      "options": [
+        "L³ / (b³ d)",
+        "L³ / (b d³)",
+        "L² / (b d³)",
+        "L³ / (b d²)"
+      ],
+      "correct_index": 1,
+      "explanation": "Center depression δ = WL³ / (4Y b d³), so δ ∝ L³ / (b d³)."
+    },
+    {
+      "id": 22,
+      "subject": "Physics",
+      "topic": "Mechanical Properties of Solids",
+      "question": "Two wires of equal cross-sectional area A and equal length L, having Young's moduli Y₁ and Y₂, are joined in series. What is the effective Young's modulus of the composite wire?",
+      "options": [
+        "(Y₁ + Y₂)/2",
+        "2Y₁Y₂ / (Y₁ + Y₂)",
+        "Y₁Y₂ / (Y₁ + Y₂)",
+        "√(Y₁Y₂)"
+      ],
+      "correct_index": 1,
+      "explanation": "Total extension ΔL = (FL/A)(1/Y₁ + 1/Y₂) = F(2L)/(A Y_eff) ⇒ 2/Y_eff = 1/Y₁ + 1/Y₂ ⇒ Y_eff = 2Y₁Y₂/(Y₁ + Y₂)."
+    },
+    {
+      "id": 23,
+      "subject": "Physics",
+      "topic": "Thermodynamics",
+      "question": "The Zeroth Law of Thermodynamics directly leads to the definition of which physical quantity?",
+      "options": [
+        "Internal energy",
+        "Entropy",
+        "Temperature",
+        "Heat"
+      ],
+      "correct_index": 2,
+      "explanation": "The Zeroth Law defines thermal equilibrium and establishes temperature as the property shared by systems in thermal equilibrium."
+    },
+    {
+      "id": 24,
+      "subject": "Physics",
+      "topic": "Thermodynamics",
+      "question": "The First Law of Thermodynamics (ΔQ = ΔU + ΔW) is essentially a statement of conservation of:",
+      "options": [
+        "Momentum",
+        "Mass",
+        "Energy",
+        "Angular momentum"
+      ],
+      "correct_index": 2,
+      "explanation": "The First Law expresses energy conservation for thermodynamic systems: heat supplied equals increase in internal energy plus work done."
+    },
+    {
+      "id": 25,
+      "subject": "Physics",
+      "topic": "Thermodynamics",
+      "question": "A gas absorbs 500 J of heat from its surroundings and simultaneously performs 300 J of work on a piston. What is the change in its internal energy?",
+      "options": [
+        "+800 J",
+        "+200 J",
+        "-200 J",
+        "-800 J"
+      ],
+      "correct_index": 1,
+      "explanation": "By the First Law, ΔU = ΔQ - ΔW = 500 J - 300 J = +200 J."
+    },
+    {
+      "id": 26,
+      "subject": "Physics",
+      "topic": "Thermodynamics",
+      "question": "Which of the following is a state function of a thermodynamic system?",
+      "options": [
+        "Heat (Q)",
+        "Work (W)",
+        "Internal energy (U)",
+        "Both Q and W"
+      ],
+      "correct_index": 2,
+      "explanation": "Internal energy U depends only on the current state of the system, whereas Q and W depend on the path taken."
+    },
+    {
+      "id": 27,
+      "subject": "Physics",
+      "topic": "Thermodynamics",
+      "question": "An ideal gas undergoes a closed clockwise cyclic process on a P-V diagram (P on vertical axis, V on horizontal axis). Which statement is true for one complete cycle?",
+      "options": [
+        "ΔU > 0 and net work is done on the gas",
+        "ΔU = 0 and net heat is absorbed by the gas",
+        "ΔU = 0 and net heat is rejected by the gas",
+        "ΔU < 0 and net work is done by the gas"
+      ],
+      "correct_index": 1,
+      "explanation": "In a complete cycle, ΔU = 0. A clockwise loop on a P-V diagram means positive work done by the gas, so ΔQ = ΔW > 0 (net heat absorbed)."
+    },
+    {
+      "id": 28,
+      "subject": "Physics",
+      "topic": "Thermodynamics",
+      "question": "One mole of an ideal gas expands isothermally at temperature T from volume V to 2V. How much heat is absorbed by the gas?",
+      "options": [
+        "RT",
+        "RT ln 2",
+        "2RT",
+        "Zero"
+      ],
+      "correct_index": 1,
+      "explanation": "For an isothermal process of an ideal gas, ΔU = 0, so Q = W = nRT ln(V₂/V₁) = RT ln 2."
+    },
+    {
+      "id": 29,
+      "subject": "Physics",
+      "topic": "Thermodynamics",
+      "question": "For an ideal gas at pressure P, what is the ratio of its adiabatic bulk modulus to its isothermal bulk modulus?",
+      "options": [
+        "1/γ",
+        "γ",
+        "γ - 1",
+        "γ²"
+      ],
+      "correct_index": 1,
+      "explanation": "Isothermal bulk modulus B_iso = P and adiabatic bulk modulus B_adi = γP, so their ratio is γ."
+    },
+    {
+      "id": 30,
+      "subject": "Physics",
+      "topic": "Thermodynamics",
+      "question": "At the point of intersection of an isothermal curve and an adiabatic curve on a P-V diagram, how do their slopes compare?",
+      "options": [
+        "Both have the same slope",
+        "The isothermal curve is steeper by a factor of γ",
+        "The adiabatic curve is steeper by a factor of γ",
+        "The adiabatic curve is steeper by a factor of (γ - 1)"
+      ],
+      "correct_index": 2,
+      "explanation": "(dP/dV)_adi = -γ(P/V) = γ × (dP/dV)_iso, so the adiabatic curve is steeper by a factor of γ."
+    },
+    {
+      "id": 31,
+      "subject": "Physics",
+      "topic": "Thermodynamics",
+      "question": "In an isochoric process on an ideal gas, which of the following statements is correct?",
+      "options": [
+        "ΔU = 0 and ΔQ = ΔW",
+        "Work done is zero and ΔQ = ΔU",
+        "Pressure remains constant",
+        "Heat exchange is zero"
+      ],
+      "correct_index": 1,
+      "explanation": "In an isochoric process, volume is constant (ΔV = 0), so W = 0 and by the First Law ΔQ = ΔU."
+    },
+    {
+      "id": 32,
+      "subject": "Physics",
+      "topic": "Thermodynamics",
+      "question": "A monatomic ideal gas is heated at constant pressure. What fraction of the heat supplied is converted into external work?",
+      "options": [
+        "20%",
+        "40%",
+        "60%",
+        "50%"
+      ],
+      "correct_index": 1,
+      "explanation": "At constant pressure, W/Q = (nRΔT)/(nC_pΔT) = R / (5R/2) = 2/5 = 40%."
+    },
+    {
+      "id": 33,
+      "subject": "Physics",
+      "topic": "Thermodynamics",
+      "question": "When a rigid diatomic ideal gas is heated at constant pressure, what is the ratio ΔQ : ΔU : ΔW?",
+      "options": [
+        "5 : 3 : 2",
+        "7 : 5 : 2",
+        "7 : 2 : 5",
+        "5 : 2 : 3"
+      ],
+      "correct_index": 1,
+      "explanation": "For a rigid diatomic gas, C_p = 7R/2, C_v = 5R/2, and R = 2R/2, so ΔQ : ΔU : ΔW = C_p : C_v : R = 7 : 5 : 2."
+    },
+    {
+      "id": 34,
+      "subject": "Physics",
+      "topic": "Thermodynamics",
+      "question": "During a reversible adiabatic expansion of an ideal gas, what happens to its temperature and internal energy?",
+      "options": [
+        "Both increase",
+        "Both decrease",
+        "Temperature decreases while internal energy remains constant",
+        "Both remain constant"
+      ],
+      "correct_index": 1,
+      "explanation": "In adiabatic expansion (Q = 0, W > 0), ΔU = -W < 0, so both internal energy and temperature decrease."
+    },
+    {
+      "id": 35,
+      "subject": "Physics",
+      "topic": "Thermodynamics",
+      "question": "A monatomic ideal gas (γ = 5/3) initially at 300 K is compressed adiabatically to 1/8th of its original volume. What is its final temperature?",
+      "options": [
+        "600 K",
+        "900 K",
+        "1200 K",
+        "2400 K"
+      ],
+      "correct_index": 2,
+      "explanation": "T₂ = T₁(V₁/V₂)^(γ-1) = 300 × (8)^(2/3) = 300 × 4 = 1200 K."
+    },
+    {
+      "id": 36,
+      "subject": "Physics",
+      "topic": "Thermodynamics",
+      "question": "One mole of a monatomic ideal gas expands adiabatically so that its temperature drops from 400 K to 300 K. What is the work done by the gas?",
+      "options": [
+        "100 R",
+        "150 R",
+        "250 R",
+        "300 R"
+      ],
+      "correct_index": 1,
+      "explanation": "For adiabatic process, W = -ΔU = -nC_v(T₂ - T₁) = 1 × (3R/2) × (400 - 300) = 150 R."
+    },
+    {
+      "id": 37,
+      "subject": "Physics",
+      "topic": "Thermodynamics",
+      "question": "An ideal gas undergoes free expansion into an evacuated chamber inside a thermally insulated container. Which set of conditions holds true?",
+      "options": [
+        "Q = 0, W > 0, ΔU < 0, ΔT < 0",
+        "Q = 0, W = 0, ΔU = 0, ΔT = 0",
+        "Q > 0, W = 0, ΔU > 0, ΔT > 0",
+        "Q = 0, W < 0, ΔU > 0, ΔT > 0"
+      ],
+      "correct_index": 1,
+      "explanation": "Insulated walls mean Q = 0; expansion against vacuum means W = 0; thus ΔU = 0 and for an ideal gas ΔT = 0."
+    },
+    {
+      "id": 38,
+      "subject": "Physics",
+      "topic": "Thermodynamics",
+      "question": "An ideal gas has an adiabatic index γ = 1.4. What is its molar heat capacity at constant volume, C_v?",
+      "options": [
+        "1.5 R",
+        "2.0 R",
+        "2.5 R",
+        "3.5 R"
+      ],
+      "correct_index": 2,
+      "explanation": "C_v = R / (γ - 1) = R / (1.4 - 1) = R / 0.4 = 2.5 R."
+    },
+    {
+      "id": 39,
+      "subject": "Physics",
+      "topic": "Thermodynamics",
+      "question": "A monatomic ideal gas undergoes a polytropic process described by PV² = constant. What is its molar heat capacity in this process?",
+      "options": [
+        "R/2",
+        "3R/2",
+        "5R/2",
+        "R"
+      ],
+      "correct_index": 0,
+      "explanation": "For PV^x = constant, C = C_v + R/(1 - x) = 3R/2 + R/(1 - 2) = 3R/2 - R = R/2."
+    },
+    {
+      "id": 40,
+      "subject": "Physics",
+      "topic": "Thermodynamics",
+      "question": "A Carnot engine operates between a hot reservoir at 327 °C and a cold reservoir at 27 °C. What is its efficiency?",
+      "options": [
+        "25%",
+        "40%",
+        "50%",
+        "60%"
+      ],
+      "correct_index": 2,
+      "explanation": "T₁ = 600 K, T₂ = 300 K. Efficiency η = 1 - T₂/T₁ = 1 - 300/600 = 0.5 = 50%."
+    },
+    {
+      "id": 41,
+      "subject": "Physics",
+      "topic": "Thermodynamics",
+      "question": "A Carnot engine with an efficiency of 40% absorbs 1000 J of heat per cycle from the source. How much heat does it reject to the sink per cycle?",
+      "options": [
+        "400 J",
+        "500 J",
+        "600 J",
+        "800 J"
+      ],
+      "correct_index": 2,
+      "explanation": "Work done W = 0.40 × 1000 = 400 J, so heat rejected Q₂ = Q₁ - W = 1000 - 400 = 600 J."
+    },
+    {
+      "id": 42,
+      "subject": "Physics",
+      "topic": "Thermodynamics",
+      "question": "An ideal Carnot refrigerator maintains its freezer at -3 °C while rejecting heat to a room at 27 °C. What is its coefficient of performance (COP)?",
+      "options": [
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "correct_index": 1,
+      "explanation": "T₂ = 270 K, T₁ = 300 K. COP = T₂ / (T₁ - T₂) = 270 / 30 = 9."
+    },
+    {
+      "id": 43,
+      "subject": "Physics",
+      "topic": "Thermodynamics",
+      "question": "A Carnot engine operating between two reservoirs has an efficiency of 25%. If run in reverse as a refrigerator between the same reservoirs, what is its COP?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "correct_index": 1,
+      "explanation": "COP = (1 - η)/η = (1 - 0.25)/0.25 = 0.75/0.25 = 3."
+    },
+    {
+      "id": 44,
+      "subject": "Physics",
+      "topic": "Thermodynamics",
+      "question": "According to the Kelvin-Planck statement of the Second Law of Thermodynamics, it is impossible to construct a cyclic heat engine that:",
+      "options": [
+        "Has efficiency less than 100%",
+        "Converts 100% of heat absorbed from a single reservoir into work",
+        "Transfers heat from a hot body to a cold body",
+        "Operates between two reservoirs of different temperatures"
+      ],
+      "correct_index": 1,
+      "explanation": "The Kelvin-Planck statement forbids any cyclic process whose sole effect is complete conversion of heat from a single reservoir into work."
+    },
+    {
+      "id": 45,
+      "subject": "Physics",
+      "topic": "Thermodynamics",
+      "question": "An ideal gas starting from the same initial state (P₁, V₁) expands to the same final volume V₂ via isobaric, isothermal, and adiabatic reversible processes. The correct order of work done is:",
+      "options": [
+        "W_adiabatic > W_isothermal > W_isobaric",
+        "W_isobaric > W_isothermal > W_adiabatic",
+        "W_isothermal > W_isobaric > W_adiabatic",
+        "W_isobaric > W_adiabatic > W_isothermal"
+      ],
+      "correct_index": 1,
+      "explanation": "On a P-V diagram for expansion from the same initial state, the area under the curve is largest for isobaric, intermediate for isothermal, and smallest for adiabatic."
+    },
+    {
+      "id": 46,
       "subject": "Chemistry",
-      "question": "Which of the following molecules has a linear geometry according to VSEPR theory?",
-      "options": ["SO₂", "H₂O", "BeCl₂", "O₃"],
-      "answer": "C",
-      "explanation": "In BeCl₂, Be undergoes sp hybridization with 2 bond pairs and 0 lone pairs, giving a linear shape with bond angle 180°. SO₂, H₂O, and O₃ are bent."
+      "topic": "Coordination Compounds",
+      "question": "In Werner's theory of coordination compounds, the secondary valency of a central metal ion corresponds to its:",
+      "options": [
+        "Oxidation state",
+        "Coordination number",
+        "Effective atomic number",
+        "Magnetic moment"
+      ],
+      "correct_index": 1,
+      "explanation": "Primary valency corresponds to oxidation state (ionisable), whereas secondary valency corresponds to coordination number (non-ionisable, directional)."
     },
     {
-      "id": "che-2",
+      "id": 47,
       "subject": "Chemistry",
-      "question": "The pH of a 0.001 M aqueous solution of HCl at 25 °C is:",
-      "options": ["1", "2", "3", "4"],
-      "answer": "C",
-      "explanation": "HCl is a strong monoprotic acid and dissociates completely, so [H⁺] = 10⁻³ M. Therefore, pH = −log₁₀(10⁻³) = 3."
+      "topic": "Coordination Compounds",
+      "question": "How many moles of AgCl will be precipitated when excess AgNO₃ solution is added to 1 mole of [Co(NH₃)₅Cl]Cl₂?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correct_index": 2,
+      "explanation": "Only the two Cl⁻ ions outside the coordination sphere are ionisable and react with AgNO₃ to give 2 moles of AgCl."
     },
     {
-      "id": "che-3",
+      "id": 48,
       "subject": "Chemistry",
-      "question": "Which of the following has the highest first ionization enthalpy?",
-      "options": ["Boron (B)", "Carbon (C)", "Nitrogen (N)", "Oxygen (O)"],
-      "answer": "C",
-      "explanation": "Nitrogen has a half-filled stable 2p³ electronic configuration (1s² 2s² 2p³), making it harder to remove an electron than from oxygen (2p⁴), carbon (2p²), or boron (2p¹)."
+      "topic": "Coordination Compounds",
+      "question": "What is the coordination number and oxidation state of Co in [Co(en)₂Cl₂]Cl respectively?",
+      "options": [
+        "4 and +2",
+        "6 and +3",
+        "4 and +3",
+        "6 and +2"
+      ],
+      "correct_index": 1,
+      "explanation": "Each 'en' is bidentate (2 × 2 = 4) plus 2 Cl⁻ gives CN = 6. Charge balance: x + 0 + 2(-1) = +1 ⇒ x = +3."
     },
     {
-      "id": "che-4",
+      "id": 49,
       "subject": "Chemistry",
-      "question": "For a first-order reaction, the half-life (t₁/₂) is:",
-      "options": ["Directly proportional to initial concentration", "Inversely proportional to initial concentration", "Independent of initial concentration", "Proportional to the square of initial concentration"],
-      "answer": "C",
-      "explanation": "For a first-order reaction, t₁/₂ = ln(2)/k ≈ 0.693/k, which depends only on the rate constant k and is independent of initial reactant concentration [A]₀."
+      "topic": "Coordination Compounds",
+      "question": "Which of the following is a hexadentate ligand?",
+      "options": [
+        "Ethylenediamine (en)",
+        "Oxalate ion (C₂O₄²⁻)",
+        "EDTA⁴⁻",
+        "Diethylenetriamine (dien)"
+      ],
+      "correct_index": 2,
+      "explanation": "EDTA⁴⁻ binds through two nitrogen atoms and four carboxylate oxygen atoms, making it a hexadentate ligand."
     },
     {
-      "id": "che-5",
+      "id": 50,
       "subject": "Chemistry",
-      "question": "The IUPAC name of CH₃–CH=CH–CHO is:",
-      "options": ["But-2-enal", "But-2-en-4-al", "But-3-enal", "2-Methylpropenal"],
-      "answer": "A",
-      "explanation": "The principal functional group is the aldehyde (–CHO), assigned carbon 1. The double bond starts at carbon 2 in the 4-carbon chain, so the IUPAC name is But-2-enal."
+      "topic": "Coordination Compounds",
+      "question": "Which of the following ligands is an ambidentate ligand?",
+      "options": [
+        "NH₃",
+        "SCN⁻",
+        "H₂O",
+        "en"
+      ],
+      "correct_index": 1,
+      "explanation": "Thiocyanate (SCN⁻) can coordinate through either the sulfur atom (-SCN) or the nitrogen atom (-NCS), making it ambidentate."
     },
     {
-      "id": "che-6",
+      "id": 51,
       "subject": "Chemistry",
-      "question": "Which reagent distinguishes between primary, secondary, and tertiary alcohols rapidly at room temperature?",
-      "options": ["Tollens' reagent", "Lucas reagent (conc. HCl + anhydrous ZnCl₂)", "Fehling's solution", "Bayer's reagent"],
-      "answer": "B",
-      "explanation": "Lucas reagent forms insoluble alkyl chlorides with turbidity immediately for 3° alcohols, within 5–10 minutes for 2° alcohols, and only on heating for 1° alcohols."
+      "topic": "Coordination Compounds",
+      "question": "The correct IUPAC name of [Pt(NH₃)₂Cl(NO₂)] is:",
+      "options": [
+        "Diamminechloridonitrito-N-platinum(II)",
+        "Diamminechloridonitroplatinum(IV)",
+        "Chloridodiamminenitrito-N-platinum(II)",
+        "Diamminechloridonitrito-O-platinum(II)"
+      ],
+      "correct_index": 0,
+      "explanation": "Ligands are named alphabetically: ammine, chlorido, nitrito-N. Pt oxidation state is +2."
     },
     {
-      "id": "bio-1",
-      "subject": "Biology",
-      "question": "Which organelle is directly involved in the synthesis of ATP via oxidative phosphorylation in eukaryotic cells?",
-      "options": ["Golgi apparatus", "Mitochondrion", "Lysosome", "Smooth endoplasmic reticulum"],
-      "answer": "B",
-      "explanation": "Oxidative phosphorylation and the electron transport chain occur along the inner mitochondrial membrane, producing the majority of cellular ATP via ATP synthase."
+      "id": 52,
+      "subject": "Chemistry",
+      "topic": "Coordination Compounds",
+      "question": "The complexes [Co(NH₃)₅(SO₄)]Br and [Co(NH₃)₅Br]SO₄ are examples of:",
+      "options": [
+        "Linkage isomerism",
+        "Coordination isomerism",
+        "Ionisation isomerism",
+        "Solvate isomerism"
+      ],
+      "correct_index": 2,
+      "explanation": "They have the same molecular formula but yield different counter ions (Br⁻ vs SO₄²⁻) in aqueous solution."
     },
     {
-      "id": "bio-2",
-      "subject": "Biology",
-      "question": "During the cell cycle, DNA replication takes place strictly during which phase?",
-      "options": ["G₁ phase", "S phase", "G₂ phase", "M phase"],
-      "answer": "B",
-      "explanation": "In the Synthesis (S) phase of interphase, DNA content doubles from 2C to 4C while chromosome number remains unchanged."
+      "id": 53,
+      "subject": "Chemistry",
+      "topic": "Coordination Compounds",
+      "question": "Which of the following complexes exhibits optical isomerism?",
+      "options": [
+        "trans-[Co(en)₂Cl₂]⁺",
+        "cis-[Co(en)₂Cl₂]⁺",
+        "[Co(NH₃)₆]³⁺",
+        "[Pt(NH₃)₂Cl₂]"
+      ],
+      "correct_index": 1,
+      "explanation": "cis-[Co(en)₂Cl₂]⁺ lacks a plane and center of symmetry, so it exists as non-superimposable d and l mirror images."
     },
     {
-      "id": "bio-3",
-      "subject": "Biology",
-      "question": "The enzyme responsible for carbon fixation in the Calvin cycle (C₃ pathway) is:",
-      "options": ["PEP carboxylase", "RuBisCO", "Hexokinase", "Catalase"],
-      "answer": "B",
-      "explanation": "Ribulose-1,5-bisphosphate carboxylase/oxygenase (RuBisCO) catalyzes the carboxylation of RuBP into two molecules of 3-phosphoglyceric acid (3-PGA)."
+      "id": 54,
+      "subject": "Chemistry",
+      "topic": "Coordination Compounds",
+      "question": "Facial (fac) and meridional (mer) geometrical isomers are exhibited by octahedral complexes of the type:",
+      "options": [
+        "MA₄B₂",
+        "MA₃B₃",
+        "MA₅B",
+        "M(AA)₂B₂"
+      ],
+      "correct_index": 1,
+      "explanation": "Octahedral complexes of type MA₃B₃ show fac (three identical ligands on one triangular face) and mer (around a meridian) isomers."
     },
     {
-      "id": "bio-4",
-      "subject": "Biology",
-      "question": "Which hormone secreted by the anterior pituitary stimulates milk production in mammary glands?",
-      "options": ["Oxytocin", "Prolactin", "Vasopressin", "Relaxin"],
-      "answer": "B",
-      "explanation": "Prolactin (anterior pituitary) stimulates milk synthesis, whereas oxytocin (posterior pituitary) triggers milk ejection (let-down reflex)."
+      "id": 55,
+      "subject": "Chemistry",
+      "topic": "Coordination Compounds",
+      "question": "What is the hybridisation and geometry of [Ni(CN)₄]²⁻?",
+      "options": [
+        "sp³, tetrahedral",
+        "dsp², square planar",
+        "sp³d², octahedral",
+        "d²sp³, octahedral"
+      ],
+      "correct_index": 1,
+      "explanation": "Ni²⁺ (d⁸) with strong field ligand CN⁻ pairs all electrons, leaving one inner d-orbital vacant for dsp² square planar hybridisation."
     },
     {
-      "id": "bio-5",
-      "subject": "Biology",
-      "question": "Which blood group is classically called the 'universal recipient' due to the absence of anti-A and anti-B antibodies in plasma?",
-      "options": ["O negative", "AB positive", "A positive", "B negative"],
-      "answer": "B",
-      "explanation": "Individuals with AB positive blood possess A, B, and Rh antigens on RBCs and lack anti-A, anti-B, and anti-Rh antibodies in their plasma."
+      "id": 56,
+      "subject": "Chemistry",
+      "topic": "Coordination Compounds",
+      "question": "Which of the following complexes is paramagnetic?",
+      "options": [
+        "[Ni(CO)₄]",
+        "[Ni(CN)₄]²⁻",
+        "[NiCl₄]²⁻",
+        "[Co(NH₃)₆]³⁺"
+      ],
+      "correct_index": 2,
+      "explanation": "Cl⁻ is a weak field ligand, so Ni²⁺ (d⁸) in tetrahedral [NiCl₄]²⁻ retains 2 unpaired electrons and is paramagnetic."
     },
     {
-      "id": "bio-6",
-      "subject": "Biology",
-      "question": "In Mendel's dihybrid cross between round-yellow (RRYY) and wrinkled-green (rryy) pea plants, what is the phenotypic ratio in the F₂ generation?",
-      "options": ["3 : 1", "1 : 2 : 1", "9 : 3 : 3 : 1", "9 : 7"],
-      "answer": "C",
-      "explanation": "Independent assortment of two unlinked dominant-recessive traits produces the classic F₂ phenotypic ratio of 9 round-yellow : 3 round-green : 3 wrinkled-yellow : 1 wrinkled-green."
+      "id": 57,
+      "subject": "Chemistry",
+      "topic": "Coordination Compounds",
+      "question": "What is the spin-only magnetic moment of [Fe(H₂O)₆]²⁺?",
+      "options": [
+        "0 BM",
+        "2.83 BM",
+        "4.90 BM",
+        "5.92 BM"
+      ],
+      "correct_index": 2,
+      "explanation": "Fe²⁺ is d⁶; H₂O is a weak field ligand, giving high-spin t₂g⁴ eg² with n = 4 unpaired electrons. μ = √(4×6) = √24 ≈ 4.90 BM."
+    },
+    {
+      "id": 58,
+      "subject": "Chemistry",
+      "topic": "Coordination Compounds",
+      "question": "According to Crystal Field Theory, the relationship between tetrahedral crystal field splitting energy (Δ_t) and octahedral splitting energy (Δ_o) for the same metal and ligands is:",
+      "options": [
+        "Δ_t = (4/9) Δ_o",
+        "Δ_t = (9/4) Δ_o",
+        "Δ_t = (2/3) Δ_o",
+        "Δ_t = (3/2) Δ_o"
+      ],
+      "correct_index": 0,
+      "explanation": "Due to fewer ligands (4 vs 6) and less direct orbital overlap in tetrahedral geometry, Δ_t ≈ (4/9) Δ_o."
+    },
+    {
+      "id": 59,
+      "subject": "Chemistry",
+      "topic": "Coordination Compounds",
+      "question": "Which of the following orders of ligands correctly follows the spectrochemical series (increasing field strength)?",
+      "options": [
+        "CN⁻ < NH₃ < H₂O < Cl⁻",
+        "I⁻ < Cl⁻ < H₂O < NH₃ < CN⁻",
+        "Cl⁻ < H₂O < CN⁻ < NH₃",
+        "H₂O < Cl⁻ < NH₃ < CO"
+      ],
+      "correct_index": 1,
+      "explanation": "In the spectrochemical series, halide ions are weak field ligands, H₂O and NH₃ are intermediate, and CN⁻/CO are strong field ligands."
+    },
+    {
+      "id": 60,
+      "subject": "Chemistry",
+      "topic": "Coordination Compounds",
+      "question": "For a d⁴ ion in an octahedral field where Δ_o < P (pairing energy), the electronic configuration is:",
+      "options": [
+        "t₂g⁴ eg⁰",
+        "t₂g³ eg¹",
+        "t₂g² eg²",
+        "e² t₂²"
+      ],
+      "correct_index": 1,
+      "explanation": "When Δ_o < P, it is energetically favorable for the fourth electron to enter the higher-energy eg orbital rather than pair up, giving t₂g³ eg¹."
+    },
+    {
+      "id": 61,
+      "subject": "Chemistry",
+      "topic": "Coordination Compounds",
+      "question": "What is the Crystal Field Stabilisation Energy (CFSE) for a low-spin d⁶ octahedral complex (ignoring pairing energy)?",
+      "options": [
+        "-0.4 Δ_o",
+        "-1.2 Δ_o",
+        "-2.4 Δ_o",
+        "-0.6 Δ_o"
+      ],
+      "correct_index": 2,
+      "explanation": "Low-spin d⁶ has configuration t₂g⁶ eg⁰. CFSE = 6 × (-0.4 Δ_o) + 0 = -2.4 Δ_o."
+    },
+    {
+      "id": 62,
+      "subject": "Chemistry",
+      "topic": "Coordination Compounds",
+      "question": "Which of the following is an outer orbital (high-spin) octahedral complex?",
+      "options": [
+        "[Co(NH₃)₆]³⁺",
+        "[CoF₆]³⁻",
+        "[Fe(CN)₆]⁴⁻",
+        "[Cr(NH₃)₆]³⁺"
+      ],
+      "correct_index": 1,
+      "explanation": "F⁻ is a weak field ligand, so Co³⁺ (d⁶) does not pair up and uses outer 4d orbitals (sp³d² hybridisation)."
+    },
+    {
+      "id": 63,
+      "subject": "Chemistry",
+      "topic": "Coordination Compounds",
+      "question": "In metal carbonyls such as [Ni(CO)₄], the M-C bond possesses both σ and π character due to:",
+      "options": [
+        "Donation from filled ligand σ orbital to metal and back-donation from filled metal d-orbital to empty π* orbital of CO",
+        "Donation from metal s-orbital to CO and ionic attraction",
+        "Only σ-donation from oxygen atom of CO",
+        "Hydrogen bonding between adjacent CO ligands"
+      ],
+      "correct_index": 0,
+      "explanation": "Synergic bonding involves σ donation from CO lone pair to empty metal orbital and π back-donation from filled metal d-orbital into empty π* antibonding orbital of CO."
+    },
+    {
+      "id": 64,
+      "subject": "Chemistry",
+      "topic": "Coordination Compounds",
+      "question": "Which coordination compound is widely used in chemotherapy as an anti-cancer agent?",
+      "options": [
+        "trans-[PtCl₂(NH₃)₂]",
+        "cis-[PtCl₂(NH₃)₂]",
+        "[Ni(DMG)₂]",
+        "K₄[Fe(CN)₆]"
+      ],
+      "correct_index": 1,
+      "explanation": "Cisplatin, cis-[PtCl₂(NH₃)₂], inhibits tumor growth by cross-linking DNA strands."
+    },
+    {
+      "id": 65,
+      "subject": "Chemistry",
+      "topic": "Coordination Compounds",
+      "question": "Wilkinson's catalyst, used for the hydrogenation of alkenes, is:",
+      "options": [
+        "[(Ph₃P)₃RhCl]",
+        "TiCl₄ + Al(C₂H₅)₃",
+        "[Fe(CO)₅]",
+        "K[PtCl₃(C₂H₄)]"
+      ],
+      "correct_index": 0,
+      "explanation": "Wilkinson's catalyst is chloridotris(triphenylphosphine)rhodium(I), [(Ph₃P)₃RhCl]."
+    },
+    {
+      "id": 66,
+      "subject": "Chemistry",
+      "topic": "Coordination Compounds",
+      "question": "Which of the following complexes is colourless in aqueous solution?",
+      "options": [
+        "[Ti(H₂O)₆]³⁺",
+        "[Cu(H₂O)₆]²⁺",
+        "[Sc(H₂O)₆]³⁺",
+        "[Ni(H₂O)₆]²⁺"
+      ],
+      "correct_index": 2,
+      "explanation": "Sc³⁺ has a d⁰ configuration, so no d-d electronic transition is possible, making [Sc(H₂O)₆]³⁺ colourless."
+    },
+    {
+      "id": 67,
+      "subject": "Chemistry",
+      "topic": "Coordination Compounds",
+      "question": "Hardness of water (Ca²⁺ and Mg²⁺ ions) is estimated quantitatively by titration with:",
+      "options": [
+        "Dimethylglyoxime",
+        "Na₂EDTA",
+        "Potassium ferrocyanide",
+        "Ammonia"
+      ],
+      "correct_index": 1,
+      "explanation": "Ca²⁺ and Mg²⁺ form stable 1:1 chelate complexes with EDTA, allowing accurate complexometric titration."
+    },
+    {
+      "id": 68,
+      "subject": "Chemistry",
+      "topic": "Coordination Compounds",
+      "question": "Among the following, which complex is the most thermodynamically stable due to the chelate effect?",
+      "options": [
+        "[Co(NH₃)₆]³⁺",
+        "[Co(en)₃]³⁺",
+        "[Co(H₂O)₆]³⁺",
+        "[CoCl₆]³⁻"
+      ],
+      "correct_index": 1,
+      "explanation": "Bidentate ethylenediamine forms five-membered chelate rings with Co³⁺, increasing entropy and stability significantly."
+    },
+    {
+      "id": 69,
+      "subject": "Chemistry",
+      "topic": "Haloalkanes and Haloarenes",
+      "question": "Which reagent converts an alcohol (R-OH) into an alkyl chloride (R-Cl) most cleanly because the by-products are escapable gases?",
+      "options": [
+        "PCl₅",
+        "PCl₃",
+        "SOCl₂",
+        "Conc. HCl + ZnCl₂"
+      ],
+      "correct_index": 2,
+      "explanation": "Thionyl chloride (SOCl₂) reacts with alcohols to form R-Cl along with gaseous SO₂ and HCl, leaving pure alkyl chloride."
+    },
+    {
+      "id": 70,
+      "subject": "Chemistry",
+      "topic": "Haloalkanes and Haloarenes",
+      "question": "The Finkelstein reaction is used to prepare alkyl iodides by reacting alkyl chlorides or bromides with:",
+      "options": [
+        "AgF in water",
+        "NaI in dry acetone",
+        "HI in ether",
+        "KI in ethanol"
+      ],
+      "correct_index": 1,
+      "explanation": "In the Finkelstein reaction, R-Cl or R-Br reacts with NaI in dry acetone; NaCl/NaBr precipitates out, driving the equilibrium forward."
+    },
+    {
+      "id": 71,
+      "subject": "Chemistry",
+      "topic": "Haloalkanes and Haloarenes",
+      "question": "Alkyl fluorides are best synthesized from alkyl bromides or chlorides by heating with AgF, Hg₂F₂, CoF₂, or SbF₃. This reaction is known as:",
+      "options": [
+        "Sandmeyer reaction",
+        "Swarts reaction",
+        "Wurtz reaction",
+        "Fittig reaction"
+      ],
+      "correct_index": 1,
+      "explanation": "The Swarts reaction uses metallic fluorides (AgF, Hg₂F₂, etc.) to prepare alkyl fluorides via halogen exchange."
+    },
+    {
+      "id": 72,
+      "subject": "Chemistry",
+      "topic": "Haloalkanes and Haloarenes",
+      "question": "What is the correct order of C-X bond enthalpy in methyl halides?",
+      "options": [
+        "CH₃-I > CH₃-Br > CH₃-Cl > CH₃-F",
+        "CH₃-F > CH₃-Cl > CH₃-Br > CH₃-I",
+        "CH₃-Cl > CH₃-F > CH₃-Br > CH₃-I",
+        "CH₃-Br > CH₃-Cl > CH₃-F > CH₃-I"
+      ],
+      "correct_index": 1,
+      "explanation": "As halogen size increases from F to I, C-X bond length increases and bond dissociation enthalpy decreases."
+    },
+    {
+      "id": 73,
+      "subject": "Chemistry",
+      "topic": "Haloalkanes and Haloarenes",
+      "question": "Among the isomeric dichlorobenzenes, which isomer has the highest melting point?",
+      "options": [
+        "ortho-Dichlorobenzene",
+        "meta-Dichlorobenzene",
+        "para-Dichlorobenzene",
+        "All have identical melting points"
+      ],
+      "correct_index": 2,
+      "explanation": "para-Dichlorobenzene is highly symmetrical and packs closely in the crystal lattice, giving it the highest melting point."
+    },
+    {
+      "id": 74,
+      "subject": "Chemistry",
+      "topic": "Haloalkanes and Haloarenes",
+      "question": "What is the correct order of reactivity of alkyl halides towards an S_N2 reaction?",
+      "options": [
+        "3° > 2° > 1° > CH₃X",
+        "CH₃X > 1° > 2° > 3°",
+        "2° > 1° > 3° > CH₃X",
+        "1° > 2° > 3° > CH₃X"
+      ],
+      "correct_index": 1,
+      "explanation": "S_N2 proceeds via backside attack; less steric hindrance around the α-carbon makes CH₃X fastest and 3° slowest."
+    },
+    {
+      "id": 75,
+      "subject": "Chemistry",
+      "topic": "Haloalkanes and Haloarenes",
+      "question": "Which of the following compounds undergoes an S_N1 reaction the fastest?",
+      "options": [
+        "CH₃Cl",
+        "CH₃CH₂Cl",
+        "(CH₃)₂CHCl",
+        "(CH₃)₃CCl"
+      ],
+      "correct_index": 3,
+      "explanation": "S_N1 rate depends on carbocation stability. tert-Butyl chloride forms a stable 3° carbocation, reacting fastest."
+    },
+    {
+      "id": 76,
+      "subject": "Chemistry",
+      "topic": "Haloalkanes and Haloarenes",
+      "question": "When an optically active alkyl halide undergoes nucleophilic substitution strictly via an S_N2 mechanism, the stereochemical outcome is:",
+      "options": [
+        "Complete retention of configuration",
+        "Complete inversion of configuration",
+        "Complete racemisation",
+        "No stereochemical change"
+      ],
+      "correct_index": 1,
+      "explanation": "Backside nucleophilic attack in S_N2 causes Walden inversion (complete inversion of configuration)."
+    },
+    {
+      "id": 77,
+      "subject": "Chemistry",
+      "topic": "Haloalkanes and Haloarenes",
+      "question": "Reaction of an alkyl halide with alcoholic AgCN gives predominantly:",
+      "options": [
+        "Alkyl cyanide (R-CN)",
+        "Alkyl isocyanide (R-NC)",
+        "Alkyl nitrite (R-ONO)",
+        "Alkene"
+      ],
+      "correct_index": 1,
+      "explanation": "AgCN is predominantly covalent, so the nitrogen atom's lone pair attacks the alkyl halide to form an isocyanide (R-NC)."
+    },
+    {
+      "id": 78,
+      "subject": "Chemistry",
+      "topic": "Haloalkanes and Haloarenes",
+      "question": "Heating 2-bromopentane with alcoholic KOH gives pent-2-ene as the major product. This outcome is governed by:",
+      "options": [
+        "Markovnikov's rule",
+        "Zaitsev's (Saytzeff's) rule",
+        "Kharasch effect",
+        "Hund's rule"
+      ],
+      "correct_index": 1,
+      "explanation": "Zaitsev's rule states that in β-elimination, the more substituted (more stable) alkene is the major product."
+    },
+    {
+      "id": 79,
+      "subject": "Chemistry",
+      "topic": "Haloalkanes and Haloarenes",
+      "question": "Why are aryl halides (like chlorobenzene) extremely less reactive towards nucleophilic substitution compared to alkyl halides?",
+      "options": [
+        "Partial double bond character of C-X bond due to resonance and sp² hybridised carbon",
+        "Formation of highly stable phenyl carbocation",
+        "Presence of bulky alkyl groups on the ring",
+        "Complete absence of π-electrons in the ring"
+      ],
+      "correct_index": 0,
+      "explanation": "Resonance gives the C-Cl bond partial double-bond character, and sp² carbon holds the bond tighter; also phenyl cation is unstable."
+    },
+    {
+      "id": 80,
+      "subject": "Chemistry",
+      "topic": "Haloalkanes and Haloarenes",
+      "question": "The reactivity of chlorobenzene towards nucleophilic substitution by OH⁻ increases dramatically when an electron-withdrawing group like -NO₂ is present at:",
+      "options": [
+        "meta position only",
+        "ortho and para positions",
+        "All positions equally",
+        "None of the positions"
+      ],
+      "correct_index": 1,
+      "explanation": "An -NO₂ group at ortho or para positions stabilizes the negative charge of the carbanion intermediate via resonance."
+    },
+    {
+      "id": 81,
+      "subject": "Chemistry",
+      "topic": "Haloalkanes and Haloarenes",
+      "question": "The reaction of chlorobenzene with methyl chloride in the presence of sodium metal in dry ether to form toluene is called:",
+      "options": [
+        "Wurtz reaction",
+        "Fittig reaction",
+        "Wurtz-Fittig reaction",
+        "Friedel-Crafts reaction"
+      ],
+      "correct_index": 2,
+      "explanation": "Coupling of an aryl halide and an alkyl halide with Na in dry ether is the Wurtz-Fittig reaction."
+    },
+    {
+      "id": 82,
+      "subject": "Chemistry",
+      "topic": "Haloalkanes and Haloarenes",
+      "question": "When two molecules of chlorobenzene are heated with sodium metal in dry ether, the major product formed is:",
+      "options": [
+        "Benzene",
+        "Diphenyl (Biphenyl)",
+        "Toluene",
+        "Phenol"
+      ],
+      "correct_index": 1,
+      "explanation": "In the Fittig reaction, two aryl halides couple in the presence of Na/dry ether to yield diphenyl."
+    },
+    {
+      "id": 83,
+      "subject": "Chemistry",
+      "topic": "Haloalkanes and Haloarenes",
+      "question": "Chloroform (CHCl₃) is stored in closed dark-coloured bottles completely filled to prevent its slow oxidation by air in sunlight into a poisonous gas called:",
+      "options": [
+        "Phosphine (PH₃)",
+        "Phosgene (COCl₂)",
+        "Carbon monoxide (CO)",
+        "Chlorine dioxide (ClO₂)"
+      ],
+      "correct_index": 1,
+      "explanation": "2 CHCl₃ + O₂ → 2 COCl₂ (phosgene) + 2 HCl in the presence of light and air."
+    },
+    {
+      "id": 84,
+      "subject": "Chemistry",
+      "topic": "Haloalkanes and Haloarenes",
+      "question": "Which of the following statements about Grignard reagents (RMgX) is INCORRECT?",
+      "options": [
+        "They are prepared in dry ether",
+        "The C-Mg bond is polar with carbon carrying a partial negative charge",
+        "They react rapidly with water or alcohols to yield hydrocarbons",
+        "They can be stored safely in aqueous solution"
+      ],
+      "correct_index": 3,
+      "explanation": "Grignard reagents are strong bases/nucleophiles that immediately react with proton donors like water (RMgX + H₂O → RH + Mg(OH)X)."
+    },
+    {
+      "id": 85,
+      "subject": "Chemistry",
+      "topic": "Haloalkanes and Haloarenes",
+      "question": "Which of the following molecules is chiral (optically active)?",
+      "options": [
+        "2-Chloropropane",
+        "Butan-2-ol",
+        "1-Chlorobutane",
+        "2-Chloro-2-methylpropane"
+      ],
+      "correct_index": 1,
+      "explanation": "In butan-2-ol, C-2 is attached to four different groups (-H, -OH, -CH₃, -C₂H₅), making it a chiral center."
+    },
+    {
+      "id": 86,
+      "subject": "Chemistry",
+      "topic": "Haloalkanes and Haloarenes",
+      "question": "An equimolar mixture of two enantiomers is optically inactive because of:",
+      "options": [
+        "Internal compensation",
+        "External compensation",
+        "Absence of chiral carbon",
+        "Presence of a plane of symmetry in each molecule"
+      ],
+      "correct_index": 1,
+      "explanation": "In a racemic mixture, rotation caused by one enantiomer is exactly cancelled by the equal and opposite rotation of the other (external compensation)."
+    },
+    {
+      "id": 87,
+      "subject": "Chemistry",
+      "topic": "Haloalkanes and Haloarenes",
+      "question": "In the Sandmeyer reaction, benzenediazonium chloride reacts with Cu₂Cl₂/HCl to form:",
+      "options": [
+        "Phenol",
+        "Chlorobenzene",
+        "Aniline",
+        "Benzyl chloride"
+      ],
+      "correct_index": 1,
+      "explanation": "Treating freshly prepared diazonium salt with cuprous chloride (Cu₂Cl₂) replaces the diazonium group with -Cl to yield chlorobenzene."
+    },
+    {
+      "id": 88,
+      "subject": "Chemistry",
+      "topic": "Haloalkanes and Haloarenes",
+      "question": "Freon-12, commonly used earlier as a refrigerant and aerosol propellant, has the chemical formula:",
+      "options": [
+        "CCl₄",
+        "CCl₂F₂",
+        "CHCl₃",
+        "CF₄"
+      ],
+      "correct_index": 1,
+      "explanation": "Freon-12 is dichlorodifluoromethane (CCl₂F₂), synthesized from CCl₄ via the Swarts reaction."
+    },
+    {
+      "id": 89,
+      "subject": "Chemistry",
+      "topic": "Haloalkanes and Haloarenes",
+      "question": "The antiseptic properties of iodoform (CHI₃) are due to:",
+      "options": [
+        "Iodoform molecule itself",
+        "Liberation of free iodine (I₂)",
+        "Liberation of HI",
+        "Formation of formaldehyde"
+      ],
+      "correct_index": 1,
+      "explanation": "Iodoform acts as an antiseptic because it slowly liberates free iodine upon contact with organic matter."
+    },
+    {
+      "id": 90,
+      "subject": "Chemistry",
+      "topic": "Haloalkanes and Haloarenes",
+      "question": "In electrophilic substitution reactions of chlorobenzene (e.g., nitration), the chlorine atom is:",
+      "options": [
+        "Activating and ortho/para directing",
+        "Deactivating and meta directing",
+        "Deactivating and ortho/para directing",
+        "Activating and meta directing"
+      ],
+      "correct_index": 2,
+      "explanation": "Strong -I effect of Cl deactivates the benzene ring, while its +R (resonance) effect stabilizes ortho and para intermediates."
+    },
+    {
+      "id": 91,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "How many pairs of contrasting traits in Pisum sativum did Gregor Mendel study in his hybridisation experiments?",
+      "options": [
+        "5",
+        "7",
+        "14",
+        "12"
+      ],
+      "correct_index": 1,
+      "explanation": "Mendel selected 14 true-breeding pea plant varieties representing 7 pairs of contrasting characters."
+    },
+    {
+      "id": 92,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "In a typical Mendelian monohybrid cross, the F₂ genotypic ratio is:",
+      "options": [
+        "3 : 1",
+        "1 : 2 : 1",
+        "9 : 3 : 3 : 1",
+        "1 : 1"
+      ],
+      "correct_index": 1,
+      "explanation": "Selfing F₁ heterozygotes (Tt × Tt) yields 1 TT : 2 Tt : 1 tt."
+    },
+    {
+      "id": 93,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "A test cross is performed to determine the genotype of an organism showing a dominant phenotype by crossing it with:",
+      "options": [
+        "A homozygous dominant parent",
+        "A heterozygous F₁ individual",
+        "A homozygous recessive parent",
+        "Another dominant phenotype individual"
+      ],
+      "correct_index": 2,
+      "explanation": "Crossing with a homozygous recessive parent reveals whether the dominant individual is homozygous (all dominant progeny) or heterozygous (1:1 ratio)."
+    },
+    {
+      "id": 94,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "In Antirrhinum majus (snapdragon), crossing a true-breeding red-flowered plant (RR) with a white-flowered plant (rr) produces pink flowers (Rr) in F₁. The F₂ phenotypic ratio will be:",
+      "options": [
+        "3 Red : 1 White",
+        "1 Red : 2 Pink : 1 White",
+        "2 Red : 1 Pink : 1 White",
+        "1 Red : 1 Pink : 2 White"
+      ],
+      "correct_index": 1,
+      "explanation": "Snapdragon flower colour shows incomplete dominance, where the F₂ phenotypic and genotypic ratios are both 1 : 2 : 1."
+    },
+    {
+      "id": 95,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "Human ABO blood grouping is a classic example of:",
+      "options": [
+        "Incomplete dominance only",
+        "Co-dominance and multiple allelism",
+        "Polygenic inheritance only",
+        "Pleiotropy only"
+      ],
+      "correct_index": 1,
+      "explanation": "The I gene has three alleles (I^A, I^B, i) showing multiple allelism, and I^A and I^B are co-dominant in AB blood group."
+    },
+    {
+      "id": 96,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "How many different genotypes are possible for the ABO blood group system in human populations?",
+      "options": [
+        "3",
+        "4",
+        "6",
+        "8"
+      ],
+      "correct_index": 2,
+      "explanation": "Three alleles produce n(n+1)/2 = 3(4)/2 = 6 genotypes (I^AI^A, I^Ai, I^BI^B, I^Bi, I^AI^B, ii) and 4 phenotypes."
+    },
+    {
+      "id": 97,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "A single gene exhibiting multiple phenotypic expressions (such as phenylketonuria or starch synthesis in pea seeds) is known as:",
+      "options": [
+        "Polygenic inheritance",
+        "Pleiotropy",
+        "Epistasis",
+        "Co-dominance"
+      ],
+      "correct_index": 1,
+      "explanation": "Pleiotropy occurs when a single gene controls multiple distinct phenotypic traits."
+    },
+    {
+      "id": 98,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "The Chromosomal Theory of Inheritance was proposed independently in 1902 by:",
+      "options": [
+        "Mendel and Morgan",
+        "Sutton and Boveri",
+        "Watson and Crick",
+        "De Vries and Correns"
+      ],
+      "correct_index": 1,
+      "explanation": "Walter Sutton and Theodor Boveri noted that the behaviour of chromosomes during meiosis parallels Mendel's laws of inheritance."
+    },
+    {
+      "id": 99,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "Experimental verification of the Chromosomal Theory of Inheritance was carried out by Thomas Hunt Morgan using:",
+      "options": [
+        "Pisum sativum",
+        "Drosophila melanogaster",
+        "Neurospora crassa",
+        "Escherichia coli"
+      ],
+      "correct_index": 1,
+      "explanation": "T.H. Morgan worked on fruit flies (Drosophila melanogaster) to demonstrate linkage, recombination, and sex-linked inheritance."
+    },
+    {
+      "id": 100,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "Who used the frequency of recombination between gene pairs on the same chromosome to construct the first genetic map?",
+      "options": [
+        "T.H. Morgan",
+        "Alfred Sturtevant",
+        "Gregor Mendel",
+        "Hugo de Vries"
+      ],
+      "correct_index": 1,
+      "explanation": "Alfred Sturtevant (Morgan's student) mapped genes on chromosomes using recombination percentages as distances."
+    },
+    {
+      "id": 101,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "In birds, the sex determination mechanism is:",
+      "options": [
+        "XX-XY type (male heterogamety)",
+        "XX-XO type (male heterogamety)",
+        "ZZ-ZW type (female heterogamety)",
+        "Haplodiploidy"
+      ],
+      "correct_index": 2,
+      "explanation": "In birds, females are heterogametic (ZW) and males are homogametic (ZZ)."
+    },
+    {
+      "id": 102,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "In honey bees, males (drones) develop from unfertilised eggs by parthenogenesis and have:",
+      "options": [
+        "32 chromosomes (diploid)",
+        "16 chromosomes (haploid)",
+        "24 chromosomes (triploid)",
+        "8 chromosomes (haploid)"
+      ],
+      "correct_index": 1,
+      "explanation": "Honey bees follow haplodiploid sex determination: females are diploid (32) and drones are haploid (16)."
+    },
+    {
+      "id": 103,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "Sickle-cell anaemia is caused by a single base substitution in the β-globin gene resulting in replacement of glutamic acid at the 6th position by:",
+      "options": [
+        "Alanine",
+        "Valine",
+        "Glycine",
+        "Lysine"
+      ],
+      "correct_index": 1,
+      "explanation": "Substitution of GAG by GUG in the β-globin mRNA replaces glutamic acid (Glu) with valine (Val) at the 6th amino acid position."
+    },
+    {
+      "id": 104,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "Which of the following is a sex-linked (X-linked) recessive disorder in humans?",
+      "options": [
+        "Phenylketonuria",
+        "Thalassemia",
+        "Haemophilia",
+        "Sickle-cell anaemia"
+      ],
+      "correct_index": 2,
+      "explanation": "Haemophilia (and red-green colour blindness) are X-linked recessive disorders; the other three are autosomal recessive."
+    },
+    {
+      "id": 105,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "Thalassemia differs from sickle-cell anaemia because thalassemia is a:",
+      "options": [
+        "Qualitative defect of globin synthesis",
+        "Quantitative defect resulting in reduced synthesis of globin chains",
+        "X-linked dominant disorder",
+        "Chromosomal trisomy"
+      ],
+      "correct_index": 1,
+      "explanation": "Thalassemia is a quantitative problem (too few globin molecules synthesized), whereas sickle-cell anaemia is a qualitative problem (incorrectly functioning globin)."
+    },
+    {
+      "id": 106,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "Down's syndrome is caused by:",
+      "options": [
+        "Monosomy of X chromosome (45, XO)",
+        "Trisomy of chromosome 21",
+        "Trisomy of sex chromosomes (47, XXY)",
+        "Deletion of chromosome 5"
+      ],
+      "correct_index": 1,
+      "explanation": "Down's syndrome results from an extra copy of chromosome 21 (trisomy 21, 47 chromosomes)."
+    },
+    {
+      "id": 107,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "An individual with karyotype 47, XXY exhibiting overall masculine development along with gynaecomastia and sterility has:",
+      "options": [
+        "Turner's syndrome",
+        "Down's syndrome",
+        "Klinefelter's syndrome",
+        "Edward's syndrome"
+      ],
+      "correct_index": 2,
+      "explanation": "Klinefelter's syndrome is caused by an additional X chromosome (47, XXY) in males."
+    },
+    {
+      "id": 108,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "Turner's syndrome is characterised by a karyotype of:",
+      "options": [
+        "45 with XO",
+        "47 with XXY",
+        "47 with Trisomy 21",
+        "46 with XY"
+      ],
+      "correct_index": 0,
+      "explanation": "Turner's syndrome is caused by the absence of one X chromosome (45, XO), resulting in sterile females with rudimentary ovaries."
+    },
+    {
+      "id": 109,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "In a dihybrid cross (RrYy × RrYy), how many of the 16 possible combinations in F₂ show the recombinant phenotypes (round green and wrinkled yellow)?",
+      "options": [
+        "3",
+        "6",
+        "9",
+        "10"
+      ],
+      "correct_index": 1,
+      "explanation": "In a 9 : 3 : 3 : 1 ratio, 3 + 3 = 6 out of 16 represent the two recombinant phenotypes."
+    },
+    {
+      "id": 110,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "How many types of gametes are produced by an organism with genotype AaBbCc (assuming independent assortment)?",
+      "options": [
+        "4",
+        "6",
+        "8",
+        "16"
+      ],
+      "correct_index": 2,
+      "explanation": "Number of gamete types = 2^n, where n = number of heterozygous loci = 3. Thus 2³ = 8."
+    },
+    {
+      "id": 111,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "In a DNA double helix, the two antiparallel polynucleotide chains are held together by:",
+      "options": [
+        "Phosphodiester bonds",
+        "Glycosidic bonds",
+        "Hydrogen bonds between complementary nitrogenous bases",
+        "Peptide bonds"
+      ],
+      "correct_index": 2,
+      "explanation": "Adenine pairs with Thymine via 2 hydrogen bonds and Guanine pairs with Cytosine via 3 hydrogen bonds."
+    },
+    {
+      "id": 112,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "According to Chargaff's rule, if a double-stranded DNA sample contains 22% cytosine, what is the percentage of adenine in that DNA?",
+      "options": [
+        "22%",
+        "28%",
+        "44%",
+        "56%"
+      ],
+      "correct_index": 1,
+      "explanation": "C = G = 22%, so C + G = 44%. The remaining 56% is equally split between A and T, giving A = 28%."
+    },
+    {
+      "id": 113,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "In eukaryotic chromatin, a typical nucleosome contains approximately how many base pairs of DNA wrapped around a histone octamer?",
+      "options": [
+        "100 bp",
+        "200 bp",
+        "400 bp",
+        "1000 bp"
+      ],
+      "correct_index": 1,
+      "explanation": "Each nucleosome consists of about 200 bp of negatively charged DNA wrapped around a positively charged histone octamer."
+    },
+    {
+      "id": 114,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "Histone proteins are positively charged because they are rich in which basic amino acid residues?",
+      "options": [
+        "Glutamic acid and aspartic acid",
+        "Lysine and arginine",
+        "Valine and leucine",
+        "Serine and threonine"
+      ],
+      "correct_index": 1,
+      "explanation": "Histones are rich in basic amino acids lysine and arginine, which carry positive charges on their side chains."
+    },
+    {
+      "id": 115,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "The region of chromatin that is loosely packed, stains light, and is transcriptionally active is called:",
+      "options": [
+        "Heterochromatin",
+        "Euchromatin",
+        "Centromere",
+        "Telomere"
+      ],
+      "correct_index": 1,
+      "explanation": "Euchromatin is loosely packed, lightly stained, and transcriptionally active, whereas heterochromatin is densely packed and inactive."
+    },
+    {
+      "id": 116,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "Frederick Griffith's 1928 experiment on Streptococcus pneumoniae demonstrated the phenomenon of:",
+      "options": [
+        "Transduction",
+        "Transformation",
+        "Conjugation",
+        "Semiconservative replication"
+      ],
+      "correct_index": 1,
+      "explanation": "Griffith showed that heat-killed virulent S-strain could transform live non-virulent R-strain into virulent S-strain."
+    },
+    {
+      "id": 117,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "The unequivocal proof that DNA is the genetic material came from the bacteriophage experiment of Hershey and Chase (1952) using radioactive isotopes:",
+      "options": [
+        "¹⁴C and ³H",
+        "³²P and ³⁵S",
+        "¹⁵N and ¹⁴N",
+        "³²P and ¹⁵N"
+      ],
+      "correct_index": 1,
+      "explanation": "Hershey and Chase labelled DNA with ³²P and protein coats with ³⁵S, proving that only ³²P-labelled DNA entered bacterial cells."
+    },
+    {
+      "id": 118,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "Meselson and Stahl proved that DNA replication is semiconservative using E. coli grown in medium containing heavy nitrogen (¹⁵NH₄Cl) followed by separation via:",
+      "options": [
+        "Agarose gel electrophoresis",
+        "CsCl density gradient centrifugation",
+        "Paper chromatography",
+        "Southern blotting"
+      ],
+      "correct_index": 1,
+      "explanation": "Heavy (¹⁵N), hybrid (¹⁵N/¹⁴N), and light (¹⁴N) DNA molecules were separated based on buoyant density in a CsCl gradient."
+    },
+    {
+      "id": 119,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "If E. coli with fully heavy (¹⁵N/¹⁵N) DNA replicates for TWO generations (40 minutes) in normal ¹⁴N medium, the proportion of hybrid (¹⁵N/¹⁴N) to light (¹⁴N/¹⁴N) DNA will be:",
+      "options": [
+        "100% hybrid",
+        "50% hybrid : 50% light",
+        "25% hybrid : 75% light",
+        "75% hybrid : 25% light"
+      ],
+      "correct_index": 1,
+      "explanation": "After 1st generation: 100% hybrid. After 2nd generation (4 DNA molecules): 2 hybrid (50%) and 2 light (50%)."
+    },
+    {
+      "id": 120,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "DNA-dependent DNA polymerase catalyses polymerisation of deoxynucleotides ONLY in which direction?",
+      "options": [
+        "3' → 5'",
+        "5' → 3'",
+        "Both 5' → 3' and 3' → 5'",
+        "Randomly from the center"
+      ],
+      "correct_index": 1,
+      "explanation": "DNA polymerases add nucleotides exclusively to the free 3'-OH end, so synthesis always proceeds in the 5' → 3' direction."
+    },
+    {
+      "id": 121,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "On the lagging strand during DNA replication, short Okazaki fragments are joined together by the enzyme:",
+      "options": [
+        "DNA helicase",
+        "DNA primase",
+        "DNA ligase",
+        "Topoisomerase"
+      ],
+      "correct_index": 2,
+      "explanation": "DNA ligase catalyses the formation of phosphodiester bonds to seal nicks between adjacent Okazaki fragments."
+    },
+    {
+      "id": 122,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "In a transcription unit, if the coding strand of DNA has the sequence 5'-ATGCATGC-3', what is the sequence of the transcribed mRNA?",
+      "options": [
+        "5'-AUGCAUGC-3'",
+        "5'-UACGUACG-3'",
+        "3'-AUGCAUGC-5'",
+        "5'-CGUACGUA-3'"
+      ],
+      "correct_index": 0,
+      "explanation": "The mRNA sequence is identical to the coding strand (same 5'→3' polarity) except that Thymine (T) is replaced by Uracil (U)."
+    },
+    {
+      "id": 123,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "In eukaryotes, which RNA polymerase transcribes the precursor of mRNA (hnRNA)?",
+      "options": [
+        "RNA polymerase I",
+        "RNA polymerase II",
+        "RNA polymerase III",
+        "DNA polymerase III"
+      ],
+      "correct_index": 1,
+      "explanation": "RNA polymerase I transcribes rRNAs (28S, 18S, 5.8S); RNA polymerase II transcribes hnRNA; RNA polymerase III transcribes tRNA, 5srRNA, and snRNAs."
+    },
+    {
+      "id": 124,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "During post-transcriptional processing of eukaryotic hnRNA, capping adds which residue at the 5' end?",
+      "options": [
+        "Poly-adenylate residues",
+        "Methyl guanosine triphosphate (mGppp)",
+        "7-methyl adenosine",
+        "Formyl methionine"
+      ],
+      "correct_index": 1,
+      "explanation": "In capping, an unusual nucleotide—methyl guanosine triphosphate—is added to the 5'-end of hnRNA."
+    },
+    {
+      "id": 125,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "Which of the following is NOT a stop (nonsense) codon in the standard genetic code?",
+      "options": [
+        "UAA",
+        "UAG",
+        "UGA",
+        "UGG"
+      ],
+      "correct_index": 3,
+      "explanation": "UAA, UAG, and UGA are termination codons. UGG codes for the amino acid tryptophan."
+    },
+    {
+      "id": 126,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "The codon AUG has dual functions in translation: it acts as an initiator codon and also codes for:",
+      "options": [
+        "Valine",
+        "Methionine",
+        "Tryptophan",
+        "Phenylalanine"
+      ],
+      "correct_index": 1,
+      "explanation": "AUG is the start codon and specifies the amino acid methionine (Met)."
+    },
+    {
+      "id": 127,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "During translation, peptide bond formation in bacteria is catalysed by a ribozyme consisting of:",
+      "options": [
+        "16S rRNA",
+        "23S rRNA",
+        "5S rRNA",
+        "tRNA"
+      ],
+      "correct_index": 1,
+      "explanation": "In prokaryotes, the 23S rRNA component of the large ribosomal subunit acts as the peptidyl transferase ribozyme."
+    },
+    {
+      "id": 128,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "In the lac operon of E. coli, the structural genes z, y, and a encode which enzymes respectively?",
+      "options": [
+        "Permease, β-galactosidase, transacetylase",
+        "β-galactosidase, permease, transacetylase",
+        "Transacetylase, permease, β-galactosidase",
+        "β-galactosidase, transacetylase, permease"
+      ],
+      "correct_index": 1,
+      "explanation": "lac z codes for β-galactosidase, lac y codes for permease, and lac a codes for transacetylase."
+    },
+    {
+      "id": 129,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "In the lac operon, lactose (allolactose) acts as an inducer by:",
+      "options": [
+        "Binding directly to the promoter to recruit RNA polymerase",
+        "Binding to and inactivating the repressor protein so it cannot bind the operator",
+        "Cleaving the operator DNA sequence",
+        "Stopping translation of the i gene"
+      ],
+      "correct_index": 1,
+      "explanation": "The inducer binds to the repressor protein, causing a conformational change that prevents it from binding to the operator region."
+    },
+    {
+      "id": 130,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "According to the Human Genome Project (HGP), which human chromosome has the highest number of genes and which has the fewest?",
+      "options": [
+        "Chromosome 1 (most) and Y chromosome (fewest)",
+        "X chromosome (most) and Chromosome 21 (fewest)",
+        "Chromosome 1 (most) and Chromosome 22 (fewest)",
+        "Chromosome 2 (most) and Y chromosome (fewest)"
+      ],
+      "correct_index": 0,
+      "explanation": "Chromosome 1 has the most genes (2,968) and the Y chromosome has the fewest (231)."
+    },
+    {
+      "id": 131,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "Approximately what percentage of the human genome actually codes for proteins?",
+      "options": [
+        "Less than 2%",
+        "About 25%",
+        "About 50%",
+        "Over 80%"
+      ],
+      "correct_index": 0,
+      "explanation": "Less than 2 percent of the human genome codes for proteins; a large portion consists of repetitive sequences."
+    },
+    {
+      "id": 132,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "DNA fingerprinting, developed by Alec Jeffreys, primarily uses which repetitive DNA sequences as probes?",
+      "options": [
+        "Exons",
+        "VNTRs (Variable Number of Tandem Repeats / Minisatellites)",
+        "tRNA genes",
+        "Promoter boxes"
+      ],
+      "correct_index": 1,
+      "explanation": "Alec Jeffreys used satellite DNA (VNTRs) as probes because they show a very high degree of polymorphism among individuals."
+    },
+    {
+      "id": 133,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "In DNA fingerprinting, transfer of separated DNA fragments from agarose gel to a synthetic membrane (nitrocellulose or nylon) is called:",
+      "options": [
+        "Northern blotting",
+        "Western blotting",
+        "Southern blotting",
+        "Eastern blotting"
+      ],
+      "correct_index": 2,
+      "explanation": "Southern blotting transfers DNA fragments from a gel onto a nitrocellulose or nylon membrane for hybridisation with labelled probes."
+    },
+    {
+      "id": 134,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "Why is DNA chemically more stable and structurally less reactive than RNA?",
+      "options": [
+        "DNA has an extra 2'-OH group on its sugar",
+        "DNA lacks the reactive 2'-OH group and contains thymine instead of uracil",
+        "DNA is always single-stranded",
+        "DNA contains uracil which resists mutation"
+      ],
+      "correct_index": 1,
+      "explanation": "The absence of the reactive 2'-OH group in deoxyribose and the presence of thymine (5-methyl uracil) confer greater chemical stability to DNA."
+    },
+    {
+      "id": 135,
+      "subject": "Botany",
+      "topic": "Genetics",
+      "question": "In a bacterial transcription unit, the factor that transiently associates with core RNA polymerase to initiate transcription at the promoter is:",
+      "options": [
+        "Rho (ρ) factor",
+        "Sigma (σ) factor",
+        "Alpha (α) factor",
+        "Omega (ω) factor"
+      ],
+      "correct_index": 1,
+      "explanation": "Sigma (σ) factor directs initiation at the promoter, while Rho (ρ) factor is involved in termination."
+    },
+    {
+      "id": 136,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "The first recombinant DNA molecule was constructed in 1972 by Stanley Cohen and Herbert Boyer using an antibiotic resistance gene linked to a native plasmid of:",
+      "options": [
+        "Escherichia coli",
+        "Salmonella typhimurium",
+        "Agrobacterium tumefaciens",
+        "Bacillus thuringiensis"
+      ],
+      "correct_index": 1,
+      "explanation": "Cohen and Boyer isolated an antibiotic resistance gene from a plasmid of Salmonella typhimurium and transferred it into E. coli."
+    },
+    {
+      "id": 137,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "Restriction endonucleases are called 'molecular scissors' because they:",
+      "options": [
+        "Remove nucleotides only from the ends of DNA",
+        "Cut DNA at specific internal palindromic recognition sequences",
+        "Join two DNA fragments together",
+        "Synthesize DNA from an RNA template"
+      ],
+      "correct_index": 1,
+      "explanation": "Restriction endonucleases inspect the length of DNA and cleave both strands at specific palindromic recognition sequences."
+    },
+    {
+      "id": 138,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "In the restriction enzyme name 'EcoRI', the letter 'R' is derived from:",
+      "options": [
+        "The genus name",
+        "The species name",
+        "The name of the strain (RY 13)",
+        "The order of enzyme isolation"
+      ],
+      "correct_index": 2,
+      "explanation": "In EcoRI: 'E' = Escherichia, 'co' = coli, 'R' = strain RY 13, and 'I' = first enzyme isolated from that strain."
+    },
+    {
+      "id": 139,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "What is the palindromic recognition sequence for the restriction enzyme EcoRI?",
+      "options": [
+        "5'-GAATTC-3' / 3'-CTTAAG-5'",
+        "5'-GGATCC-3' / 3'-CCTAGG-5'",
+        "5'-AAGCTT-3' / 3'-TTCGAA-5'",
+        "5'-CTGCAG-3' / 3'-GACGTC-5'"
+      ],
+      "correct_index": 0,
+      "explanation": "EcoRI recognises 5'-GAATTC-3' and cuts between G and A on both strands, creating sticky ends."
+    },
+    {
+      "id": 140,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "During agarose gel electrophoresis, DNA fragments separate according to their size and migrate towards the:",
+      "options": [
+        "Cathode (negative electrode)",
+        "Anode (positive electrode)",
+        "Center of the gel",
+        "Sample wells"
+      ],
+      "correct_index": 1,
+      "explanation": "DNA is negatively charged due to phosphate groups, so it migrates towards the positively charged anode; smaller fragments move farther."
+    },
+    {
+      "id": 141,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "Separated DNA bands in an agarose gel are visualised as bright orange bands under UV light after staining with:",
+      "options": [
+        "Methylene blue",
+        "Ethidium bromide",
+        "Safranin",
+        "Crystal violet"
+      ],
+      "correct_index": 1,
+      "explanation": "Ethidium bromide intercalates into DNA and fluoresces bright orange when exposed to UV radiation."
+    },
+    {
+      "id": 142,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "The step of cutting out separated DNA bands from the agarose gel and extracting them from the gel piece is called:",
+      "options": [
+        "Spooling",
+        "Elution",
+        "Ligation",
+        "Downstream processing"
+      ],
+      "correct_index": 1,
+      "explanation": "Elution is the extraction of separated DNA fragments from the excised agarose gel piece."
+    },
+    {
+      "id": 143,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "In the cloning vector pBR322, the 'ori' site is responsible for:",
+      "options": [
+        "Providing resistance to ampicillin",
+        "Controlling the copy number and initiating replication of linked DNA",
+        "Coding for proteins involved in plasmid replication only",
+        "Inserting foreign DNA into the host chromosome"
+      ],
+      "correct_index": 1,
+      "explanation": "Origin of replication (ori) initiates replication and also controls the copy number of the linked DNA."
+    },
+    {
+      "id": 144,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "In pBR322, if a foreign DNA fragment is ligated at the BamHI restriction site, the recombinant plasmid loses resistance to:",
+      "options": [
+        "Ampicillin",
+        "Tetracycline",
+        "Kanamycin",
+        "Chloramphenicol"
+      ],
+      "correct_index": 1,
+      "explanation": "BamHI and SalI restriction sites lie within the tetracycline resistance gene (tet^R), causing insertional inactivation of tet^R."
+    },
+    {
+      "id": 145,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "In blue-white screening using the lacZ gene (coding for β-galactosidase), colonies containing recombinant plasmids appear:",
+      "options": [
+        "Blue in the presence of chromogenic substrate",
+        "White (colourless) due to insertional inactivation",
+        "Red due to anthocyanin",
+        "Green fluorescent"
+      ],
+      "correct_index": 1,
+      "explanation": "Insertion of foreign DNA into the β-galactosidase gene inactivates it, so recombinants cannot cleave the chromogenic substrate and produce white colonies."
+    },
+    {
+      "id": 146,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "Which pathogen of several dicot plants delivers 'T-DNA' via its Ti plasmid to transform normal plant cells into tumors?",
+      "options": [
+        "Bacillus thuringiensis",
+        "Agrobacterium tumefaciens",
+        "Thermus aquaticus",
+        "Meloidogyne incognita"
+      ],
+      "correct_index": 1,
+      "explanation": "Agrobacterium tumefaciens uses its Ti plasmid to transfer T-DNA; disarmed Ti plasmids are widely used as cloning vectors for plants."
+    },
+    {
+      "id": 147,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "In the biolistic (gene gun) method suitable for plant cells, cells are bombarded with high-velocity microparticles coated with DNA made of:",
+      "options": [
+        "Iron or copper",
+        "Gold or tungsten",
+        "Silver or aluminium",
+        "Zinc or nickel"
+      ],
+      "correct_index": 1,
+      "explanation": "In biolistics, inert heavy-metal microparticles of gold or tungsten coated with DNA are shot into target plant cells."
+    },
+    {
+      "id": 148,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "To make bacterial cells 'competent' to take up hydrophilic recombinant DNA, they are treated with a specific concentration of a divalent cation such as:",
+      "options": [
+        "Sodium (Na⁺)",
+        "Calcium (Ca²⁺)",
+        "Potassium (K⁺)",
+        "Chloride (Cl⁻)"
+      ],
+      "correct_index": 1,
+      "explanation": "Treating bacteria with Ca²⁺ followed by ice-incubation and brief heat shock at 42 °C enables DNA entry through cell wall pores."
+    },
+    {
+      "id": 149,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "To isolate pure DNA from fungal cells, the fungal cell wall is broken down using the enzyme:",
+      "options": [
+        "Lysozyme",
+        "Cellulase",
+        "Chitinase",
+        "Protease"
+      ],
+      "correct_index": 2,
+      "explanation": "Lysozyme digests bacterial walls, cellulase digests plant walls, and chitinase digests fungal cell walls."
+    },
+    {
+      "id": 150,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "Purified DNA is precipitated out as fine threads from aqueous solution by adding:",
+      "options": [
+        "Warm acetone",
+        "Chilled ethanol",
+        "Concentrated HCl",
+        "Liquid nitrogen"
+      ],
+      "correct_index": 1,
+      "explanation": "Adding chilled ethanol precipitates purified DNA out of solution, which can then be collected by spooling."
+    },
+    {
+      "id": 151,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "What is the correct sequence of the three steps in each cycle of Polymerase Chain Reaction (PCR)?",
+      "options": [
+        "Annealing → Denaturation → Extension",
+        "Denaturation → Annealing → Extension",
+        "Extension → Denaturation → Annealing",
+        "Denaturation → Extension → Annealing"
+      ],
+      "correct_index": 1,
+      "explanation": "Each PCR cycle consists of high-temperature denaturation (~94 °C), primer annealing (~50–65 °C), and extension (~72 °C)."
+    },
+    {
+      "id": 152,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "The thermostable DNA polymerase (Taq polymerase) used in PCR is isolated from the bacterium:",
+      "options": [
+        "Escherichia coli",
+        "Thermus aquaticus",
+        "Bacillus subtilis",
+        "Streptomyces albus"
+      ],
+      "correct_index": 1,
+      "explanation": "Taq polymerase from Thermus aquaticus remains active during the high-temperature denaturation step of PCR."
+    },
+    {
+      "id": 153,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "If 1 molecule of double-stranded DNA undergoes 30 cycles of PCR, approximately how many copies of the target DNA segment are produced?",
+      "options": [
+        "30 million",
+        "1 billion (2³⁰)",
+        "1 million",
+        "60"
+      ],
+      "correct_index": 1,
+      "explanation": "DNA doubles each cycle: 2³⁰ ≈ 1.07 × 10⁹ (roughly 1 billion copies)."
+    },
+    {
+      "id": 154,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "A stirred-tank bioreactor is usually cylindrical or has a curved base to:",
+      "options": [
+        "Reduce the cost of glass",
+        "Facilitate uniform mixing of the reactor contents",
+        "Prevent any oxygen from entering the medium",
+        "Stop bacterial growth during log phase"
+      ],
+      "correct_index": 1,
+      "explanation": "A curved base facilitates mixing, while the stirrer ensures even mixing and oxygen availability throughout the bioreactor."
+    },
+    {
+      "id": 155,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "Separation and purification of the biosynthetic product before it is ready for marketing is collectively known as:",
+      "options": [
+        "Upstream processing",
+        "Downstream processing",
+        "Spooling",
+        "Microinjection"
+      ],
+      "correct_index": 1,
+      "explanation": "Downstream processing includes separation, purification, formulation with preservatives, and quality-control testing."
+    },
+    {
+      "id": 156,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "Why does the Bt toxin protein produced by Bacillus thuringiensis NOT kill the Bacillus itself?",
+      "options": [
+        "Bacillus has a thick chitinous coat",
+        "The toxin exists as an inactive protoxin inside the bacterium",
+        "Bacillus rapidly digests the toxin with proteases",
+        "The toxin only acts at acidic pH"
+      ],
+      "correct_index": 1,
+      "explanation": "Bt toxin exists as an inactive protoxin in the bacterium and is converted to its active form only in the alkaline pH of the insect gut."
+    },
+    {
+      "id": 157,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "In Bt crops, which Cry genes control cotton bollworms and corn borer respectively?",
+      "options": [
+        "cryIAb controls cotton bollworms; cryIAc controls corn borer",
+        "cryIAc and cryIIAb control cotton bollworms; cryIAb controls corn borer",
+        "cryIIAb controls corn borer; cryIAb controls nematodes",
+        "cryIAc controls beetles only"
+      ],
+      "correct_index": 1,
+      "explanation": "Proteins encoded by cryIAc and cryIIAb control cotton bollworms, whereas cryIAb controls corn borer."
+    },
+    {
+      "id": 158,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "Activated Bt toxin kills susceptible insects by:",
+      "options": [
+        "Inhibiting DNA replication in insect neurons",
+        "Binding to midgut epithelial cells and creating pores that cause cell swelling and lysis",
+        "Blocking spiracles to prevent respiration",
+        "Digesting the insect's exoskeleton"
+      ],
+      "correct_index": 1,
+      "explanation": "Activated Bt toxin binds to midgut epithelial cells, forming pores that cause osmotic swelling, lysis, and death of the insect."
+    },
+    {
+      "id": 159,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "RNA interference (RNAi) was used to develop tobacco plants resistant to the root-infecting nematode:",
+      "options": [
+        "Caenorhabditis elegans",
+        "Meloidogyne incognita",
+        "Ascaris lumbricoides",
+        "Wuchereria bancrofti"
+      ],
+      "correct_index": 1,
+      "explanation": "Meloidogyne incognita infects tobacco roots; Agrobacterium vectors introduced nematode-specific genes producing dsRNA that triggered RNAi."
+    },
+    {
+      "id": 160,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "In RNA interference (RNAi), silencing of a specific mRNA occurs due to a complementary:",
+      "options": [
+        "Single-stranded DNA molecule",
+        "Double-stranded RNA (dsRNA) molecule",
+        "Single-stranded tRNA molecule",
+        "Ribosomal protein"
+      ],
+      "correct_index": 1,
+      "explanation": "Both sense and antisense RNA are produced in host cells, forming dsRNA that initiates RNAi and silences the parasite's specific mRNA."
+    },
+    {
+      "id": 161,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "Golden Rice is a genetically modified crop enriched with high levels of:",
+      "options": [
+        "Vitamin C",
+        "β-carotene (provitamin A)",
+        "Vitamin D",
+        "Vitamin B12"
+      ],
+      "correct_index": 1,
+      "explanation": "Golden Rice is biofortified with β-carotene (a precursor of Vitamin A) to combat Vitamin A deficiency."
+    },
+    {
+      "id": 162,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "Mature human insulin differs from pro-insulin because mature insulin:",
+      "options": [
+        "Contains A, B, and C peptide chains",
+        "Lacks the C-peptide and consists of A and B chains linked by disulphide bridges",
+        "Contains only a single polypeptide chain",
+        "Is linked by hydrogen bonds instead of disulphide bonds"
+      ],
+      "correct_index": 1,
+      "explanation": "During maturation, the C-peptide is removed, leaving the A and B polypeptide chains joined by disulphide bridges."
+    },
+    {
+      "id": 163,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "In 1983, Eli Lilly prepared genetically engineered human insulin (Humulin) by:",
+      "options": [
+        "Extracting it from pig pancreas",
+        "Producing A and B chains separately in E. coli and combining them via disulphide bonds",
+        "Synthesising pro-insulin in yeast and cleaving it with EcoRI",
+        "Inserting human pancreas cells into bacteria"
+      ],
+      "correct_index": 1,
+      "explanation": "Eli Lilly inserted DNA sequences for A and B chains separately into E. coli plasmids, extracted the chains, and joined them by disulphide bonds."
+    },
+    {
+      "id": 164,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "The first clinical gene therapy was performed in 1990 on a 4-year-old girl suffering from:",
+      "options": [
+        "Cystic fibrosis",
+        "Adenosine deaminase (ADA) deficiency",
+        "Sickle-cell anaemia",
+        "Haemophilia A"
+      ],
+      "correct_index": 1,
+      "explanation": "ADA deficiency impairs immune system function; functional ADA cDNA was introduced into the patient's lymphocytes using a retroviral vector."
+    },
+    {
+      "id": 165,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "A permanent cure for ADA deficiency via gene therapy would require introducing the functional ADA gene into:",
+      "options": [
+        "Mature peripheral lymphocytes every month",
+        "Cells isolated from bone marrow at early embryonic stages",
+        "Red blood cells of an adult",
+        "Liver cells via oral tablets"
+      ],
+      "correct_index": 1,
+      "explanation": "Since lymphocytes are not immortal, periodic infusions are needed; introducing the gene into bone marrow cells at early embryonic stages could be a permanent cure."
+    },
+    {
+      "id": 166,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "ELISA (Enzyme-Linked Immunosorbent Assay) is based on the principle of:",
+      "options": [
+        "DNA-RNA hybridisation",
+        "Antigen-antibody interaction",
+        "Polymerase chain amplification",
+        "Restriction fragment length polymorphism"
+      ],
+      "correct_index": 1,
+      "explanation": "ELISA detects infections by identifying pathogen antigens or antibodies synthesized against the pathogen."
+    },
+    {
+      "id": 167,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "In autoradiography using a radioactive single-stranded DNA or RNA probe, a mutated gene will NOT appear on the photographic film because:",
+      "options": [
+        "The mutated gene destroys the X-ray film",
+        "The probe has no complementarity with the mutated gene",
+        "Mutated genes do not contain phosphate",
+        "Autoradiography only works on proteins"
+      ],
+      "correct_index": 1,
+      "explanation": "Because the probe is complementary to the normal gene sequence, it fails to hybridise with the mutated sequence, which therefore does not appear on the film."
+    },
+    {
+      "id": 168,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "Over 95% of all existing transgenic animals are:",
+      "options": [
+        "Rabbits",
+        "Mice",
+        "Pigs",
+        "Sheep"
+      ],
+      "correct_index": 1,
+      "explanation": "Mice account for over 95% of transgenic animals due to their small size, short generation time, and well-studied genetics."
+    },
+    {
+      "id": 169,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "The human protein α-1-antitrypsin, produced in transgenic animals, is used to treat:",
+      "options": [
+        "Diabetes mellitus",
+        "Emphysema",
+        "Phenylketonuria",
+        "Rheumatoid arthritis"
+      ],
+      "correct_index": 1,
+      "explanation": "Human α-1-antitrypsin protects lung tissue from elastase damage and is used to treat emphysema."
+    },
+    {
+      "id": 170,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "The first transgenic cow, Rosie (1997), produced human protein-enriched milk (2.4 g/L) containing:",
+      "options": [
+        "Human growth hormone",
+        "Human alpha-lactalbumin",
+        "Human insulin",
+        "Human clotting factor IX"
+      ],
+      "correct_index": 1,
+      "explanation": "Rosie's milk contained human alpha-lactalbumin, making it nutritionally more balanced for human babies than natural cow milk."
+    },
+    {
+      "id": 171,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "Which Indian government body evaluates the validity of GM research and the safety of introducing GM organisms for public services?",
+      "options": [
+        "ICMR",
+        "GEAC (Genetic Engineering Approval Committee)",
+        "CSIR",
+        "NITI Aayog"
+      ],
+      "correct_index": 1,
+      "explanation": "The Genetic Engineering Approval Committee (GEAC) makes decisions regarding the validity of GM research and safety of GMOs in India."
+    },
+    {
+      "id": 172,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "Use of bio-resources by multinational companies and other organisations without proper authorisation and compensatory payment to the countries/people concerned is called:",
+      "options": [
+        "Bioprospecting",
+        "Biopiracy",
+        "Bioremediation",
+        "Biomagnification"
+      ],
+      "correct_index": 1,
+      "explanation": "Biopiracy is the unauthorized commercial exploitation of biological resources and traditional knowledge without fair compensation."
+    },
+    {
+      "id": 173,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "Which of the following is NOT one of the three critical research areas of biotechnology?",
+      "options": [
+        "Providing the best catalyst in the form of improved organism or pure enzyme",
+        "Creating optimal conditions through engineering for a catalyst to act",
+        "Downstream processing technologies to purify the protein/organic compound",
+        "Conventional cross-breeding of cattle without molecular tools"
+      ],
+      "correct_index": 3,
+      "explanation": "The three critical areas are best catalyst, optimal conditions via engineering, and downstream processing."
+    },
+    {
+      "id": 174,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "To ensure that a vector is easy to use for cloning, how many recognition sites should it ideally possess for each commonly used restriction enzyme?",
+      "options": [
+        "Very few, preferably a single recognition site",
+        "At least 5 to 10 recognition sites",
+        "Zero recognition sites",
+        "One site per 10 base pairs"
+      ],
+      "correct_index": 0,
+      "explanation": "Multiple recognition sites for the same enzyme would cut the vector into several fragments, complicating gene cloning."
+    },
+    {
+      "id": 175,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "In the pBR322 vector, the 'rop' gene codes for:",
+      "options": [
+        "Resistance to ampicillin",
+        "Proteins involved in the replication of the plasmid",
+        "Restriction endonuclease enzyme",
+        "RNA polymerase"
+      ],
+      "correct_index": 1,
+      "explanation": "The rop (repressor of primer) gene in pBR322 encodes proteins involved in regulating plasmid replication."
+    },
+    {
+      "id": 176,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "Why are retroviruses disarmed before being used as vectors to deliver desirable genes into animal cells?",
+      "options": [
+        "To increase their ability to cause cancer",
+        "To remove their disease-causing (tumor-inducing) ability while retaining gene delivery capability",
+        "To convert their RNA into cellulose",
+        "To make them infect only bacteria"
+      ],
+      "correct_index": 1,
+      "explanation": "Disarmed retroviruses retain the ability to introduce genetic material into animal cells without causing malignant transformation."
+    },
+    {
+      "id": 177,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "Direct injection of recombinant DNA into the nucleus of an animal cell is termed:",
+      "options": [
+        "Biolistics",
+        "Microinjection",
+        "Electroporation",
+        "Heat shock"
+      ],
+      "correct_index": 1,
+      "explanation": "Microinjection uses a fine micropipette to inject recombinant DNA directly into the nucleus of an animal cell."
+    },
+    {
+      "id": 178,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "When a protein-encoding gene is expressed in a heterologous host, the resulting protein is called a:",
+      "options": [
+        "Native protein",
+        "Recombinant protein",
+        "Protoxin",
+        "Histone protein"
+      ],
+      "correct_index": 1,
+      "explanation": "A protein produced by expressing a gene in a different (heterologous) host organism is termed a recombinant protein."
+    },
+    {
+      "id": 179,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "Which diagnostic technique can detect very low concentrations of HIV or bacteria in a patient long before symptoms appear?",
+      "options": [
+        "Routine urine microscopy",
+        "PCR (Polymerase Chain Reaction)",
+        "X-ray radiography",
+        "Blood group typing"
+      ],
+      "correct_index": 1,
+      "explanation": "PCR amplifies trace amounts of pathogen nucleic acid, enabling early detection of HIV and other infections."
+    },
+    {
+      "id": 180,
+      "subject": "Zoology",
+      "topic": "Biotechnology",
+      "question": "Transgenic mice are currently being used to test the safety of which vaccine before its use on humans?",
+      "options": [
+        "BCG vaccine",
+        "Polio vaccine",
+        "Tetanus toxoid",
+        "Rabies vaccine"
+      ],
+      "correct_index": 1,
+      "explanation": "Transgenic mice have been developed to test the safety of the polio vaccine; if proven reliable, they could replace monkeys for batch testing."
     }
   ]
 }
