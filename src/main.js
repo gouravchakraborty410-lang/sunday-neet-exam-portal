@@ -1411,7 +1411,11 @@ function renderReportsView() {
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
         <div>
           <h1 style="margin:0;font-size:22px;font-weight:800;">Full Exam Report</h1>
-          <p style="margin:2px 0 0;font-size:13px;color:var(--ink-secondary);">Complete NEET score breakdown, integrity log, and answer explanations.</p>
+          <p style="margin:2px 0 0;font-size:13px;color:var(--ink-secondary);">${
+            attempt.testType === 'quick'
+              ? 'Complete NEET score breakdown and answer explanations.'
+              : 'Complete NEET score breakdown, integrity log, and answer explanations.'
+          }</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           ${
@@ -1521,7 +1525,10 @@ function renderReportsView() {
         </div>
       </section>
 
-      <section class="card">
+      ${
+        attempt.testType === 'quick'
+          ? ''
+          : `<section class="card">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
           <h2 style="margin:0;font-size:16px;font-weight:800;">Proctoring &amp; Integrity Log</h2>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -1548,7 +1555,8 @@ function renderReportsView() {
                 })
                 .join('')
         }
-      </section>
+      </section>`
+      }
 
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
         <div class="pill-tabs">

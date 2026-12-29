@@ -284,17 +284,10 @@ export async function submitQuickTestAttempt(rawResponses = {}, options = {}) {
     autoSubmitted,
     submissionType: autoSubmitted ? 'time_up' : 'manual',
     violationReason: '',
-    proctoringLog: [
-      {
-        type: 'practice_session',
-        label: 'Anytime quick practice completed',
-        timestamp: formatIstDateTime(time.epochMs),
-        detail: `${paper.questionCount} questions • ${paper.maxMarks} marks • ${paper.durationMinutes}-min anytime practice drill`,
-      },
-    ],
+    proctoringLog: [],
     cameraVerified: false,
     fullscreenUsed: false,
-    deviceLabel: String(options?.deviceLabel || 'Practice Mode').slice(0, 40),
+    deviceLabel: '',
     locked: true,
     ...graded,
   };
