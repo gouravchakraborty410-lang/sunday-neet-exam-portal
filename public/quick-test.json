@@ -1,103 +1,288 @@
 {
-  "title": "Quick Topic Drill — Mixed High-Yield",
-  "description": "10-question anytime practice test (40 marks, 10 mins) covering Electrostatics, Optics, Kinetics, Bonding, Aldehydes, Photosynthesis, Cell Division, Excretion & Neural Control — all different from the Sunday mock.",
-  "durationMinutes": 10,
+  "title": "Quick Test — Human Reproduction",
+  "description": "20-question anytime practice drill (80 marks, 20 mins) on Human Reproduction · +4 correct, −1 wrong, 0 skipped.",
+  "durationMinutes": 20,
   "testType": "quick",
   "questions": [
     {
-      "id": "qt-phy-1",
-      "subject": "Physics",
-      "topic": "Electrostatics",
-      "question": "A parallel plate capacitor with air between its plates has capacitance C. If the distance between the plates is halved and the gap is completely filled with a dielectric of constant K = 4, the new capacitance becomes:",
-      "options": ["2C", "4C", "8C", "C/2"],
-      "correct_index": 2,
-      "explanation": "Capacitance is C = ε₀A/d. With dielectric constant K = 4 and separation d' = d/2, C' = Kε₀A/(d/2) = 2K(ε₀A/d) = 2 × 4 × C = 8C."
+      "id": "hr-1",
+      "subject": "Biology",
+      "topic": "Human Reproduction",
+      "question": "The testes are situated in the scrotum because it maintains a temperature:",
+      "options": {
+        "A": "2–2.5°C higher than body temperature",
+        "B": "2–2.5°C lower than body temperature",
+        "C": "Equal to body temperature",
+        "D": "5–6°C lower than body temperature"
+      },
+      "answer": "B",
+      "explanation": "Spermatogenesis needs a temperature 2–2.5°C below core body temperature."
     },
     {
-      "id": "qt-phy-2",
-      "subject": "Physics",
-      "topic": "Current Electricity",
-      "question": "Three resistors of resistance 6 Ω, 6 Ω, and 3 Ω are connected in parallel. What is the equivalent resistance of the combination?",
-      "options": ["15 Ω", "3.0 Ω", "1.5 Ω", "0.67 Ω"],
-      "correct_index": 2,
-      "explanation": "In parallel, 1/R_eq = 1/6 + 1/6 + 1/3 = 1/6 + 1/6 + 2/6 = 4/6 = 2/3 Ω⁻¹. Taking the reciprocal gives R_eq = 3/2 = 1.5 Ω."
+      "id": "hr-2",
+      "subject": "Biology",
+      "topic": "Human Reproduction",
+      "question": "Which is the correct pathway of sperm transport?",
+      "options": {
+        "A": "Rete testis → Seminiferous tubules → Epididymis → Vasa efferentia",
+        "B": "Seminiferous tubules → Vasa efferentia → Rete testis → Epididymis",
+        "C": "Seminiferous tubules → Rete testis → Vasa efferentia → Epididymis",
+        "D": "Seminiferous tubules → Epididymis → Rete testis → Vas deferens"
+      },
+      "answer": "C",
+      "explanation": "Sperms pass from seminiferous tubules to rete testis, vasa efferentia and then epididymis."
     },
     {
-      "id": "qt-phy-3",
-      "subject": "Physics",
-      "topic": "Ray Optics",
-      "question": "A concave mirror has a focal length of 15 cm. At what distance in front of the mirror should an object be placed to obtain a real, inverted image of the exact same size?",
-      "options": ["15 cm", "20 cm", "30 cm", "45 cm"],
-      "correct_index": 2,
-      "explanation": "A concave mirror forms a real, inverted image of equal size when the object is placed at the centre of curvature C, where u = R = 2f = 2 × 15 cm = 30 cm."
+      "id": "hr-3",
+      "subject": "Biology",
+      "topic": "Human Reproduction",
+      "question": "Leydig cells are present in the:",
+      "options": {
+        "A": "Interstitial spaces outside seminiferous tubules",
+        "B": "Lining of seminiferous tubules",
+        "C": "Epididymis",
+        "D": "Prostate gland"
+      },
+      "answer": "A",
+      "explanation": "Leydig (interstitial) cells lie between the tubules and secrete androgens."
     },
     {
-      "id": "qt-che-1",
-      "subject": "Chemistry",
-      "topic": "Chemical Bonding",
-      "question": "According to VSEPR theory, what is the molecular geometry of the SF₆ molecule?",
-      "options": ["Trigonal bipyramidal", "Octahedral", "Square pyramidal", "Tetrahedral"],
-      "correct_index": 1,
-      "explanation": "Sulphur in SF₆ undergoes sp³d² hybridisation with 6 bonding pairs and 0 lone pairs around the central atom, resulting in a symmetrical octahedral geometry with 90° bond angles."
+      "id": "hr-4",
+      "subject": "Biology",
+      "topic": "Human Reproduction",
+      "question": "Which of the following is NOT a male accessory gland?",
+      "options": {
+        "A": "Seminal vesicle",
+        "B": "Prostate",
+        "C": "Bulbourethral gland",
+        "D": "Bartholin's gland"
+      },
+      "answer": "D",
+      "explanation": "Bartholin's glands belong to the female reproductive system."
     },
     {
-      "id": "qt-che-2",
-      "subject": "Chemistry",
-      "topic": "Chemical Kinetics",
-      "question": "A first-order reaction has a rate constant k = 0.693 min⁻¹. What is its half-life (t₁/₂)?",
-      "options": ["0.5 min", "1.0 min", "1.44 min", "2.0 min"],
-      "correct_index": 1,
-      "explanation": "For a first-order reaction, half-life is independent of initial concentration: t₁/₂ = ln(2)/k ≈ 0.693 / 0.693 min⁻¹ = 1.0 min."
+      "id": "hr-5",
+      "subject": "Biology",
+      "topic": "Human Reproduction",
+      "question": "The correct order of the parts of the fallopian tube, starting from the ovary, is:",
+      "options": {
+        "A": "Isthmus → Ampulla → Infundibulum",
+        "B": "Infundibulum → Ampulla → Isthmus",
+        "C": "Ampulla → Infundibulum → Isthmus",
+        "D": "Infundibulum → Isthmus → Ampulla"
+      },
+      "answer": "B",
+      "explanation": "The funnel-shaped infundibulum is nearest the ovary, followed by the ampulla and isthmus."
     },
     {
-      "id": "qt-che-3",
-      "subject": "Chemistry",
-      "topic": "Aldehydes & Ketones",
-      "question": "Which chemical test specifically distinguishes aldehydes from ketones by producing a bright silver mirror?",
-      "options": ["Lucas test", "Tollens' test", "Iodoform test", "Ferric chloride test"],
-      "correct_index": 1,
-      "explanation": "Aldehydes reduce ammoniacal silver nitrate (Tollens' reagent, [Ag(NH₃)₂]⁺) upon gentle warming to deposit metallic silver as a mirror on the tube walls; simple ketones do not react."
+      "id": "hr-6",
+      "subject": "Biology",
+      "topic": "Human Reproduction",
+      "question": "The layer of the uterus that undergoes cyclical changes during the menstrual cycle is the:",
+      "options": {
+        "A": "Perimetrium",
+        "B": "Myometrium",
+        "C": "Endometrium",
+        "D": "Serosa"
+      },
+      "answer": "C",
+      "explanation": "The glandular endometrium proliferates and is shed during the cycle."
     },
     {
-      "id": "qt-bot-1",
-      "subject": "Botany",
-      "topic": "Photosynthesis in Higher Plants",
-      "question": "In the C₄ (Hatch–Slack) photosynthetic pathway, the primary CO₂ acceptor in mesophyll cells is:",
-      "options": ["RuBP (5C)", "PEP (3C)", "OAA (4C)", "PGA (3C)"],
-      "correct_index": 1,
-      "explanation": "In C₄ plants, mesophyll cells fix atmospheric CO₂ onto the 3-carbon compound phosphoenolpyruvate (PEP) using PEP carboxylase to produce the 4-carbon acid oxaloacetate (OAA)."
+      "id": "hr-7",
+      "subject": "Biology",
+      "topic": "Human Reproduction",
+      "question": "How many functional sperms and ova are formed from 100 primary spermatocytes and 100 primary oocytes respectively?",
+      "options": {
+        "A": "400 and 100",
+        "B": "200 and 100",
+        "C": "400 and 400",
+        "D": "100 and 400"
+      },
+      "answer": "A",
+      "explanation": "Each primary spermatocyte gives 4 sperms; each primary oocyte gives 1 ovum."
     },
     {
-      "id": "qt-bot-2",
-      "subject": "Botany",
-      "topic": "Cell Cycle & Division",
-      "question": "Crossing over between non-sister chromatids of homologous chromosomes takes place during which substage of meiosis prophase I?",
-      "options": ["Leptotene", "Zygotene", "Pachytene", "Diakinesis"],
-      "correct_index": 2,
-      "explanation": "During pachytene, tetrads become clearly visible and recombination nodules form where crossing over occurs between non-sister chromatids via the enzyme recombinase."
+      "id": "hr-8",
+      "subject": "Biology",
+      "topic": "Human Reproduction",
+      "question": "The first meiotic division of the primary oocyte is completed:",
+      "options": {
+        "A": "During foetal life",
+        "B": "At puberty in all oocytes",
+        "C": "After fertilisation",
+        "D": "Within the tertiary follicle before ovulation"
+      },
+      "answer": "D",
+      "explanation": "It occurs in the tertiary follicle, producing a secondary oocyte and first polar body."
     },
     {
-      "id": "qt-zoo-1",
-      "subject": "Zoology",
-      "topic": "Excretory Products & Elimination",
-      "question": "Which segment of the nephron reabsorbs nearly 70–80% of electrolytes and water along with essential nutrients?",
-      "options": ["Proximal convoluted tubule (PCT)", "Thin ascending limb of Henle's loop", "Distal convoluted tubule (DCT)", "Collecting duct"],
-      "correct_index": 0,
-      "explanation": "The PCT is lined by simple cuboidal brush-border epithelium that greatly increases surface area, reabsorbing almost all essential nutrients and 70–80% of electrolytes and water."
+      "id": "hr-9",
+      "subject": "Biology",
+      "topic": "Human Reproduction",
+      "question": "The acrosome of a sperm is mainly derived from the:",
+      "options": {
+        "A": "Mitochondria",
+        "B": "Golgi apparatus",
+        "C": "Centriole",
+        "D": "Nucleolus"
+      },
+      "answer": "B",
+      "explanation": "The Golgi apparatus forms the enzyme-filled acrosome during spermiogenesis."
     },
     {
-      "id": "qt-zoo-2",
-      "subject": "Zoology",
-      "topic": "Neural Control & Coordination",
-      "question": "In a resting neuron, the axonal membrane is:",
-      "options": [
-        "More permeable to Na⁺, nearly impermeable to K⁺",
-        "More permeable to K⁺, nearly impermeable to Na⁺",
-        "Equally permeable to both Na⁺ and K⁺",
-        "Completely impermeable to both Na⁺ and K⁺"
-      ],
-      "correct_index": 1,
-      "explanation": "At resting potential, the axonal membrane is comparatively more permeable to potassium ions (K⁺) and nearly impermeable to sodium ions (Na⁺) and negatively charged intracellular proteins."
+      "id": "hr-10",
+      "subject": "Biology",
+      "topic": "Human Reproduction",
+      "question": "Spermiation refers to:",
+      "options": {
+        "A": "Transformation of spermatids into spermatozoa",
+        "B": "Formation of spermatogonia",
+        "C": "Release of sperms from seminiferous tubules",
+        "D": "Ejaculation of semen"
+      },
+      "answer": "C",
+      "explanation": "Sperm heads embedded in Sertoli cells are released into the lumen."
+    },
+    {
+      "id": "hr-11",
+      "subject": "Biology",
+      "topic": "Human Reproduction",
+      "question": "Ovulation in a typical 28-day cycle is triggered by:",
+      "options": {
+        "A": "LH surge",
+        "B": "Fall in estrogen",
+        "C": "Rise in progesterone alone",
+        "D": "Secretion of hCG"
+      },
+      "answer": "A",
+      "explanation": "The mid-cycle LH surge ruptures the Graafian follicle around day 14."
+    },
+    {
+      "id": "hr-12",
+      "subject": "Biology",
+      "topic": "Human Reproduction",
+      "question": "Which hormone is chiefly secreted by the corpus luteum to maintain the endometrium?",
+      "options": {
+        "A": "FSH",
+        "B": "Oxytocin",
+        "C": "Prolactin",
+        "D": "Progesterone"
+      },
+      "answer": "D",
+      "explanation": "Progesterone maintains the endometrium for implantation and pregnancy."
+    },
+    {
+      "id": "hr-13",
+      "subject": "Biology",
+      "topic": "Human Reproduction",
+      "question": "Fertilisation in humans normally occurs at the:",
+      "options": {
+        "A": "Isthmus–uterus junction",
+        "B": "Ampullary region",
+        "C": "Cervix",
+        "D": "Fimbriae"
+      },
+      "answer": "B",
+      "explanation": "Sperm and ovum meet in the ampulla, or ampullary–isthmic junction."
+    },
+    {
+      "id": "hr-14",
+      "subject": "Biology",
+      "topic": "Human Reproduction",
+      "question": "The secondary oocyte completes meiosis II:",
+      "options": {
+        "A": "Before ovulation",
+        "B": "During implantation",
+        "C": "After entry of the sperm",
+        "D": "At puberty"
+      },
+      "answer": "C",
+      "explanation": "Sperm entry induces completion of meiosis II, forming the ovum and second polar body."
+    },
+    {
+      "id": "hr-15",
+      "subject": "Biology",
+      "topic": "Human Reproduction",
+      "question": "At which stage does the embryo get implanted in the uterus?",
+      "options": {
+        "A": "Blastocyst",
+        "B": "Zygote",
+        "C": "Two-celled stage",
+        "D": "Gastrula"
+      },
+      "answer": "A",
+      "explanation": "The trophoblast of the blastocyst attaches to the endometrium."
+    },
+    {
+      "id": "hr-16",
+      "subject": "Biology",
+      "topic": "Human Reproduction",
+      "question": "Which set of hormones is produced in women only during pregnancy?",
+      "options": {
+        "A": "FSH, LH, estrogen",
+        "B": "Estrogen, progesterone, prolactin",
+        "C": "Oxytocin, FSH, relaxin",
+        "D": "hCG, hPL, relaxin"
+      },
+      "answer": "D",
+      "explanation": "NCERT states hCG, hPL and relaxin are produced only during pregnancy."
+    },
+    {
+      "id": "hr-17",
+      "subject": "Biology",
+      "topic": "Human Reproduction",
+      "question": "The signals for parturition originate from the:",
+      "options": {
+        "A": "Maternal pituitary only",
+        "B": "Fully developed foetus and placenta",
+        "C": "Corpus luteum",
+        "D": "Mammary glands"
+      },
+      "answer": "B",
+      "explanation": "These signals induce mild contractions (foetal ejection reflex), triggering oxytocin release."
+    },
+    {
+      "id": "hr-18",
+      "subject": "Biology",
+      "topic": "Human Reproduction",
+      "question": "Colostrum is especially important for the newborn because it is rich in:",
+      "options": {
+        "A": "IgE",
+        "B": "IgM",
+        "C": "IgA",
+        "D": "IgD"
+      },
+      "answer": "C",
+      "explanation": "IgA antibodies in colostrum provide passive immunity."
+    },
+    {
+      "id": "hr-19",
+      "subject": "Biology",
+      "topic": "Human Reproduction",
+      "question": "Match: (P) Sertoli cells, (Q) Leydig cells, (R) Cumulus oophorus, (S) Zona pellucida with (1) Androgens, (2) Nutrition to germ cells, (3) Membrane around the oocyte, (4) Follicular cells connecting ovum to follicle wall.",
+      "options": {
+        "A": "P-2, Q-1, R-4, S-3",
+        "B": "P-1, Q-2, R-4, S-3",
+        "C": "P-2, Q-1, R-3, S-4",
+        "D": "P-4, Q-1, R-2, S-3"
+      },
+      "answer": "A",
+      "explanation": "Sertoli cells nourish germ cells, Leydig cells secrete androgens, cumulus holds the oocyte and zona pellucida surrounds it."
+    },
+    {
+      "id": "hr-20",
+      "subject": "Biology",
+      "topic": "Human Reproduction",
+      "question": "Assertion (A): Menstruation occurs if the released ovum is not fertilised. Reason (R): Degeneration of the corpus luteum lowers progesterone, causing the endometrium to break down.",
+      "options": {
+        "A": "A is true but R is false",
+        "B": "A is false but R is true",
+        "C": "Both A and R are true, but R does not explain A",
+        "D": "Both A and R are true, and R explains A"
+      },
+      "answer": "D",
+      "explanation": "Without fertilisation the corpus luteum regresses and the endometrium is shed."
     }
   ]
 }
