@@ -528,7 +528,17 @@ app.get('/api/admin/status', async (req, res) => {
   }
 });
 
-app.get('/api/admin/template', (_req, res) => {
+app.get('/api/admin/template', async (req, res) => {
+  try {
+    const decoded = await verifyBearerToken(req, true);
+    if (!isAdminUser(decoded)) {
+      res.status(403).json({ error: 'Only the portal owner can access admin resources.' });
+      return;
+    }
+  } catch (err) {
+    res.status(err.status || 401).json({ error: err.message || 'Administrator sign-in required.' });
+    return;
+  }
   const template = {
     title: 'Sunday NEET Mock Test — Set 01',
     description: '180-question or custom practice paper (+4 correct, -1 wrong, 0 skipped).',

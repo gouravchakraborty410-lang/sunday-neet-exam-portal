@@ -147,28 +147,7 @@ function hashPaperVersion(questions, tag) {
 export async function loadStaticPaper(forceReload = false) {
   if (!forceReload && loadedPaperCache) return loadedPaperCache;
 
-  // Prefer browser-uploaded custom override if saved via Admin modal
-  try {
-    const rawLocal = localStorage.getItem(STORAGE_CUSTOM_PAPER_KEY);
-    if (rawLocal) {
-      const parsed = JSON.parse(rawLocal);
-      const normalized = normalizeQuestionsPayload(parsed.payload, {
-        title: parsed.title,
-        description: parsed.description,
-        scheduledDate: parsed.scheduledDate,
-      });
-      loadedPaperCache = {
-        ...normalized,
-        examVersion: hashPaperVersion(normalized.questions, 'local'),
-        isSample: false,
-        isLocalOverride: true,
-        updatedAt: parsed.updatedAt || new Date().toISOString(),
-      };
-      return loadedPaperCache;
-    }
-  } catch {
-    localStorage.removeItem(STORAGE_CUSTOM_PAPER_KEY);
-  }
+  // Static GitHub Pages builds load only the repository-published ./questions.json (owner-only via GitHub repo permissions).
 
   const res = await fetch(`./questions.json?t=${Date.now()}`, { cache: 'no-store' });
   if (!res.ok) {
@@ -227,7 +206,7 @@ export async function getStaticExamResponse() {
     updatedAt: paper.updatedAt,
     time,
     existingAttempt,
-    isAdmin: true,
+    isAdmin: false,
     persistenceAvailable: true,
     staticMode: true,
   };

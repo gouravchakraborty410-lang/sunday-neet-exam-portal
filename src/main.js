@@ -173,7 +173,10 @@ async function fetchExamPortalData() {
     }
 
     state.exam = data;
-    state.isAdmin = STATIC_MODE ? true : Boolean(data.isAdmin);
+    state.isAdmin = STATIC_MODE ? false : Boolean(data.isAdmin);
+    if (!state.isAdmin && state.activeModal === 'admin') {
+      state.activeModal = null;
+    }
     setTimeAnchor(data.time);
     state.lastSyncedPhase = data.time.phase;
     state.error = null;
@@ -588,9 +591,11 @@ function renderHeader() {
               : ''
           }
 
-          <button class="btn btn-secondary btn-sm" id="btn-open-admin" type="button">
-            Admin
-          </button>
+          ${
+            !STATIC_MODE && state.user && state.isAdmin
+              ? `<button class="btn btn-secondary btn-sm" id="btn-open-admin" type="button">Admin</button>`
+              : ''
+          }
 
           ${
             STATIC_MODE
@@ -638,13 +643,22 @@ function renderAuthAlert() {
 
 function renderSampleNotice() {
   if (!state.exam?.isSample) return '';
+  const isOwner = Boolean(!STATIC_MODE && state.user && state.isAdmin);
   return `
     <div class="notice-banner info">
       <div class="notice-body">
         <strong>Sample NEET question paper loaded</strong>
-        <span>No custom <code>questions.json</code> has been published yet. Replace it anytime from the Admin upload panel.</span>
+        <span>${
+          isOwner
+            ? 'No custom <code>questions.json</code> has been published yet. Replace it anytime from the Admin upload panel.'
+            : 'Placeholder practice paper currently loaded until the exam administrator publishes the Sunday test.'
+        }</span>
       </div>
-      <button class="btn btn-secondary btn-sm" id="btn-sample-to-admin" type="button">Upload questions.json</button>
+      ${
+        isOwner
+          ? `<button class="btn btn-secondary btn-sm" id="btn-sample-to-admin" type="button">Upload questions.json</button>`
+          : ''
+      }
     </div>
   `;
 }
@@ -1249,11 +1263,7 @@ function renderAdminModal() {
           Sign in with your administrator Google account to upload or replace the Sunday <code>questions.json</code> paper.
         </p>
         <button class="btn btn-primary btn-lg" id="btn-admin-signin" type="button">Sign in with Google</button>
-        <div style="margin-top:16px;">
-          <a class="btn btn-ghost btn-sm" href="/api/admin/template" download="questions-template.json">
-            Download sample template JSON
-          </a>
-        </div>
+
       </div>
     `;
   } else if (!STATIC_MODE && !state.isAdmin) {
@@ -1287,7 +1297,7 @@ function renderAdminModal() {
           ${
             STATIC_MODE
               ? `<button class="btn btn-secondary btn-sm" id="btn-download-template" type="button">Download Template</button>`
-              : `<a class="btn btn-secondary btn-sm" href="/api/admin/template" download="questions-template.json">Download Template</a>`
+              : `<button class="btn btn-secondary btn-sm" id="btn-download-template" type="button">Download Template</button>`
           }
         </div>
 
@@ -1626,6 +1636,9 @@ function bindEvents() {
     state.unsubAttempts = null;
     if (fbMod) await fbMod.signOutUser();
     state.isAdmin = false;
+    if (state.activeModal === 'admin') {
+      state.activeModal = null;
+    }
     if (state.reviewPersisted) {
       state.activeAttempt = null;
       state.reviewPersisted = false;
@@ -1639,6 +1652,7 @@ function bindEvents() {
   });
 
   const openAdmin = () => {
+    if (STATIC_MODE || !state.user || !state.isAdmin) return;
     state.adminStatusMsg = null;
     state.activeModal = 'admin';
     render();
@@ -1760,14 +1774,22 @@ function bindEvents() {
   }
   document.getElementById('btn-publish-paper')?.addEventListener('click', publishAdminPaper);
   document.getElementById('btn-reset-sample')?.addEventListener('click', resetSamplePaper);
-  document.getElementById('btn-download-template')?.addEventListener('click', () => {
-    const blob = new Blob([buildTemplateQuestionsJson()], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'questions-template.json';
-    a.click();
-    URL.revokeObjectURL(url);
+  document.getElementById('btn-download-template')?.addEventListener('click', async () => {
+    if (STATIC_MODE) return;
+    try {
+      const headers = await getAuthHeaders();
+      const res = await fetch('/api/admin/template', { headers });
+      if (!res.ok) throw new Error('Administrator sign-in required.');
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'questions-template.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      showToast(err.message || 'Unable to download template.');
+    }
   });
   document.getElementById('btn-download-draft')?.addEventListener('click', () => {
     if (!state.adminDraft?.rawPayload) return;
