@@ -177,20 +177,65 @@ export function getStaticSavedAttempts() {
 }
 
 function saveStaticAttempt(attempt) {
-  const existing = getStaticSavedAttempts().filter(
-    (a) => !(a.examVersion === attempt.examVersion && a.windowKey === attempt.windowKey)
-  );
+  const existing = getStaticSavedAttempts().filter((a) => {
+    if (attempt.testType === 'quick') return a.id !== attempt.id;
+    return !(a.examVersion === attempt.examVersion && a.windowKey === attempt.windowKey);
+  });
   existing.unshift(attempt);
-  localStorage.setItem(STORAGE_ATTEMPTS_KEY, JSON.stringify(existing.slice(0, 25)));
+  localStorage.setItem(STORAGE_ATTEMPTS_KEY, JSON.stringify(existing.slice(0, 40)));
   return existing;
+}
+
+let quickPaperCache = null;
+
+export async function loadQuickTestPaper(forceReload = false) {
+  if (!forceReload && quickPaperCache) return quickPaperCache;
+  const res = await fetch(`./quick-test.json?t=${Date.now()}`, { cache: 'no-store' });
+  if (!res.ok) {
+    throw new Error(`Could not load ./quick-test.json (HTTP ${res.status}).`);
+  }
+  const raw = await res.json();
+  const normalized = normalizeQuestionsPayload(raw);
+  const topics = Array.from(
+    new Set((raw.questions || []).map((q) => String(q?.topic || '').trim()).filter(Boolean))
+  );
+  quickPaperCache = {
+    ...normalized,
+    durationMinutes: Number(raw.durationMinutes) || 10,
+    testType: 'quick',
+    topics,
+    examVersion: hashPaperVersion(normalized.questions, 'quick'),
+  };
+  return quickPaperCache;
 }
 
 export async function getStaticExamResponse() {
   const paper = await loadStaticPaper(false);
+  let quickTest = null;
+  try {
+    const qp = await loadQuickTestPaper(false);
+    quickTest = {
+      title: qp.title,
+      description: qp.description,
+      durationMinutes: qp.durationMinutes,
+      questionCount: qp.questionCount,
+      maxMarks: qp.maxMarks,
+      subjects: qp.subjects,
+      subjectCounts: qp.subjectCounts,
+      topics: qp.topics,
+      examVersion: qp.examVersion,
+      questions: stripAnswersForLiveExam(qp.questions),
+    };
+  } catch {
+    quickTest = null;
+  }
+
   const time = await getStaticTimePayload(paper.scheduledDate || '');
   const savedAttempts = getStaticSavedAttempts();
   const existingAttempt =
-    savedAttempts.find((a) => a.examVersion === paper.examVersion && a.windowKey === time.windowKey) || null;
+    savedAttempts.find(
+      (a) => a.testType !== 'quick' && a.examVersion === paper.examVersion && a.windowKey === time.windowKey
+    ) || null;
 
   const basePayload = {
     title: paper.title,
@@ -206,6 +251,7 @@ export async function getStaticExamResponse() {
     updatedAt: paper.updatedAt,
     time,
     existingAttempt,
+    quickTest,
     isAdmin: false,
     persistenceAvailable: true,
     staticMode: true,
@@ -222,6 +268,40 @@ export async function getStaticExamResponse() {
   };
 }
 
+export async function submitQuickTestAttempt(rawResponses = {}, options = {}) {
+  const paper = await loadQuickTestPaper(false);
+  const time = await getStaticTimePayload('');
+  const graded = gradeAttempt(paper.questions, rawResponses);
+  const datePart = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date(time.epochMs));
+  const autoSubmitted = Boolean(options?.autoSubmitted);
+  const attempt = {
+    id: `quick_${Date.now()}`,
+    testType: 'quick',
+    examVersion: paper.examVersion,
+    examTitle: paper.title,
+    windowKey: datePart,
+    submittedAt: new Date(time.epochMs).toISOString(),
+    autoSubmitted,
+    submissionType: autoSubmitted ? 'time_up' : 'manual',
+    violationReason: '',
+    proctoringLog: [
+      {
+        type: 'practice_session',
+        label: 'Anytime quick practice completed',
+        timestamp: formatIstDateTime(time.epochMs),
+        detail: `${paper.questionCount} questions • ${paper.maxMarks} marks • ${paper.durationMinutes}-min anytime practice drill`,
+      },
+    ],
+    cameraVerified: false,
+    fullscreenUsed: false,
+    deviceLabel: String(options?.deviceLabel || 'Practice Mode').slice(0, 40),
+    locked: true,
+    ...graded,
+  };
+  const savedAttempts = saveStaticAttempt(attempt);
+  return { attempt, alreadySubmitted: false, time, savedAttempts };
+}
+
 export async function submitStaticAttempt(rawResponses = {}, options = {}) {
   const autoSubmitted = typeof options === 'boolean' ? options : Boolean(options?.autoSubmitted);
   const meta = typeof options === 'object' && options ? options : {};
@@ -233,7 +313,7 @@ export async function submitStaticAttempt(rawResponses = {}, options = {}) {
   }
 
   const existing = getStaticSavedAttempts().find(
-    (a) => a.examVersion === paper.examVersion && a.windowKey === time.windowKey
+    (a) => a.testType !== 'quick' && a.examVersion === paper.examVersion && a.windowKey === time.windowKey
   );
   if (existing) {
     return { attempt: existing, alreadySubmitted: true, time, savedAttempts: getStaticSavedAttempts() };
@@ -249,6 +329,7 @@ export async function submitStaticAttempt(rawResponses = {}, options = {}) {
         : 'manual';
   const attempt = {
     id: `${paper.examVersion}_${time.windowKey}`,
+    testType: 'sunday',
     examVersion: paper.examVersion,
     examTitle: paper.title,
     windowKey: time.windowKey,

@@ -3,6 +3,7 @@ import { formatIstDateTime, normalizeQuestionsPayload } from '../lib/exam-utils.
 import {
   getStaticExamResponse,
   getStaticTimePayload,
+  submitQuickTestAttempt,
   submitStaticAttempt,
 } from './static-mode.js';
 
@@ -56,6 +57,12 @@ const state = {
   attemptSearch: '',
   attemptStatusFilter: 'all',
   selectedReportId: 'latest', // 'latest' | attempt.id
+
+  // Quick practice test state (always available, any time)
+  quickTest: null,
+  activeSessionKind: null, // 'sunday' | 'quick' | null
+  quickEndEpochMs: 0,
+  savedMistakeFilter: 'all', // 'all' | 'sunday' | 'quick'
 
   // Proctored exam session state
   examSessionActive: false, // true only after passing pre-flight camera + fullscreen check
@@ -222,7 +229,7 @@ function computeUserStats() {
   }
 
   // Unique IST Sunday windows streak count
-  const uniqueWindows = new Set(list.map((a) => a.windowKey).filter(Boolean));
+  const uniqueWindows = new Set(list.filter((a) => a.testType !== 'quick').map((a) => a.windowKey).filter(Boolean));
   const subMap = new Map();
   for (const a of list) {
     for (const s of a.subjectBreakdown || []) {
@@ -288,6 +295,8 @@ function teardownProctoring() {
     proctorStream = null;
   }
   state.examSessionActive = false;
+  state.activeSessionKind = null;
+  state.quickEndEpochMs = 0;
   state.cameraVerified = false;
   document.body.classList.remove('exam-locked');
   exitExamFullscreen();
@@ -317,6 +326,7 @@ async function fetchExamPortalData() {
     }
 
     state.exam = data;
+    state.quickTest = data.quickTest || null;
     state.isAdmin = STATIC_MODE ? false : Boolean(data.isAdmin);
     if (!state.isAdmin && state.activeModal === 'admin') {
       state.activeModal = null;
@@ -328,7 +338,7 @@ async function fetchExamPortalData() {
     if (data.existingAttempt) {
       state.activeAttempt = data.existingAttempt;
       state.reviewPersisted = true;
-      if (state.examSessionActive) {
+      if (state.examSessionActive && state.activeSessionKind !== 'quick') {
         teardownProctoring();
       }
       if (state.selectedReportId === 'latest') {
@@ -389,14 +399,31 @@ async function submitCurrentAttempt({ submissionType = 'manual', autoSubmitted =
   }
 
   // Always stop camera + unlock fullscreen on submission / violation
+  const isQuickSession = state.activeSessionKind === 'quick';
   const capturedCameraVerified = state.cameraVerified;
   const capturedFullscreenUsed = state.fullscreenUsed;
   const capturedLog = [...state.proctoringLog];
   teardownProctoring();
   render();
-
   try {
-    if (STATIC_MODE) {
+    if (isQuickSession) {
+      const data = await submitQuickTestAttempt(state.responses, {
+        autoSubmitted: submissionType === 'time_up' || autoSubmitted,
+      });
+      state.activeAttempt = data.attempt;
+      state.pastAttempts = data.savedAttempts || state.pastAttempts;
+      state.selectedReportId = data.attempt.id;
+      state.reviewPersisted = true;
+      state.violationLock = null;
+      state.error = null;
+      state.activeTab = 'reports';
+      if (data.time) setTimeAnchor(data.time);
+      showToast(
+        submissionType === 'time_up'
+          ? 'Quick Test time is up! Graded & wrong answers saved.'
+          : 'Quick Test submitted! Wrong answers added to Saved.'
+      );
+    } else if (STATIC_MODE) {
       const data = await submitStaticAttempt(state.responses, {
         autoSubmitted,
         submissionType,
@@ -602,6 +629,8 @@ async function handleLaunchProctoredExam() {
   state.preflightBusy = false;
   state.activeModal = null;
   state.examSessionActive = true;
+  state.activeSessionKind = 'sunday';
+  state.quickEndEpochMs = 0;
   state.proctoringLog = [];
   state.violationLock = null;
   state.activeIndex = 0;
@@ -631,6 +660,37 @@ async function handleLaunchProctoredExam() {
   proctorMonitor.start();
 }
 
+function handleStartQuickTest() {
+  if (!state.quickTest?.questions?.length) {
+    showToast('Quick test is unavailable right now.');
+    return;
+  }
+  state.activeModal = null;
+  state.examSessionActive = true;
+  state.activeSessionKind = 'quick';
+  state.quickEndEpochMs = nowAuthoritativeMs() + (state.quickTest.durationMinutes || 10) * 60_000;
+  state.activeIndex = 0;
+  state.subjectFilter = 'All';
+  state.responses = {};
+  state.markedForReview.clear();
+  state.proctoringLog = [];
+  state.violationLock = null;
+  state.autoSubmitTriggered = false;
+  state.error = null;
+  render();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function handleExitQuickTest() {
+  state.examSessionActive = false;
+  state.activeSessionKind = null;
+  state.quickEndEpochMs = 0;
+  state.responses = {};
+  state.markedForReview.clear();
+  state.activeModal = null;
+  render();
+}
+
 function cancelPreflightModal() {
   state.activeModal = null;
   if (!state.examSessionActive && proctorStream) {
@@ -641,8 +701,22 @@ function cancelPreflightModal() {
   render();
 }
 
+function getActiveSessionQuestions() {
+  if (state.activeSessionKind === 'quick') {
+    return state.quickTest?.questions || [];
+  }
+  return state.exam?.questions || [];
+}
+
+function getActiveSessionSubjects() {
+  if (state.activeSessionKind === 'quick') {
+    return state.quickTest?.subjects || [];
+  }
+  return state.exam?.subjects || [];
+}
+
 function getCountsSummary() {
-  const qs = state.exam?.questions || [];
+  const qs = getActiveSessionQuestions();
   let answered = 0;
   let marked = 0;
   let answeredMarked = 0;
@@ -664,7 +738,7 @@ function selectOption(questionId, optionIndex) {
 }
 
 function jumpToQuestion(idx) {
-  const qs = state.exam?.questions || [];
+  const qs = getActiveSessionQuestions();
   if (idx < 0 || idx >= qs.length) return;
   state.activeIndex = idx;
   if (state.activeModal === 'palette') state.activeModal = null;
@@ -678,6 +752,20 @@ function startClockTicker() {
     const nowMs = nowAuthoritativeMs();
     const headerClock = document.getElementById('live-ist-label');
     if (headerClock) headerClock.textContent = formatIstDateTime(nowMs);
+
+    if (state.examSessionActive && state.activeSessionKind === 'quick') {
+      const rem = state.quickEndEpochMs - nowMs;
+      const timerEl = document.getElementById('live-exam-timer');
+      if (timerEl) {
+        timerEl.textContent = formatShortClock(rem);
+        timerEl.classList.toggle('warning', rem <= 3 * 60_000 && rem > 60_000);
+        timerEl.classList.toggle('urgent', rem <= 60_000);
+      }
+      if (rem <= 0 && !state.submitting) {
+        submitCurrentAttempt({ submissionType: 'time_up', autoSubmitted: true });
+      }
+      return;
+    }
 
     const phase = getEffectivePhase();
 
@@ -904,7 +992,21 @@ function renderHomeView() {
     ctaHtml = `<button type="button" class="btn btn-secondary btn-cta-wide" data-nav-tab="attempts">View Previous Attempts ${ICONS.arrowRight}</button>`;
   }
 
+  const quickAttempts = state.pastAttempts.filter((a) => a.testType === 'quick');
+  const latestQuick = quickAttempts[0] || null;
   const allItems = [
+    ...(state.quickTest
+      ? [
+          {
+            kind: 'quick',
+            title: state.quickTest.title,
+            meta: `${state.quickTest.questionCount} Qs • ${state.quickTest.maxMarks} Marks • ${state.quickTest.durationMinutes} Mins`,
+            sub: `Anytime practice • ${(state.quickTest.topics || []).slice(0, 4).join(', ')}`,
+            status: 'quick',
+            attempt: latestQuick,
+          },
+        ]
+      : []),
     {
       kind: 'current',
       title: state.exam.title,
@@ -931,7 +1033,8 @@ function renderHomeView() {
   ];
 
   const filteredItems = allItems.filter((item) => {
-    if (state.homeFilter === 'all') return true;
+    if (state.homeFilter === 'all') return item.kind !== 'quick';
+    if (state.homeFilter === 'quick') return item.kind === 'quick' || item.attempt?.testType === 'quick';
     if (state.homeFilter === 'completed') return item.status === 'completed' || item.status === 'violation';
     if (state.homeFilter === 'live') return item.status === 'live';
     if (state.homeFilter === 'locked') return item.status === 'locked';
@@ -1033,9 +1136,31 @@ function renderHomeView() {
         </div>
       </div>
 
+      ${
+        state.quickTest
+          ? `<section class="card list-card" style="background:linear-gradient(135deg,#ecfdf5 0%,#f7f8fc 100%);border-color:#a7e4dc;">
+               <div class="list-card-top">
+                 <div class="list-card-lead">
+                   <div class="list-icon-box teal">${ICONS.flame}</div>
+                   <div style="min-width:0;">
+                     <h2 class="list-card-title">${esc(state.quickTest.title)}</h2>
+                     <p class="list-card-sub">${state.quickTest.questionCount} Qs • ${state.quickTest.maxMarks} Marks • ${state.quickTest.durationMinutes} Mins • New Topics (Not in Sunday Mock)</p>
+                   </div>
+                 </div>
+                 <span class="status-badge completed">Take Anytime</span>
+               </div>
+               <div class="list-card-footer">
+                 <span style="font-size:12px;color:var(--ink-secondary);">Wrong answers are automatically added to your <strong>Saved</strong> mistake bank.</span>
+                 <button type="button" class="btn btn-teal btn-sm" data-start-quick>Start Quick Test ${ICONS.arrowRight}</button>
+               </div>
+             </section>`
+          : ''
+      }
+
       <div class="pill-tabs" role="tablist" aria-label="Filter tests">
         ${[
           ['all', 'All Tests'],
+          ['quick', 'Quick Tests'],
           ['completed', 'Completed'],
           ['live', 'Live Now'],
           ['locked', 'Upcoming'],
@@ -1054,8 +1179,8 @@ function renderHomeView() {
             : filteredItems
                 .map((item) => {
                   const pct = item.attempt?.maxScore > 0 ? Math.max(0, Math.round((item.attempt.score / item.attempt.maxScore) * 100)) : 0;
-                  const iconBoxCls = item.status === 'violation' ? 'crimson' : item.status === 'completed' ? 'teal' : item.status === 'live' ? 'primary' : '';
-                  const iconSvg = item.status === 'violation' ? ICONS.alert : item.status === 'completed' ? ICONS.award : item.status === 'live' ? ICONS.camera : ICONS.clock;
+                  const iconBoxCls = item.status === 'violation' ? 'crimson' : item.status === 'completed' ? 'teal' : item.status === 'quick' || item.status === 'live' ? 'primary' : '';
+                  const iconSvg = item.status === 'violation' ? ICONS.alert : item.status === 'completed' ? ICONS.award : item.status === 'quick' ? ICONS.flame : item.status === 'live' ? ICONS.camera : ICONS.clock;
                   return `
                     <article class="card list-card">
                       <div class="list-card-top">
@@ -1067,23 +1192,30 @@ function renderHomeView() {
                           </div>
                         </div>
                         ${
-                          item.status === 'violation'
-                            ? `<span class="status-badge violation">Auto-Locked</span>`
-                            : item.status === 'completed'
-                              ? `<span class="status-badge completed">Completed • ${pct}%</span>`
-                              : item.status === 'live'
-                                ? `<span class="status-badge live">Live</span>`
-                                : `<span class="status-badge locked">Locked</span>`
+                          item.status === 'quick'
+                            ? `<span class="status-badge completed">${item.attempt ? `Last • ${pct}%` : 'Anytime'}</span>`
+                            : item.status === 'violation'
+                              ? `<span class="status-badge violation">Auto-Locked</span>`
+                              : item.status === 'completed'
+                                ? `<span class="status-badge completed">Completed • ${pct}%</span>`
+                                : item.status === 'live'
+                                  ? `<span class="status-badge live">Live</span>`
+                                  : `<span class="status-badge locked">Locked</span>`
                         }
                       </div>
                       <div class="list-card-footer">
                         <span style="font-size:12px;color:var(--ink-muted);">${esc(item.sub)}</span>
                         ${
-                          item.attempt
-                            ? `<button type="button" class="text-link-btn" data-open-report="${esc(item.attempt.id)}">Full Report</button>`
-                            : item.status === 'live'
-                              ? `<button type="button" class="btn btn-primary btn-sm" id="btn-card-start">Start →</button>`
-                              : `<span style="font-size:12px;font-weight:600;color:var(--ink-muted);">Sun 1:45 PM IST</span>`
+                          item.status === 'quick'
+                            ? `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                                 ${item.attempt ? `<button type="button" class="text-link-btn" data-open-report="${esc(item.attempt.id)}">Report</button>` : ''}
+                                 <button type="button" class="btn btn-primary btn-sm" data-start-quick>${item.attempt ? 'Retake' : 'Start Quick Test'} ${ICONS.arrowRight}</button>
+                               </div>`
+                            : item.attempt
+                              ? `<button type="button" class="text-link-btn" data-open-report="${esc(item.attempt.id)}">Full Report</button>`
+                              : item.status === 'live'
+                                ? `<button type="button" class="btn btn-primary btn-sm" id="btn-card-start">Start →</button>`
+                                : `<span style="font-size:12px;font-weight:600;color:var(--ink-muted);">Sun 1:45 PM IST</span>`
                         }
                       </div>
                     </article>
@@ -1167,7 +1299,7 @@ function renderAttemptsView() {
                                 <div style="min-width:0;">
                                   <h2 class="list-card-title">${esc(a.examTitle)}</h2>
                                   <p class="list-card-sub">
-                                    Window ${esc(a.windowKey)} • <strong class="mono">${a.score}/${a.maxScore}</strong> • ${a.accuracy}% acc
+                                    ${a.testType === 'quick' ? '<strong style="color:var(--primary);">Quick Test</strong> • ' : 'Sunday Mock • '}${esc(a.windowKey)} • <strong class="mono">${a.score}/${a.maxScore}</strong> • ${a.accuracy}% acc
                                   </p>
                                 </div>
                               </div>
@@ -1296,7 +1428,7 @@ function renderReportsView() {
       <div class="notice-banner ${st === 'violation' ? 'error' : st === 'time_up' ? 'warning' : 'success'}">
         <div class="notice-body">
           <strong>
-            ${st === 'violation' ? 'Auto-Submitted — Proctoring Violation Lock' : st === 'time_up' ? 'Auto-Submitted & Locked (5:00 PM IST)' : 'Submitted & Locked'}
+            ${attempt.testType === 'quick' ? (st === 'time_up' ? 'Quick Test — Time Up & Graded' : 'Quick Test — Completed & Saved') : st === 'violation' ? 'Auto-Submitted — Proctoring Violation Lock' : st === 'time_up' ? 'Auto-Submitted & Locked (5:00 PM IST)' : 'Submitted & Locked'}
           </strong>
           <span>
             ${esc(attempt.examTitle)} • Window ${esc(attempt.windowKey)} • ${esc(formatIstDateTime(Date.parse(attempt.submittedAt)))}
@@ -1484,14 +1616,18 @@ function renderReportsView() {
 }
 
 function renderSavedBankView() {
-  const wrongItems = [];
+  const allWrongItems = [];
   for (const a of state.pastAttempts) {
+    const kind = a.testType === 'quick' ? 'quick' : 'sunday';
     for (const r of a.review || []) {
       if (r.status === 'wrong') {
-        wrongItems.push({ ...r, examTitle: a.examTitle, windowKey: a.windowKey });
+        allWrongItems.push({ ...r, examTitle: a.examTitle, windowKey: a.windowKey, testType: kind });
       }
     }
   }
+  const wrongItems = allWrongItems.filter((item) =>
+    state.savedMistakeFilter === 'all' ? true : item.testType === state.savedMistakeFilter
+  );
 
   return `
     ${renderTopGreeting()}
@@ -1499,26 +1635,38 @@ function renderSavedBankView() {
       <section class="card">
         <h1 style="margin:0 0 10px;font-size:20px;font-weight:800;">Anti-Cheating &amp; Exam Rules</h1>
         <ul class="check-list">
-          <li><span style="color:var(--teal);">${ICONS.camera}</span><span><strong>Live Front Camera Required:</strong> Camera check must pass before starting. Blocking or turning off the camera auto-submits immediately. Video stays private on your device.</span></li>
-          <li><span style="color:var(--primary);">${ICONS.lock}</span><span><strong>Tab, App &amp; Split-Screen Lock:</strong> Leaving the browser, opening another app, exiting fullscreen, or shrinking the screen into split-screen/small window immediately auto-submits and locks your attempt.</span></li>
-          <li><span style="color:var(--amber);">${ICONS.clock}</span><span><strong>Strict IST Window:</strong> Opens Sunday <strong>1:45 PM IST</strong> and auto-locks at <strong>5:00 PM IST</strong> using network time (device clock changes are ignored).</span></li>
+          <li><span style="color:var(--teal);">${ICONS.camera}</span><span><strong>Live Front Camera Required (Sunday Mock):</strong> Camera check must pass before starting. Blocking or turning off the camera auto-submits immediately. Video stays private on your device.</span></li>
+          <li><span style="color:var(--primary);">${ICONS.lock}</span><span><strong>Tab, App &amp; Split-Screen Lock:</strong> Leaving the browser, opening another app, exiting fullscreen, or shrinking the screen into split-screen/small window immediately auto-submits and locks your Sunday attempt.</span></li>
+          <li><span style="color:var(--amber);">${ICONS.clock}</span><span><strong>Strict IST Window:</strong> Sunday Mock opens <strong>1:45 PM IST</strong> and auto-locks at <strong>5:00 PM IST</strong>. Quick Topic Drills can be taken anytime.</span></li>
           <li><span style="color:var(--teal);">${ICONS.award}</span><span><strong>NEET Marking:</strong> +4 Correct · −1 Wrong · 0 Skipped.</span></li>
         </ul>
       </section>
 
       <div>
-        <h2 style="margin:0 0 10px;font-size:18px;font-weight:800;">Mistake Revision Bank (${wrongItems.length})</h2>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+          <h2 style="margin:0;font-size:18px;font-weight:800;">Mistake Revision Bank (${wrongItems.length})</h2>
+          <div class="pill-tabs">
+            ${[
+              ['all', `All (${allWrongItems.length})`],
+              ['sunday', `Sunday Mock (${allWrongItems.filter((x) => x.testType === 'sunday').length})`],
+              ['quick', `Quick Test (${allWrongItems.filter((x) => x.testType === 'quick').length})`],
+            ]
+              .map(([k, lbl]) => `<button type="button" class="pill-tab ${state.savedMistakeFilter === k ? 'active' : ''}" data-saved-filter="${k}">${lbl}</button>`)
+              .join('')}
+          </div>
+        </div>
         ${
           wrongItems.length === 0
-            ? `<div class="card" style="text-align:center;color:var(--ink-muted);padding:28px;">Questions you get wrong in past Sunday mocks will appear here automatically for quick revision.</div>`
+            ? `<div class="card" style="text-align:center;color:var(--ink-muted);padding:28px;">Questions you get wrong in Sunday mocks or Quick Tests appear here automatically for fast revision.</div>`
             : `<div class="list-grid">
                  ${wrongItems
-                   .slice(0, 30)
+                   .slice(0, 200)
                    .map(
                      (item) => `
                      <article class="card" style="display:flex;flex-direction:column;gap:10px;">
                        <div class="question-head">
                          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                           <span class="status-badge ${item.testType === 'quick' ? 'live' : 'locked'}">${item.testType === 'quick' ? 'Quick Test' : 'Sunday Mock'}</span>
                            <span class="q-num-badge">${esc(item.windowKey)} • Q${item.number}</span>
                            <span class="q-subject-badge">${esc(item.subject)}</span>
                          </div>
@@ -1643,7 +1791,7 @@ function renderAccountView() {
 }
 
 function renderPaletteContent(inDrawer = false) {
-  const qs = state.exam?.questions || [];
+  const qs = getActiveSessionQuestions();
   const c = getCountsSummary();
   return `
     <div class="palette-summary">
@@ -1684,31 +1832,40 @@ function renderProctoredExamView() {
     `;
   }
 
-  const qs = state.exam?.questions || [];
+  const isQuick = state.activeSessionKind === 'quick';
+  const qs = getActiveSessionQuestions();
   const q = qs[state.activeIndex] || qs[0];
   const nowMs = nowAuthoritativeMs();
-  const rem = Math.max(0, state.time.windowEndMs - nowMs);
+  const targetEnd = isQuick ? state.quickEndEpochMs : state.time.windowEndMs;
+  const rem = Math.max(0, targetEnd - nowMs);
   const timerCls = ['timer-pill'];
-  if (rem <= 5 * 60_000) timerCls.push('urgent');
-  else if (rem <= 15 * 60_000) timerCls.push('warning');
+  if (isQuick) {
+    if (rem <= 60_000) timerCls.push('urgent');
+    else if (rem <= 3 * 60_000) timerCls.push('warning');
+  } else {
+    if (rem <= 5 * 60_000) timerCls.push('urgent');
+    else if (rem <= 15 * 60_000) timerCls.push('warning');
+  }
 
   const selectedIdx = Object.prototype.hasOwnProperty.call(state.responses, q.id) ? state.responses[q.id] : null;
   const isMarked = state.markedForReview.has(q.id);
   const counts = getCountsSummary();
-  const subjects = ['All', ...(state.exam.subjects || [])];
+  const subjects = ['All', ...getActiveSessionSubjects()];
 
   return `
     <div class="exam-topbar">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <div class="${timerCls.join(' ')}" id="live-exam-timer">${formatShortClock(rem)}</div>
-        <div class="proctor-live-chip">
-          <span class="pulse-dot"></span>
-          <span>PROCTORED</span>
-        </div>
+        ${
+          isQuick
+            ? `<span class="status-badge completed">QUICK PRACTICE • ANYTIME</span>`
+            : `<div class="proctor-live-chip"><span class="pulse-dot"></span><span>PROCTORED</span></div>`
+        }
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <span class="status-badge completed">+4</span>
         <span class="status-badge violation">−1</span>
+        ${isQuick ? `<button type="button" class="btn btn-ghost btn-sm" id="btn-exit-quick">Exit</button>` : ''}
         <button type="button" class="btn btn-secondary btn-sm mobile-palette-trigger" id="btn-open-palette">
           Palette (${counts.answered}/${counts.total})
         </button>
@@ -1727,7 +1884,7 @@ function renderProctoredExamView() {
             <span class="q-subject-badge">${esc(q.subject)}</span>
             ${selectedIdx !== null ? `<span class="status-badge completed">Answered</span>` : isMarked ? `<span class="status-badge timeup">Marked</span>` : `<span class="status-badge locked">Unanswered</span>`}
           </div>
-          <span style="font-size:12px;color:var(--ink-muted);font-weight:700;">No switching apps</span>
+          <span style="font-size:12px;color:var(--ink-muted);font-weight:700;">${isQuick ? 'Quick Practice Drill' : 'No switching apps'}</span>
         </div>
 
         <h1 class="question-stem">${esc(q.question)}</h1>
@@ -1768,13 +1925,17 @@ function renderProctoredExamView() {
       </aside>
     </div>
 
-    <div class="proctor-pip" aria-label="Live camera proctoring preview">
-      <video id="pip-video" autoplay playsinline muted></video>
-      <div class="proctor-pip-bar">
-        <span style="display:flex;align-items:center;gap:4px;"><span class="pulse-dot"></span>LIVE CAM</span>
-        <span>LOCKED</span>
-      </div>
-    </div>
+    ${
+      isQuick
+        ? ''
+        : `<div class="proctor-pip" aria-label="Live camera proctoring preview">
+             <video id="pip-video" autoplay playsinline muted></video>
+             <div class="proctor-pip-bar">
+               <span style="display:flex;align-items:center;gap:4px;"><span class="pulse-dot"></span>LIVE CAM</span>
+               <span>LOCKED</span>
+             </div>
+           </div>`
+    }
   `;
 }
 
@@ -2092,6 +2253,15 @@ function bindEvents() {
     });
   });
 
+  // Quick practice test launch/exit & saved mistake filters
+  document.querySelectorAll('[data-start-quick]').forEach((btn) => {
+    btn.addEventListener('click', handleStartQuickTest);
+  });
+  document.getElementById('btn-exit-quick')?.addEventListener('click', handleExitQuickTest);
+  document.querySelectorAll('[data-saved-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => { state.savedMistakeFilter = btn.dataset.savedFilter; render(); });
+  });
+
   // Home filters
   document.querySelectorAll('[data-home-filter]').forEach((btn) => {
     btn.addEventListener('click', () => { state.homeFilter = btn.dataset.homeFilter; render(); });
@@ -2194,7 +2364,7 @@ function bindEvents() {
     btn.addEventListener('click', () => {
       const sub = btn.dataset.subjectTab;
       state.subjectFilter = sub;
-      const qs = state.exam.questions || [];
+      const qs = getActiveSessionQuestions();
       const first = sub === 'All' ? 0 : qs.findIndex((q) => q.subject === sub);
       if (first >= 0) state.activeIndex = first;
       render();
@@ -2203,11 +2373,11 @@ function bindEvents() {
   document.getElementById('btn-prev-q')?.addEventListener('click', () => jumpToQuestion(state.activeIndex - 1));
   document.getElementById('btn-next-q')?.addEventListener('click', () => jumpToQuestion(state.activeIndex + 1));
   document.getElementById('btn-clear-q')?.addEventListener('click', () => {
-    const q = state.exam?.questions?.[state.activeIndex];
+    const q = getActiveSessionQuestions()[state.activeIndex];
     if (q) { delete state.responses[q.id]; render(); }
   });
   document.getElementById('btn-mark-q')?.addEventListener('click', () => {
-    const q = state.exam?.questions?.[state.activeIndex];
+    const q = getActiveSessionQuestions()[state.activeIndex];
     if (!q) return;
     if (state.markedForReview.has(q.id)) state.markedForReview.delete(q.id);
     else state.markedForReview.add(q.id);
