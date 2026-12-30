@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "vite build",
     "start": "node server.js",
-    "check": "node --check server.js && node --check lib/exam-utils.js && node --check src/main.js && node --check src/firebase.js && node --check src/static-mode.js"
+    "check": "node --check server.js && node --check lib/exam-utils.js && node --check src/main.js && node --check src/firebase.js && node --check src/static-mode.js && node --check src/neet-syllabus.js"
   },
   "dependencies": {
     "express": "^5.1.0",

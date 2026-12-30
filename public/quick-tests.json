@@ -1,14 +1,26 @@
 [
   {
     "id": "human-reproduction",
-    "file": "quick-test.json"
+    "file": "quick-test.json",
+    "subject": "Zoology",
+    "chapterId": "zoo-human-reproduction",
+    "chapter": "Human Reproduction",
+    "difficulty": "mixed"
   },
   {
     "id": "photosynthesis",
-    "file": "quick-test-photosynthesis.json"
+    "file": "quick-test-photosynthesis.json",
+    "subject": "Botany",
+    "chapterId": "bot-photosynthesis",
+    "chapter": "Photosynthesis in Higher Plants",
+    "difficulty": "mixed"
   },
   {
     "id": "photosynthesis-hard",
-    "file": "quick-test-photosynthesis-hard.json"
+    "file": "quick-test-photosynthesis-hard.json",
+    "subject": "Botany",
+    "chapterId": "bot-photosynthesis",
+    "chapter": "Photosynthesis in Higher Plants",
+    "difficulty": "hard"
   }
 ]

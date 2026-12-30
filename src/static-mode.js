@@ -188,7 +188,8 @@ function saveStaticAttempt(attempt) {
 
 let quickTestsCache = null;
 
-async function fetchSingleQuickTest(id, file) {
+async function fetchSingleQuickTest(entry) {
+  const { id, file, subject = '', chapterId = '', chapter = '', difficulty = '' } = entry || {};
   const safeFile = String(file || '').replace(/[^a-zA-Z0-9._-]/g, '');
   if (!safeFile) throw new Error('Invalid quick test file name.');
   const res = await fetch(`./${safeFile}?t=${Date.now()}`, { cache: 'no-store' });
@@ -197,12 +198,31 @@ async function fetchSingleQuickTest(id, file) {
   }
   const raw = await res.json();
   const normalized = normalizeQuestionsPayload(raw);
-  const topics = Array.from(
-    new Set((raw.questions || []).map((q) => String(q?.topic || '').trim()).filter(Boolean))
-  );
+  const rawQuestions = Array.isArray(raw.questions) ? raw.questions : [];
+  const enrichedQuestions = normalized.questions.map((q, idx) => {
+    const src = rawQuestions[idx] || {};
+    return {
+      ...q,
+      topic: String(src.topic || '').trim(),
+      difficulty: String(src.difficulty || '').trim().toLowerCase(),
+    };
+  });
+  const topics = Array.from(new Set(enrichedQuestions.map((q) => q.topic).filter(Boolean)));
+  const inferredDiff =
+    difficulty ||
+    (enrichedQuestions.length > 0 && enrichedQuestions.every((q) => q.difficulty === 'hard')
+      ? 'hard'
+      : enrichedQuestions.some((q) => q.difficulty)
+        ? 'mixed'
+        : '');
   return {
     ...normalized,
+    questions: enrichedQuestions,
     id: String(id || safeFile.replace(/\.json$/i, '')),
+    subject: String(subject || '').trim(),
+    chapterId: String(chapterId || '').trim(),
+    chapter: String(chapter || '').trim(),
+    difficulty: String(inferredDiff || '').trim().toLowerCase(),
     durationMinutes: Number(raw.durationMinutes) || normalized.questionCount || 10,
     testType: 'quick',
     topics,
@@ -223,11 +243,17 @@ export async function loadQuickTests(forceReload = false) {
     manifest = null;
   }
   if (!manifest) {
-    manifest = [{ id: 'human-reproduction', file: 'quick-test.json' }];
+    manifest = [
+      {
+        id: 'human-reproduction',
+        file: 'quick-test.json',
+        subject: 'Zoology',
+        chapterId: 'zoo-human-reproduction',
+        chapter: 'Human Reproduction',
+      },
+    ];
   }
-  const results = await Promise.allSettled(
-    manifest.map((entry) => fetchSingleQuickTest(entry.id, entry.file))
-  );
+  const results = await Promise.allSettled(manifest.map((entry) => fetchSingleQuickTest(entry)));
   quickTestsCache = results
     .filter((r) => r.status === 'fulfilled')
     .map((r) => r.value);
@@ -250,6 +276,10 @@ export async function getStaticExamResponse() {
       id: qp.id,
       title: qp.title,
       description: qp.description,
+      subject: qp.subject,
+      chapterId: qp.chapterId,
+      chapter: qp.chapter,
+      difficulty: qp.difficulty,
       durationMinutes: qp.durationMinutes,
       questionCount: qp.questionCount,
       maxMarks: qp.maxMarks,
@@ -257,7 +287,11 @@ export async function getStaticExamResponse() {
       subjectCounts: qp.subjectCounts,
       topics: qp.topics,
       examVersion: qp.examVersion,
-      questions: stripAnswersForLiveExam(qp.questions),
+      questions: stripAnswersForLiveExam(qp.questions).map((sq, idx) => ({
+        ...sq,
+        topic: qp.questions[idx]?.topic || '',
+        difficulty: qp.questions[idx]?.difficulty || '',
+      })),
     }));
   } catch {
     quickTests = [];
@@ -303,7 +337,31 @@ export async function getStaticExamResponse() {
 }
 
 export async function submitQuickTestAttempt(rawResponses = {}, options = {}) {
-  const paper = await loadQuickTestPaper(options?.quickId || '', false);
+  let paper;
+  if (options?.customQuickTest?.questionIds?.length) {
+    const allTests = await loadQuickTests(false);
+    const byId = new Map();
+    for (const qt of allTests) {
+      for (const q of qt.questions || []) {
+        if (!byId.has(q.id)) byId.set(q.id, q);
+      }
+    }
+    const questions = options.customQuickTest.questionIds
+      .map((qid) => byId.get(qid))
+      .filter(Boolean)
+      .map((q, idx) => ({ ...q, number: idx + 1 }));
+    if (!questions.length) {
+      throw new Error('Could not find questions for this topic quick test.');
+    }
+    paper = {
+      id: options.customQuickTest.id || 'topic-drill',
+      title: options.customQuickTest.title || 'Quick Topic Drill',
+      examVersion: hashPaperVersion(questions, `quick-${options.customQuickTest.id || 'topic'}`),
+      questions,
+    };
+  } else {
+    paper = await loadQuickTestPaper(options?.quickId || '', false);
+  }
   const time = await getStaticTimePayload('');
   const graded = gradeAttempt(paper.questions, rawResponses);
   const datePart = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date(time.epochMs));

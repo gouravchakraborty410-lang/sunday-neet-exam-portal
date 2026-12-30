@@ -1,5 +1,6 @@
 import './styles.css';
 import { formatIstDateTime, normalizeQuestionsPayload } from '../lib/exam-utils.js';
+import { buildSyllabusIndex } from './neet-syllabus.js';
 import {
   getStaticExamResponse,
   getStaticTimePayload,
@@ -51,7 +52,7 @@ const state = {
   pastAttempts: [],
   unsubAttempts: null,
 
-  // Navigation tab ('home' | 'attempts' | 'reports' | 'saved' | 'account')
+  // Navigation tab ('home' | 'quick' | 'attempts' | 'reports' | 'saved' | 'account')
   activeTab: 'home',
   homeFilter: 'all',
   attemptSearch: '',
@@ -62,9 +63,18 @@ const state = {
   quickTests: [],
   quickTest: null,
   activeQuickId: null,
+  activeCustomQuickTest: null,
   activeSessionKind: null, // 'sunday' | 'quick' | null
   quickEndEpochMs: 0,
   savedMistakeFilter: 'all', // 'all' | 'sunday' | 'quick'
+
+  // Quick Tests syllabus page state
+  quickSubject: 'All', // 'All' | 'Physics' | 'Chemistry' | 'Botany' | 'Zoology'
+  quickFilter: 'all', // 'all' | 'ready' | '11' | '12'
+  quickBranch: 'All', // 'All' | 'Physical' | 'Inorganic' | 'Organic'
+  quickSearch: '',
+  expandedChapters: new Set(),
+  expandedChaptersInit: false,
 
   // Proctored exam session state
   examSessionActive: false, // true only after passing pre-flight camera + fullscreen check
@@ -106,6 +116,7 @@ const appEl = document.getElementById('app');
 const ICONS = {
   checkCircle: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m8.2 12.2 2.5 2.5 5.2-5.4"/></svg>`,
   home: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg>`,
+  zap: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
   list: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8.5 8.5h7M8.5 12.5h7M8.5 16.5h4.5"/></svg>`,
   chart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-7"/></svg>`,
   bookmark: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18l-6-4-6 4V4z"/></svg>`,
@@ -122,6 +133,12 @@ const ICONS = {
   settings: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`,
   flame: `<svg viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-3 7-7 0-4-3-6.5-4-10-1 2.5-3 3-3 3s1-3-1-6c-3 2.5-6 6-6 11 0 5 3 9 7 9z"/></svg>`,
   arrowRight: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>`,
+  chevronDown: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`,
+  atom: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-30 12 12)"/></svg>`,
+  flask: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.5L4.8 18.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9.5V3"/><path d="M7.5 15h9"/></svg>`,
+  leaf: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>`,
+  dna: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="M2 9c6.667 6 13.333 0 20 6"/></svg>`,
+  bookOpen: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>`,
 };
 
 function esc(value) {
@@ -299,6 +316,7 @@ function teardownProctoring() {
   state.examSessionActive = false;
   state.activeSessionKind = null;
   state.activeQuickId = null;
+  state.activeCustomQuickTest = null;
   state.quickEndEpochMs = 0;
   state.cameraVerified = false;
   document.body.classList.remove('exam-locked');
@@ -335,6 +353,15 @@ async function fetchExamPortalData() {
         ? [data.quickTest]
         : [];
     state.quickTest = state.quickTests[0] || null;
+    if (!state.expandedChaptersInit && state.quickTests.length > 0) {
+      const idx = buildSyllabusIndex(state.quickTests);
+      for (const s of idx.subjects) {
+        for (const ch of s.chapters) {
+          if (ch.hasTests) state.expandedChapters.add(ch.id);
+        }
+      }
+      state.expandedChaptersInit = true;
+    }
     state.isAdmin = STATIC_MODE ? false : Boolean(data.isAdmin);
     if (!state.isAdmin && state.activeModal === 'admin') {
       state.activeModal = null;
@@ -409,6 +436,7 @@ async function submitCurrentAttempt({ submissionType = 'manual', autoSubmitted =
   // Always stop camera + unlock fullscreen on submission / violation
   const isQuickSession = state.activeSessionKind === 'quick';
   const capturedQuickId = state.activeQuickId || state.quickTest?.id || '';
+  const capturedCustomQuick = state.activeCustomQuickTest;
   const capturedCameraVerified = state.cameraVerified;
   const capturedFullscreenUsed = state.fullscreenUsed;
   const capturedLog = [...state.proctoringLog];
@@ -418,6 +446,7 @@ async function submitCurrentAttempt({ submissionType = 'manual', autoSubmitted =
     if (isQuickSession) {
       const data = await submitQuickTestAttempt(state.responses, {
         quickId: capturedQuickId,
+        customQuickTest: capturedCustomQuick,
         autoSubmitted: submissionType === 'time_up' || autoSubmitted,
       });
       state.activeAttempt = data.attempt;
@@ -671,6 +700,7 @@ async function handleLaunchProctoredExam() {
 }
 
 function getActiveQuickTest() {
+  if (state.activeCustomQuickTest) return state.activeCustomQuickTest;
   if (state.activeQuickId) {
     const match = state.quickTests.find((qt) => qt.id === state.activeQuickId);
     if (match) return match;
@@ -689,9 +719,59 @@ function handleStartQuickTest(quickId = '') {
   state.activeModal = null;
   state.examSessionActive = true;
   state.activeSessionKind = 'quick';
+  state.activeCustomQuickTest = null;
   state.activeQuickId = qt.id || null;
   state.quickTest = qt;
   state.quickEndEpochMs = nowAuthoritativeMs() + (qt.durationMinutes || qt.questionCount || 10) * 60_000;
+  state.activeIndex = 0;
+  state.subjectFilter = 'All';
+  state.responses = {};
+  state.markedForReview.clear();
+  state.proctoringLog = [];
+  state.violationLock = null;
+  state.autoSubmitTriggered = false;
+  state.error = null;
+  render();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function handleStartTopicQuickTest(chapterId, topicSlug) {
+  const index = buildSyllabusIndex(state.quickTests);
+  let foundChapter = null;
+  let foundTopic = null;
+  for (const s of index.subjects) {
+    const ch = s.chapters.find((c) => c.id === chapterId);
+    if (ch) {
+      foundChapter = ch;
+      foundTopic = ch.topics.find((t) => t.slug === topicSlug);
+      break;
+    }
+  }
+  if (!foundChapter || !foundTopic || !foundTopic.questions?.length) {
+    showToast('No questions available for this topic yet.');
+    return;
+  }
+  const questions = foundTopic.questions.map((q, idx) => ({ ...q, number: idx + 1 }));
+  const subjects = Array.from(new Set(questions.map((q) => q.subject).filter(Boolean)));
+  const durationMinutes = Math.max(5, questions.length);
+  const customId = `topic_${foundChapter.id}_${foundTopic.slug}`;
+  state.activeModal = null;
+  state.examSessionActive = true;
+  state.activeSessionKind = 'quick';
+  state.activeQuickId = null;
+  state.activeCustomQuickTest = {
+    id: customId,
+    title: `Quick Test — ${foundChapter.name} · ${foundTopic.name}`,
+    chapter: foundChapter.name,
+    topic: foundTopic.name,
+    durationMinutes,
+    questionCount: questions.length,
+    maxMarks: questions.length * 4,
+    questionIds: questions.map((q) => q.id),
+    questions,
+    subjects: subjects.length ? subjects : [foundChapter.subject],
+  };
+  state.quickEndEpochMs = nowAuthoritativeMs() + durationMinutes * 60_000;
   state.activeIndex = 0;
   state.subjectFilter = 'All';
   state.responses = {};
@@ -708,6 +788,7 @@ function handleExitQuickTest() {
   state.examSessionActive = false;
   state.activeSessionKind = null;
   state.activeQuickId = null;
+  state.activeCustomQuickTest = null;
   state.quickEndEpochMs = 0;
   state.responses = {};
   state.markedForReview.clear();
@@ -837,6 +918,7 @@ function startClockTicker() {
 function renderSidebar() {
   const navItems = [
     ['home', 'Home', ICONS.home],
+    ['quick', 'Quick Tests', ICONS.zap],
     ['attempts', 'Attempts', ICONS.list],
     ['reports', 'Full Report', ICONS.chart],
     ['saved', 'Review Bank', ICONS.bookmark],
@@ -901,6 +983,7 @@ function renderSidebar() {
 function renderBottomNav() {
   const navItems = [
     ['home', 'Home', ICONS.home],
+    ['quick', 'Quick', ICONS.zap],
     ['attempts', 'Attempts', ICONS.list],
     ['reports', 'Reports', ICONS.chart],
     ['saved', 'Saved', ICONS.bookmark],
@@ -1162,47 +1245,39 @@ function renderHomeView() {
       </div>
 
       ${
-        state.quickTests.length > 0
-          ? `<section aria-label="Quick Practice Tests" style="display:flex;flex-direction:column;gap:10px;">
-               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-                 <h2 style="margin:0;font-size:16px;font-weight:800;">Quick Practice Tests (${state.quickTests.length})</h2>
-                 <span style="font-size:12px;color:var(--ink-muted);font-weight:600;">Take anytime • Relaxed mode • Wrong answers saved</span>
-               </div>
-               <div class="list-grid two-col">
-                 ${state.quickTests
-                   .map((qt) => {
-                     const latest =
-                       latestByQuickId.get(qt.id) ||
-                       latestByQuickId.get(qt.examVersion) ||
-                       latestByQuickId.get(qt.title) ||
-                       null;
-                     const pct = latest?.maxScore > 0 ? Math.max(0, Math.round((latest.score / latest.maxScore) * 100)) : 0;
-                     return `
-                       <article class="card list-card" style="background:linear-gradient(135deg,#ecfdf5 0%,#f7f8fc 100%);border-color:#a7e4dc;">
-                         <div class="list-card-top">
-                           <div class="list-card-lead">
-                             <div class="list-icon-box teal">${ICONS.flame}</div>
-                             <div style="min-width:0;">
-                               <h3 class="list-card-title">${esc(qt.title)}</h3>
-                               <p class="list-card-sub">${qt.questionCount} Qs • ${qt.maxMarks} Marks • ${qt.durationMinutes} Mins</p>
-                             </div>
-                           </div>
-                           <span class="status-badge completed">${latest ? `Last • ${pct}%` : 'Take Anytime'}</span>
-                         </div>
-                         <div class="list-card-footer">
-                           <span style="font-size:12px;color:var(--ink-secondary);">${esc((qt.subjects || []).join(', '))}${qt.topics?.length ? ` • ${esc(qt.topics.slice(0, 2).join(', '))}` : ''}</span>
-                           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                             ${latest ? `<button type="button" class="text-link-btn" data-open-report="${esc(latest.id)}">Report</button>` : ''}
-                             <button type="button" class="btn btn-teal btn-sm" data-start-quick="${esc(qt.id)}">${latest ? 'Retake' : 'Start Quick Test'} ${ICONS.arrowRight}</button>
-                           </div>
-                         </div>
-                       </article>
-                     `;
-                   })
-                   .join('')}
-               </div>
-             </section>`
-          : ''
+        (() => {
+          const syllabusIndex = buildSyllabusIndex(state.quickTests);
+          return `
+            <section class="card quick-hub-banner" aria-label="Quick Practice Tests Hub">
+              <div class="quick-hub-head">
+                <div class="list-card-lead">
+                  <div class="list-icon-box teal">${ICONS.zap}</div>
+                  <div style="min-width:0;">
+                    <h2 style="margin:0;font-size:17px;font-weight:800;line-height:1.25;">Quick Tests · NEET Syllabus</h2>
+                    <p style="margin:3px 0 0;font-size:12.5px;color:var(--ink-secondary);">
+                      ${syllabusIndex.totalLiveTests} live ${syllabusIndex.totalLiveTests === 1 ? 'test' : 'tests'} · ${syllabusIndex.totalQuestions} Qs · ${syllabusIndex.coveredChapters}/${syllabusIndex.totalChapters} chapters ready · Relaxed mode
+                    </p>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-teal btn-sm" data-open-quick-page="All">
+                  Browse Syllabus ${ICONS.arrowRight}
+                </button>
+              </div>
+              <div class="quick-hub-subjects">
+                ${syllabusIndex.subjects
+                  .map(
+                    (s) => `
+                      <button type="button" class="hub-subj-chip ${s.testCount > 0 ? 'has-tests' : ''}" data-open-quick-page="${esc(s.id)}">
+                        <span class="hub-subj-name">${esc(s.label)}</span>
+                        <span class="hub-subj-count mono">${s.testCount > 0 ? `${s.testCount} live` : `${s.totalChapterCount} ch`}</span>
+                      </button>
+                    `
+                  )
+                  .join('')}
+              </div>
+            </section>
+          `;
+        })()
       }
 
       <div class="pill-tabs" role="tablist" aria-label="Filter tests">
@@ -1272,6 +1347,379 @@ function renderHomeView() {
                 .join('')
         }
       </div>
+    </div>
+  `;
+}
+
+function getSubjectIcon(subjectId) {
+  if (subjectId === 'Physics') return ICONS.atom;
+  if (subjectId === 'Chemistry') return ICONS.flask;
+  if (subjectId === 'Botany') return ICONS.leaf;
+  if (subjectId === 'Zoology') return ICONS.dna;
+  return ICONS.bookOpen;
+}
+
+function getLatestQuickAttemptMap() {
+  const map = new Map();
+  for (const qa of state.pastAttempts) {
+    if (qa.testType !== 'quick') continue;
+    for (const k of [qa.quickId, qa.examVersion, qa.examTitle]) {
+      if (k && !map.has(k)) map.set(k, qa);
+    }
+  }
+  return map;
+}
+
+function renderQuickTestActionCard(qt, latestMap) {
+  const latest = latestMap.get(qt.id) || latestMap.get(qt.examVersion) || latestMap.get(qt.title) || null;
+  const pct = latest?.maxScore > 0 ? Math.max(0, Math.round((latest.score / latest.maxScore) * 100)) : 0;
+  const diffLabel = qt.difficulty === 'hard' ? 'Hard' : qt.difficulty === 'easy' ? 'Easy' : qt.difficulty === 'mixed' ? 'Mixed' : '';
+  return `
+    <article class="qt-drill-card">
+      <div class="qt-drill-main">
+        <div class="qt-drill-title-row">
+          <h4 class="qt-drill-title">${esc(qt.title)}</h4>
+          ${diffLabel ? `<span class="diff-chip ${esc(qt.difficulty)}">${esc(diffLabel)}</span>` : ''}
+        </div>
+        <p class="qt-drill-meta">${qt.questionCount} Qs · ${qt.maxMarks} Marks · ${qt.durationMinutes} Mins${latest ? ` · Last: <strong class="mono">${latest.score}/${latest.maxScore} (${pct}%)</strong>` : ''}</p>
+      </div>
+      <div class="qt-drill-actions">
+        ${latest ? `<button type="button" class="text-link-btn" data-open-report="${esc(latest.id)}">Report</button>` : ''}
+        <button type="button" class="btn btn-teal btn-sm" data-start-quick="${esc(qt.id)}">${latest ? 'Retake' : 'Start'} ${ICONS.arrowRight}</button>
+      </div>
+    </article>
+  `;
+}
+
+function renderQuickTestsView() {
+  const index = buildSyllabusIndex(state.quickTests);
+  const latestMap = getLatestQuickAttemptMap();
+  const quickAttemptsCount = state.pastAttempts.filter((a) => a.testType === 'quick').length;
+  const qRaw = state.quickSearch.trim();
+  const qLower = qRaw.toLowerCase();
+
+  // Compute filtered subjects / chapters
+  const visibleSubjects = index.subjects
+    .filter((s) => state.quickSubject === 'All' || s.id === state.quickSubject)
+    .map((s) => {
+      const chapters = s.chapters.filter((ch) => {
+        if (state.quickFilter === 'ready' && !ch.hasTests) return false;
+        if (state.quickFilter === '11' && !String(ch.classLevel).includes('11')) return false;
+        if (state.quickFilter === '12' && !String(ch.classLevel).includes('12')) return false;
+        if (s.id === 'Chemistry' && state.quickBranch !== 'All' && ch.branch !== state.quickBranch) return false;
+        if (!qLower) return true;
+        const inChapter = ch.name.toLowerCase().includes(qLower) || ch.unit.toLowerCase().includes(qLower) || (ch.branch || '').toLowerCase().includes(qLower);
+        const inSubject = s.label.toLowerCase().includes(qLower);
+        const inTopics = ch.topics.some((t) => t.name.toLowerCase().includes(qLower));
+        const inTests = ch.tests.some((t) => String(t.title || '').toLowerCase().includes(qLower));
+        return inChapter || inSubject || inTopics || inTests;
+      });
+      return { ...s, filteredChapters: chapters };
+    })
+    .filter((s) => s.filteredChapters.length > 0);
+
+  const visibleChapterCount = visibleSubjects.reduce((sum, s) => sum + s.filteredChapters.length, 0);
+  const showReadyStrip =
+    state.quickSubject === 'All' && state.quickFilter === 'all' && !qLower && state.quickTests.length > 0;
+
+  return `
+    ${renderTopGreeting()}
+    <div class="dashboard-stack">
+      <section class="qt-page-header">
+        <div>
+          <div class="hero-eyebrow live" style="margin-bottom:4px;">${ICONS.zap}<span>ANYTIME PRACTICE · RELAXED MODE</span></div>
+          <h1 style="margin:0;font-size:24px;font-weight:800;letter-spacing:-0.025em;">Quick Tests · Full NEET Syllabus</h1>
+          <p style="margin:4px 0 0;font-size:13.5px;color:var(--ink-secondary);">
+            Organized Subject, Chapter &amp; Topic wise (official NMC syllabus). No camera or fullscreen lock — wrong answers save automatically to Review Bank.
+          </p>
+        </div>
+        <div class="qt-summary-pills">
+          <span class="status-badge completed">${index.totalLiveTests} Live ${index.totalLiveTests === 1 ? 'Test' : 'Tests'}</span>
+          <span class="status-badge live">${index.totalQuestions} Qs</span>
+          <span class="status-badge locked">${index.coveredChapters}/${index.totalChapters} Chapters</span>
+          ${quickAttemptsCount > 0 ? `<span class="status-badge timeup">${quickAttemptsCount} Taken</span>` : ''}
+        </div>
+      </section>
+
+      <section class="subject-cards-grid" aria-label="Choose NEET Subject">
+        ${index.subjects
+          .map((s) => {
+            const isActive = state.quickSubject === s.id;
+            const pct = s.totalChapterCount > 0 ? Math.round((s.coveredChapterCount / s.totalChapterCount) * 100) : 0;
+            return `
+              <button
+                type="button"
+                class="subject-nav-card accent-${esc(s.accent)} ${isActive ? 'active' : ''}"
+                data-quick-subject="${esc(s.id)}"
+                aria-pressed="${isActive}"
+              >
+                <div class="subject-nav-top">
+                  <span class="subject-nav-icon">${getSubjectIcon(s.id)}</span>
+                  <span class="status-badge ${s.testCount > 0 ? 'completed' : 'locked'}">
+                    ${s.testCount > 0 ? `${s.testCount} Live` : 'Upcoming'}
+                  </span>
+                </div>
+                <div class="subject-nav-title">${esc(s.label)}</div>
+                <div class="subject-nav-meta">
+                  ${s.coveredChapterCount}/${s.totalChapterCount} ch${s.questionCount > 0 ? ` · ${s.questionCount} Qs` : ''}
+                </div>
+                <div class="progress-track" style="height:5px;margin-top:auto;">
+                  <div class="progress-fill ${s.testCount > 0 ? 'teal' : ''}" style="width:${s.testCount > 0 ? Math.max(8, pct) : 0}%;"></div>
+                </div>
+              </button>
+            `;
+          })
+          .join('')}
+      </section>
+
+      <div class="qt-toolbar">
+        <div class="search-box">
+          ${ICONS.search}
+          <input
+            type="search"
+            id="quick-search-input"
+            placeholder="Search chapter, topic, or test..."
+            value="${esc(state.quickSearch)}"
+          />
+        </div>
+        <div class="qt-toolbar-actions">
+          ${
+            state.quickSubject !== 'All'
+              ? `<button type="button" class="btn btn-secondary btn-sm" data-quick-subject="All">All Subjects</button>`
+              : ''
+          }
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-qt-expand-all">Expand All</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-qt-collapse-all">Collapse</button>
+        </div>
+      </div>
+
+      <div class="qt-filters-wrap">
+        <div class="pill-tabs" role="tablist" aria-label="Filter syllabus chapters">
+          ${[
+            ['all', `All Syllabus (${index.totalChapters})`],
+            ['ready', `Ready to Take (${index.coveredChapters})`],
+            ['11', 'Class 11'],
+            ['12', 'Class 12'],
+          ]
+            .map(
+              ([k, lbl]) =>
+                `<button type="button" class="pill-tab ${state.quickFilter === k ? 'active' : ''}" data-quick-filter="${k}">${lbl}</button>`
+            )
+            .join('')}
+        </div>
+        ${
+          state.quickSubject === 'Chemistry'
+            ? `<div class="pill-tabs" role="tablist" aria-label="Chemistry branch">
+                 ${['All', 'Physical', 'Inorganic', 'Organic']
+                   .map(
+                     (b) =>
+                       `<button type="button" class="pill-tab ${state.quickBranch === b ? 'active' : ''}" data-quick-branch="${b}">${b === 'All' ? 'All Branches' : b}</button>`
+                   )
+                   .join('')}
+               </div>`
+            : ''
+        }
+      </div>
+
+      ${
+        showReadyStrip
+          ? `<section class="card ready-now-section" aria-label="Ready to Take Quick Tests">
+               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                 <h2 style="margin:0;font-size:16px;font-weight:800;">Ready Now (${state.quickTests.length} Full Chapter Drills)</h2>
+                 <span style="font-size:12px;color:var(--ink-muted);font-weight:600;">Plus topic-wise mini-drills inside each chapter below</span>
+               </div>
+               <div class="list-grid two-col">
+                 ${state.quickTests
+                   .map((qt) => {
+                     const latest = latestMap.get(qt.id) || latestMap.get(qt.examVersion) || latestMap.get(qt.title) || null;
+                     const pct = latest?.maxScore > 0 ? Math.max(0, Math.round((latest.score / latest.maxScore) * 100)) : 0;
+                     const diffLabel = qt.difficulty === 'hard' ? 'Hard' : qt.difficulty === 'mixed' ? 'Mixed' : '';
+                     return `
+                       <article class="card list-card ready-test-card">
+                         <div class="list-card-top">
+                           <div class="list-card-lead">
+                             <div class="list-icon-box teal">${getSubjectIcon(qt.subject || (qt.subjects || [])[0])}</div>
+                             <div style="min-width:0;">
+                               <h3 class="list-card-title">${esc(qt.title)}</h3>
+                               <p class="list-card-sub">${esc(qt.subject || '')}${qt.chapter ? ` · ${esc(qt.chapter)}` : ''}</p>
+                             </div>
+                           </div>
+                           <span class="status-badge completed">${latest ? `Last • ${pct}%` : diffLabel || 'Ready'}</span>
+                         </div>
+                         <div class="list-card-footer">
+                           <span style="font-size:12px;color:var(--ink-secondary);font-weight:600;">${qt.questionCount} Qs · ${qt.maxMarks} Marks · ${qt.durationMinutes} Mins</span>
+                           <div style="display:flex;gap:8px;align-items:center;">
+                             ${latest ? `<button type="button" class="text-link-btn" data-open-report="${esc(latest.id)}">Report</button>` : ''}
+                             <button type="button" class="btn btn-teal btn-sm" data-start-quick="${esc(qt.id)}">${latest ? 'Retake' : 'Start'} ${ICONS.arrowRight}</button>
+                           </div>
+                         </div>
+                       </article>
+                     `;
+                   })
+                   .join('')}
+               </div>
+             </section>`
+          : ''
+      }
+
+      ${
+        visibleChapterCount === 0
+          ? `<div class="card" style="text-align:center;padding:34px 20px;color:var(--ink-muted);">
+               No chapters or topics match "${esc(qRaw || state.quickFilter)}". Try clearing your search or switching to All Syllabus.
+             </div>`
+          : visibleSubjects
+              .map(
+                (s) => `
+                  <section class="syllabus-subject-block" aria-label="${esc(s.label)} Syllabus">
+                    <div class="syllabus-subject-head">
+                      <div class="syllabus-subject-title-row">
+                        <span class="subject-nav-icon sm accent-${esc(s.accent)}">${getSubjectIcon(s.id)}</span>
+                        <div style="min-width:0;">
+                          <h2 style="margin:0;font-size:19px;font-weight:800;">${esc(s.label)}</h2>
+                          <p style="margin:1px 0 0;font-size:12.5px;color:var(--ink-muted);">${esc(s.tagline)}</p>
+                        </div>
+                      </div>
+                      <span class="status-badge ${s.testCount > 0 ? 'completed' : 'locked'}">
+                        ${s.coveredChapterCount}/${s.totalChapterCount} ready${s.testCount > 0 ? ` · ${s.testCount} ${s.testCount === 1 ? 'test' : 'tests'}` : ''}
+                      </span>
+                    </div>
+
+                    <div class="syllabus-chapters-list">
+                      ${s.filteredChapters
+                        .map((ch, idx) => {
+                          const isExpanded = Boolean(qLower) || state.expandedChapters.has(ch.id);
+                          const chTestsCount = ch.tests.length;
+                          const matchedTopics = qLower
+                            ? ch.topics.filter(
+                                (t) =>
+                                  t.name.toLowerCase().includes(qLower) ||
+                                  ch.name.toLowerCase().includes(qLower) ||
+                                  ch.unit.toLowerCase().includes(qLower) ||
+                                  (ch.branch || '').toLowerCase().includes(qLower) ||
+                                  s.label.toLowerCase().includes(qLower)
+                              )
+                            : ch.topics;
+                          const topicsToShow = matchedTopics.length ? matchedTopics : ch.topics;
+
+                          return `
+                            <div class="syllabus-chapter ${ch.hasTests ? 'has-tests' : ''} ${isExpanded ? 'expanded' : ''}">
+                              <button
+                                type="button"
+                                class="syllabus-chapter-trigger"
+                                data-toggle-chapter="${esc(ch.id)}"
+                                aria-expanded="${isExpanded}"
+                              >
+                                <div class="chapter-trigger-left">
+                                  <span class="chapter-num ${ch.hasTests ? 'ready' : ''}">${String(idx + 1).padStart(2, '0')}</span>
+                                  <div style="min-width:0;text-align:left;">
+                                    <div class="chapter-name">${esc(ch.name)}</div>
+                                    <div class="chapter-meta">
+                                      <span>${esc(ch.unit)}</span>
+                                      <span>Class ${esc(ch.classLevel)}</span>
+                                      ${ch.branch ? `<span class="branch-tag">${esc(ch.branch)}</span>` : ''}
+                                      <span>${ch.topics.length} topics</span>
+                                      ${ch.readyTopicCount > 0 ? `<span class="ready-topics-count">${ch.readyTopicCount} playable</span>` : ''}
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="chapter-trigger-right">
+                                  ${
+                                    ch.hasTests
+                                      ? `<span class="status-badge completed">${chTestsCount} ${chTestsCount === 1 ? 'Test' : 'Tests'} · ${ch.questionCount} Qs</span>`
+                                      : `<span class="status-badge locked">Upcoming</span>`
+                                  }
+                                  <span class="chapter-chevron">${ICONS.chevronDown}</span>
+                                </div>
+                              </button>
+
+                              ${
+                                isExpanded
+                                  ? `<div class="syllabus-chapter-body">
+                                       ${
+                                         ch.tests.length > 0
+                                           ? `<div class="chapter-sub-section">
+                                                <div class="chapter-sub-label">Chapter Quick Tests</div>
+                                                <div class="chapter-drills-list">
+                                                  ${ch.tests.map((qt) => renderQuickTestActionCard(qt, latestMap)).join('')}
+                                                </div>
+                                              </div>`
+                                           : ''
+                                       }
+                                       <div class="chapter-sub-section">
+                                         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                                           <div class="chapter-sub-label">Topics (${topicsToShow.length})</div>
+                                           ${ch.hasTests && ch.readyTopicCount === 0 ? `<span style="font-size:11.5px;color:var(--ink-muted);">Chapter test covers mixed topics (sub-topics untagged in file)</span>` : ''}
+                                         </div>
+                                         <div class="topic-grid">
+                                           ${topicsToShow
+                                             .map((t) => {
+                                               const topicKey = `topic_${ch.id}_${t.slug}`;
+                                               const tLatest = latestMap.get(topicKey) || null;
+                                               const tPct =
+                                                 tLatest?.maxScore > 0
+                                                   ? Math.max(0, Math.round((tLatest.score / tLatest.maxScore) * 100))
+                                                   : 0;
+                                               const diffParts = [];
+                                               if (t.difficulties.easy) diffParts.push(`${t.difficulties.easy}E`);
+                                               if (t.difficulties.medium) diffParts.push(`${t.difficulties.medium}M`);
+                                               if (t.difficulties.hard) diffParts.push(`${t.difficulties.hard}H`);
+                                               if (t.questionCount > 0) {
+                                                 return `
+                                                   <div class="topic-row ready">
+                                                     <div style="min-width:0;flex:1;">
+                                                       <div class="topic-name">${esc(t.name)}</div>
+                                                       <div class="topic-meta">
+                                                         <strong>${t.questionCount} Qs</strong> · ${t.questionCount * 4} Marks
+                                                         ${diffParts.length ? ` · <span class="mono">${esc(diffParts.join(' '))}</span>` : ''}
+                                                         ${tLatest ? ` · <span style="color:var(--teal);font-weight:700;">Last ${tPct}%</span>` : ''}
+                                                       </div>
+                                                     </div>
+                                                     <div class="topic-actions">
+                                                       ${tLatest ? `<button type="button" class="text-link-btn" style="font-size:12px;" data-open-report="${esc(tLatest.id)}">Report</button>` : ''}
+                                                       <button type="button" class="btn btn-teal btn-sm" data-start-topic="${esc(ch.id)}" data-topic-slug="${esc(t.slug)}">
+                                                         ${tLatest ? 'Retry' : 'Practice'} ${ICONS.arrowRight}
+                                                       </button>
+                                                     </div>
+                                                   </div>
+                                                 `;
+                                               }
+                                               return `
+                                                 <div class="topic-row upcoming">
+                                                   <div class="topic-name">${esc(t.name)}</div>
+                                                   <span class="topic-empty-pill">No test yet</span>
+                                                 </div>
+                                               `;
+                                             })
+                                             .join('')}
+                                         </div>
+                                       </div>
+                                     </div>`
+                                  : ''
+                              }
+                            </div>
+                          `;
+                        })
+                        .join('')}
+                    </div>
+                  </section>
+                `
+              )
+              .join('')
+      }
+
+      ${
+        index.unmappedTests.length > 0 && state.quickSubject === 'All' && !qLower
+          ? `<section class="syllabus-subject-block">
+               <div class="syllabus-subject-head">
+                 <h2 style="margin:0;font-size:18px;font-weight:800;">Additional Quick Tests</h2>
+                 <span class="status-badge live">${index.unmappedTests.length}</span>
+               </div>
+               <div class="chapter-drills-list">
+                 ${index.unmappedTests.map((qt) => renderQuickTestActionCard(qt, latestMap)).join('')}
+               </div>
+             </section>`
+          : ''
+      }
     </div>
   `;
 }
@@ -1468,8 +1916,8 @@ function renderReportsView() {
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           ${
             allSelectable.length > 1
-              ? `<select class="select-control" id="report-attempt-select" style="width:auto;min-width:190px;" aria-label="Select attempt report">
-                   ${allSelectable.map((a) => `<option value="${esc(a.id)}" ${a.id === attempt.id ? 'selected' : ''}>${esc(a.windowKey)} — ${a.score}/${a.maxScore}</option>`).join('')}
+              ? `<select class="select-control" id="report-attempt-select" style="width:auto;min-width:210px;max-width:100%;" aria-label="Select attempt report">
+                   ${allSelectable.map((a) => `<option value="${esc(a.id)}" ${a.id === attempt.id ? 'selected' : ''}>${esc(a.windowKey)} · ${esc(String(a.examTitle || '').replace(/^Quick Test — /i, '').slice(0, 28))} (${a.score}/${a.maxScore})</option>`).join('')}
                  </select>`
               : ''
           }
@@ -1938,9 +2386,10 @@ function renderProctoredExamView() {
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <span class="q-num-badge">Q${q.number} / ${qs.length}</span>
             <span class="q-subject-badge">${esc(q.subject)}</span>
+            ${isQuick && q.topic ? `<span class="q-topic-badge">${esc(q.topic)}</span>` : ''}
             ${selectedIdx !== null ? `<span class="status-badge completed">Answered</span>` : isMarked ? `<span class="status-badge timeup">Marked</span>` : `<span class="status-badge locked">Unanswered</span>`}
           </div>
-          <span style="font-size:12px;color:var(--ink-muted);font-weight:700;">${isQuick ? 'Quick Practice Drill' : 'No switching apps'}</span>
+          <span style="font-size:12px;color:var(--ink-muted);font-weight:700;">${isQuick ? esc(state.activeCustomQuickTest?.topic || getActiveQuickTest()?.chapter || 'Quick Practice Drill') : 'No switching apps'}</span>
         </div>
 
         <h1 class="question-stem">${esc(q.question)}</h1>
@@ -2212,7 +2661,8 @@ function render() {
   }
 
   let tabContent = '';
-  if (state.activeTab === 'attempts') tabContent = renderAttemptsView();
+  if (state.activeTab === 'quick') tabContent = renderQuickTestsView();
+  else if (state.activeTab === 'attempts') tabContent = renderAttemptsView();
   else if (state.activeTab === 'reports') tabContent = renderReportsView();
   else if (state.activeTab === 'saved') tabContent = renderSavedBankView();
   else if (state.activeTab === 'account') tabContent = renderAccountView();
@@ -2309,9 +2759,72 @@ function bindEvents() {
     });
   });
 
-  // Quick practice test launch/exit & saved mistake filters
+  // Quick practice test launch/exit, syllabus page controls & saved mistake filters
+  document.querySelectorAll('[data-open-quick-page]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetSubj = btn.dataset.openQuickPage || 'All';
+      state.quickSubject = targetSubj;
+      if (targetSubj !== 'Chemistry') state.quickBranch = 'All';
+      state.activeTab = 'quick';
+      state.activeModal = null;
+      render();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    });
+  });
+  document.querySelectorAll('[data-quick-subject]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = btn.dataset.quickSubject || 'All';
+      state.quickSubject = next === 'All' || state.quickSubject === next ? 'All' : next;
+      if (state.quickSubject !== 'Chemistry') state.quickBranch = 'All';
+      render();
+    });
+  });
+  document.querySelectorAll('[data-quick-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.quickFilter = btn.dataset.quickFilter || 'all';
+      render();
+    });
+  });
+  document.querySelectorAll('[data-quick-branch]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.quickBranch = btn.dataset.quickBranch || 'All';
+      render();
+    });
+  });
+  document.getElementById('quick-search-input')?.addEventListener('input', (e) => {
+    state.quickSearch = e.target.value;
+    render();
+    const el = document.getElementById('quick-search-input');
+    if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+  });
+  document.querySelectorAll('[data-toggle-chapter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.toggleChapter;
+      if (!id) return;
+      if (state.expandedChapters.has(id)) state.expandedChapters.delete(id);
+      else state.expandedChapters.add(id);
+      render();
+    });
+  });
+  document.getElementById('btn-qt-expand-all')?.addEventListener('click', () => {
+    const idx = buildSyllabusIndex(state.quickTests);
+    for (const s of idx.subjects) {
+      if (state.quickSubject !== 'All' && s.id !== state.quickSubject) continue;
+      for (const ch of s.chapters) state.expandedChapters.add(ch.id);
+    }
+    render();
+  });
+  document.getElementById('btn-qt-collapse-all')?.addEventListener('click', () => {
+    state.expandedChapters.clear();
+    render();
+  });
   document.querySelectorAll('[data-start-quick]').forEach((btn) => {
     btn.addEventListener('click', () => handleStartQuickTest(btn.dataset.startQuick || ''));
+  });
+  document.querySelectorAll('[data-start-topic]').forEach((btn) => {
+    btn.addEventListener('click', () =>
+      handleStartTopicQuickTest(btn.dataset.startTopic || '', btn.dataset.topicSlug || '')
+    );
   });
   document.getElementById('btn-exit-quick')?.addEventListener('click', handleExitQuickTest);
   document.querySelectorAll('[data-saved-filter]').forEach((btn) => {
