@@ -1,0 +1,278 @@
+{
+  "title": "Quick Test — Photosynthesis in Higher Plants (Hard)",
+  "description": "18-question hard anytime practice drill (72 marks, 18 mins) on Photosynthesis in Higher Plants · +4 correct, −1 wrong, 0 skipped.",
+  "durationMinutes": 18,
+  "testType": "quick",
+  "questions": [
+    {
+      "id": "psh-1",
+      "subject": "Botany",
+      "topic": "Historical Discoveries",
+      "difficulty": "hard",
+      "question": "In Cornelius van Niel's generalized equation 2H2A + CO2 -> 2A + CH2O + H2O, what did his study of purple and green sulfur bacteria demonstrate about oxygenic photosynthesis in green plants?",
+      "options": {
+        "A": "CO2 is split directly by light to release O2, while H2O acts solely as a solvent.",
+        "B": "Photosynthesis is a light-dependent redox reaction in which an oxidizable hydrogen donor reduces CO2, proving that O2 evolved by green plants comes from H2O rather than CO2.",
+        "C": "Purple and green sulfur bacteria use H2O as a hydrogen donor and release H2S as a byproduct.",
+        "D": "Carbohydrates are formed only when sulfur or sulfate is present as an electron acceptor."
+      },
+      "answer": "B",
+      "explanation": "Van Niel observed that sulfur bacteria use H2S as a hydrogen donor and oxidize it to sulfur or sulfate without evolving O2. From this, he inferred that photosynthesis is a light-dependent redox reaction and that the O2 released by green plants originates from H2O, which was later confirmed using radioisotopic techniques."
+    },
+    {
+      "id": "psh-2",
+      "subject": "Botany",
+      "topic": "Historical Discoveries",
+      "difficulty": "hard",
+      "question": "Which statement accurately contrasts the discoveries of Joseph Priestley (1770) and Jan Ingenhousz (1730–1799) regarding gas exchange in plants?",
+      "options": {
+        "A": "Priestley proved that sunlight is essential to purify fouled air, whereas Ingenhousz discovered oxygen in 1774.",
+        "B": "Priestley showed that a mint plant restores air fouled by a candle or mouse without testing light dependence, whereas Ingenhousz showed that sunlight and green plant parts are essential to release O2 bubbles.",
+        "C": "Both Priestley and Ingenhousz used the green alga Cladophora to identify blue and red wavelengths as optimal.",
+        "D": "Ingenhousz showed that non-green roots release O2 in the dark, whereas Priestley showed only leaves do so."
+      },
+      "answer": "B",
+      "explanation": "Priestley (1770) demonstrated in a closed bell jar that a mint plant restores air damaged by a burning candle or breathing mouse (and discovered O2 in 1774). Ingenhousz repeated Priestley's setup in the dark and in sunlight, and used an aquatic plant (Hydrilla) to show that only green parts release O2 bubbles and only in bright sunlight."
+    },
+    {
+      "id": "psh-3",
+      "subject": "Botany",
+      "topic": "Historical Discoveries",
+      "difficulty": "hard",
+      "question": "In T.W. Engelmann's prism experiment using Cladophora and aerobic bacteria, why does the resulting action spectrum not match the absorption spectrum of chlorophyll a with 100% overlap in the 500–600 nm range?",
+      "options": {
+        "A": "Aerobic bacteria migrate toward heat in the green-yellow region regardless of oxygen levels.",
+        "B": "Accessory pigments such as chlorophyll b, xanthophylls, and carotenoids absorb light in wavelengths where chlorophyll a absorbs poorly and transfer that energy to chlorophyll a.",
+        "C": "Chlorophyll a reflects all blue and red light, forcing photosynthesis to occur mainly in green light.",
+        "D": "Cladophora lacks chlorophyll a and relies exclusively on phycobilins."
+      },
+      "answer": "B",
+      "explanation": "Engelmann's action spectrum roughly resembles the absorption spectra of chlorophyll a and b, with peaks in blue and red light. Some photosynthesis still occurs in other visible wavelengths because accessory pigments (chlorophyll b, xanthophylls, carotenoids) absorb a wider range of wavelengths and funnel energy to chlorophyll a."
+    },
+    {
+      "id": "psh-4",
+      "subject": "Botany",
+      "topic": "Site of Photosynthesis",
+      "difficulty": "hard",
+      "question": "How do chloroplasts in leaf mesophyll cells optimize light capture while maintaining a strict division of labour internally?",
+      "options": {
+        "A": "Chloroplasts remain fixed at the center of mesophyll cells, with light reactions occurring in the stroma and dark reactions in the thylakoid lumen.",
+        "B": "Chloroplasts align along the walls of mesophyll cells to receive optimum light; internally, the membranous system synthesizes ATP and NADPH while the stroma executes enzymatic carbon fixation.",
+        "C": "Granal thylakoids carry out the Calvin cycle, whereas the outer chloroplast envelope splits water.",
+        "D": "Stroma lamellae synthesize both ATP and NADPH for direct export to the mitochondria."
+      },
+      "answer": "B",
+      "explanation": "Mesophyll chloroplasts align along cell walls (e.g., parallel in low light) to capture optimum incident light. Within the chloroplast, the membranous system (grana and stroma lamellae) traps light to produce ATP and NADPH, while the stroma houses the enzymatic reactions that synthesize sugars."
+    },
+    {
+      "id": "psh-5",
+      "subject": "Botany",
+      "topic": "Photosynthetic Pigments",
+      "difficulty": "hard",
+      "question": "Consider the following statements about photosynthetic pigments separated by paper chromatography:\nI. Chlorophyll a appears bright or blue-green and forms the reaction centre.\nII. Chlorophyll b appears yellow-green and protects chlorophyll a from photo-oxidation.\nIII. Xanthophylls appear yellow to yellow-orange, while carotenoids appear pure yellow.\nWhich of the statements given above are correct?",
+      "options": {
+        "A": "I and II only",
+        "B": "I and III only",
+        "C": "II and III only",
+        "D": "I, II, and III"
+      },
+      "answer": "A",
+      "explanation": "On a paper chromatogram, chlorophyll a is bright/blue-green, chlorophyll b is yellow-green, xanthophylls are yellow, and carotenoids are yellow to yellow-orange (so statement III reverses xanthophylls and carotenoids). Chlorophyll a is the reaction centre, and accessory pigments transfer energy to it while protecting it from photo-oxidation."
+    },
+    {
+      "id": "psh-6",
+      "subject": "Botany",
+      "topic": "Photosynthetic Pigments",
+      "difficulty": "hard",
+      "question": "What distinguishes a Photosystem from a Light Harvesting Complex (LHC) in the thylakoid membrane?",
+      "options": {
+        "A": "An LHC contains only chlorophyll a, whereas a Photosystem contains only carotenoids.",
+        "B": "An LHC consists of hundreds of antenna pigment molecules bound to proteins, whereas a Photosystem comprises the LHC (antenna) plus a specific chlorophyll a reaction centre, electron carriers, and enzymes.",
+        "C": "LHCs are restricted to stroma lamellae, whereas Photosystems are restricted to the stroma.",
+        "D": "A Photosystem lacks proteins, whereas an LHC is composed entirely of lipid bilayers."
+      },
+      "answer": "B",
+      "explanation": "The LHC (antenna) is made up of hundreds of pigment molecules bound to proteins that absorb light and funnel energy to a single chlorophyll a molecule (the reaction centre). Together with electron carriers and associated enzymes, they form a functional Photosystem."
+    },
+    {
+      "id": "psh-7",
+      "subject": "Botany",
+      "topic": "Light Reaction",
+      "difficulty": "hard",
+      "question": "Emerson observed a sharp drop in photosynthesis when plants were illuminated with 700 nm red light alone, followed by a boost when both 680 nm and 700 nm were supplied together. What is the mechanistic explanation for this?",
+      "options": {
+        "A": "At 700 nm, only PS II (P680) is active and cannot oxidize water without PS I.",
+        "B": "At 700 nm alone, only PS I (P700) is active (red drop), whereas supplying <=680 nm light activates PS II as well, enabling both photosystems to work together in non-cyclic photophosphorylation (enhancement effect).",
+        "C": "700 nm light denatures RuBisCO, while 680 nm light reactivates it.",
+        "D": "At 700 nm, cyclic photophosphorylation consumes NADPH faster than it can be made."
+      },
+      "answer": "B",
+      "explanation": "PS II (P680) is inactive at wavelengths >680 nm, so under 700 nm light alone only PS I operates (causing the red drop). Supplying both 680 nm and 700 nm activates both PS II and PS I simultaneously, increasing photosynthetic efficiency (Emerson enhancement effect)."
+    },
+    {
+      "id": "psh-8",
+      "subject": "Botany",
+      "topic": "Light Reaction",
+      "difficulty": "hard",
+      "question": "If a chloroplast preparation is illuminated strictly with monochromatic light of wavelength 690 nm, which of the following outcomes will occur?",
+      "options": {
+        "A": "Both PS I and PS II remain active, generating ATP, NADPH, and O2.",
+        "B": "Neither PS I nor PS II is active because 690 nm falls outside the PAR range.",
+        "C": "Only PS I is active (via antenna absorption below 700 nm), driving cyclic photophosphorylation that produces ATP without NADPH or O2.",
+        "D": "Only PS II is active, splitting water and releasing O2 without forming ATP."
+      },
+      "answer": "C",
+      "explanation": "PS II cannot function at wavelengths >680 nm, whereas PS I remains active up to 700 nm. At 690 nm, only PS I operates in cyclic electron flow, synthesizing ATP but neither NADPH + H+ nor O2."
+    },
+    {
+      "id": "psh-9",
+      "subject": "Botany",
+      "topic": "Light Reaction",
+      "difficulty": "hard",
+      "question": "Why are stroma lamellae restricted to cyclic photophosphorylation even when illuminated with light below 680 nm?",
+      "options": {
+        "A": "Stroma lamellae lack ATP synthase (CF0-CF1) on their membranes.",
+        "B": "Stroma lamellae membranes lack both PS II and the NADP reductase enzyme, containing only PS I.",
+        "C": "Stroma lamellae cannot establish a proton gradient across their membrane.",
+        "D": "Stroma lamellae contain P680 instead of P700."
+      },
+      "answer": "B",
+      "explanation": "While granal thylakoid membranes possess both PS I and PS II, stroma lamellae lack PS II as well as the NADP reductase enzyme. Therefore, excited electrons from PS I cannot reduce NADP+ and instead cycle back to PS I, generating only ATP."
+    },
+    {
+      "id": "psh-10",
+      "subject": "Botany",
+      "topic": "Light Reaction",
+      "difficulty": "hard",
+      "question": "In the Z-scheme of non-cyclic electron transport, which pair of primary electron acceptors and soluble/mobile carriers is matched correctly?",
+      "options": {
+        "A": "PS II primary acceptor: FeS; PS I primary acceptor: Pheophytin; lumenal carrier: Ferredoxin",
+        "B": "PS II primary acceptor: Pheophytin; PS I primary acceptor: FeS; carrier from Cytochrome b6f to PS I: Plastocyanin",
+        "C": "PS II primary acceptor: Plastoquinone; PS I primary acceptor: Plastocyanin; stromal carrier: Cytochrome b6f",
+        "D": "PS II primary acceptor: Ferredoxin; PS I primary acceptor: Pheophytin; carrier to NADP+ reductase: Plastoquinone"
+      },
+      "answer": "B",
+      "explanation": "In the Z-scheme, PS II (P680) transfers excited electrons to its primary acceptor pheophytin, then via plastoquinone (PQ), cytochrome b6f, and plastocyanin (PC) to PS I (P700). Excited electrons from PS I pass to its primary acceptor FeS, then to ferredoxin (Fd), and finally to NADP+ reductase."
+    },
+    {
+      "id": "psh-11",
+      "subject": "Botany",
+      "topic": "Light Reaction",
+      "difficulty": "hard",
+      "question": "Why is the water-splitting (photolysis) complex located on the inner (lumen) side of the thylakoid membrane rather than the stromal side?",
+      "options": {
+        "A": "So that the released O2 can immediately react with RuBisCO in the lumen.",
+        "B": "Because it is associated with PS II, and releasing H+ directly into the lumen helps build the proton gradient while supplying electrons to replace those lost by P680.",
+        "C": "Because NADP+ reductase is located inside the lumen and requires protons from water.",
+        "D": "Because stroma lamellae perform photolysis on their outer surface."
+      },
+      "answer": "B",
+      "explanation": "Water splitting is physically associated with PS II on the inner (lumen) side of the thylakoid membrane. This supplies electrons to oxidized P680, releases O2, and deposits H+ directly into the lumen to establish the proton gradient."
+    },
+    {
+      "id": "psh-12",
+      "subject": "Botany",
+      "topic": "Chemiosmotic Hypothesis",
+      "difficulty": "hard",
+      "question": "During light reactions, which three events act together to lower the pH of the thylakoid lumen relative to the stroma?",
+      "options": {
+        "A": "Water splitting in the stroma, proton pumping by CF0 into the lumen, and CO2 hydration in the lumen.",
+        "B": "Water splitting on the inner thylakoid surface, proton translocation from stroma to lumen by a hydrogen carrier (plastoquinone), and consumption of stromal H+ by NADP+ reductase.",
+        "C": "ATP hydrolysis by CF1, cyclic electron flow through PS II, and malate decarboxylation.",
+        "D": "Proton diffusion out of the lumen via CF0, electron transfer by plastocyanin, and RuBP regeneration."
+      },
+      "answer": "B",
+      "explanation": "Lumenal H+ increases via (1) water splitting on the inner membrane side and (2) plastoquinone picking up stromal H+ and releasing it into the lumen upon passing electrons to the inner carrier; meanwhile, (3) stromal H+ decreases as NADP+ reductase on the stromal side uses H+ to form NADPH + H+."
+    },
+    {
+      "id": "psh-13",
+      "subject": "Botany",
+      "topic": "Chemiosmotic Hypothesis",
+      "difficulty": "hard",
+      "question": "How does chemiosmotic proton accumulation in a chloroplast differ spatially from that in a mitochondrion during oxidative phosphorylation?",
+      "options": {
+        "A": "In chloroplasts protons accumulate in the intermembrane space, whereas in mitochondria they accumulate in the matrix.",
+        "B": "In chloroplasts protons accumulate inside the thylakoid lumen (inside the membrane), whereas in mitochondria protons accumulate in the intermembrane space.",
+        "C": "In chloroplasts protons accumulate in the stroma, whereas in mitochondria they accumulate in the cristae lumen.",
+        "D": "Chloroplasts use a sodium gradient instead of a proton gradient."
+      },
+      "answer": "B",
+      "explanation": "In chloroplasts, H+ accumulates inside the thylakoid lumen (creating a low pH inside), whereas in mitochondria during respiration, H+ accumulates in the intermembrane space."
+    },
+    {
+      "id": "psh-14",
+      "subject": "Botany",
+      "topic": "Chemiosmotic Hypothesis",
+      "difficulty": "hard",
+      "question": "Which statement correctly describes the structure and catalytic mechanism of chloroplast ATP synthase?",
+      "options": {
+        "A": "CF0 protrudes into the stroma and catalyzes ATP synthesis, while CF1 is embedded in the membrane as a passive proton channel.",
+        "B": "CF0 is embedded in the thylakoid membrane to allow facilitated diffusion of protons back to the stroma, which drives a conformational change in the stroma-facing CF1 particle to synthesize ATP.",
+        "C": "Both CF0 and CF1 face the thylakoid lumen so that ATP is released inside the lumen.",
+        "D": "CF0 pumps protons from the stroma into the lumen using energy from ATP hydrolysis."
+      },
+      "answer": "B",
+      "explanation": "CF0 forms a transmembrane channel in the thylakoid membrane for facilitated diffusion of H+ from the lumen to the stroma. The breakdown of the proton gradient provides energy for a conformational change in the stroma-facing CF1 particle, synthesizing ATP."
+    },
+    {
+      "id": "psh-15",
+      "subject": "Botany",
+      "topic": "Chemiosmotic Hypothesis",
+      "difficulty": "hard",
+      "question": "Which set of four components represents the universal minimum requirements for chemiosmotic ATP synthesis across both chloroplasts and mitochondria?",
+      "options": {
+        "A": "Thylakoid membrane, PS II, NADP+ reductase, and CF1",
+        "B": "An intact membrane, a proton pump, a proton gradient, and ATP synthase",
+        "C": "A membrane, an electron gradient, NADP+ synthase, and RuBisCO",
+        "D": "Water-splitting complex, plastoquinone, stroma lamellae, and a pH gradient"
+      },
+      "answer": "B",
+      "explanation": "Chemiosmosis universally requires an intact membrane, a proton pump, a proton gradient, and ATP synthase. Components like PS II or NADP+ reductase are specific to photosynthesis and not required for mitochondrial chemiosmosis."
+    },
+    {
+      "id": "psh-16",
+      "subject": "Botany",
+      "topic": "Calvin Cycle",
+      "difficulty": "hard",
+      "question": "When Melvin Calvin and co-workers used radioactive 14C in Chlorella, why were they initially surprised by the identity of the primary CO2 acceptor?",
+      "options": {
+        "A": "They expected a 4-carbon acceptor because OAA was detected first, but found a 3-carbon acceptor.",
+        "B": "Because the first stable product was a 3-carbon acid (3-PGA), scientists expected a 2-carbon primary acceptor, but it turned out to be the 5-carbon ketose sugar RuBP.",
+        "C": "They expected RuBisCO to fix CO2 in the thylakoid lumen rather than the stroma.",
+        "D": "They expected NADPH to be consumed during the carboxylation step itself."
+      },
+      "answer": "B",
+      "explanation": "Since the first stable CO2 fixation product was 3-phosphoglyceric acid (3-PGA, 3C), researchers assumed the primary acceptor would be a 2-carbon compound. Instead, it proved to be the 5-carbon compound ribulose-1,5-bisphosphate (RuBP)."
+    },
+    {
+      "id": "psh-17",
+      "subject": "Botany",
+      "topic": "Calvin Cycle",
+      "difficulty": "hard",
+      "question": "In the Calvin cycle, how are the total ATP and NADPH requirements distributed across its three stages to synthesize 1 molecule of glucose (6 turns)?",
+      "options": {
+        "A": "Carboxylation: 6 ATP; Reduction: 6 ATP + 12 NADPH; Regeneration: 6 ATP",
+        "B": "Carboxylation: 0 ATP, 0 NADPH; Reduction: 12 ATP + 12 NADPH; Regeneration: 6 ATP, 0 NADPH",
+        "C": "Carboxylation: 6 ATP + 6 NADPH; Reduction: 6 ATP + 6 NADPH; Regeneration: 6 ATP",
+        "D": "Carboxylation: 0 ATP; Reduction: 6 ATP + 12 NADPH; Regeneration: 12 ATP"
+      },
+      "answer": "B",
+      "explanation": "Per CO2 fixed in the Calvin cycle: carboxylation uses 0 ATP/NADPH, reduction uses 2 ATP and 2 NADPH, and regeneration of RuBP uses 1 ATP. Over 6 turns (for 1 glucose), this totals 12 ATP + 12 NADPH in reduction and 6 ATP in regeneration (18 ATP and 12 NADPH total)."
+    },
+    {
+      "id": "psh-18",
+      "subject": "Botany",
+      "topic": "Calvin Cycle",
+      "difficulty": "hard",
+      "question": "What is the total ATP and NADPH requirement for a C3 plant to synthesize 1 molecule of sucrose (a 12-carbon disaccharide) via the Calvin cycle?",
+      "options": {
+        "A": "18 ATP and 12 NADPH",
+        "B": "36 ATP and 24 NADPH",
+        "C": "60 ATP and 24 NADPH",
+        "D": "30 ATP and 12 NADPH"
+      },
+      "answer": "B",
+      "explanation": "Fixing 1 CO2 in the C3 cycle requires 3 ATP and 2 NADPH. Since 1 sucrose molecule contains 12 carbons (requiring 12 turns of the Calvin cycle), it consumes 12 x 3 = 36 ATP and 12 x 2 = 24 NADPH."
+    }
+  ]
+}

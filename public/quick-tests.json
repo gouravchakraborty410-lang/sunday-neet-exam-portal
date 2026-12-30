@@ -6,5 +6,9 @@
   {
     "id": "photosynthesis",
     "file": "quick-test-photosynthesis.json"
+  },
+  {
+    "id": "photosynthesis-hard",
+    "file": "quick-test-photosynthesis-hard.json"
   }
 ]
