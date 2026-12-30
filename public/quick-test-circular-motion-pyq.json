@@ -1,6 +1,6 @@
 {
   "title": "Quick Test — Circular Motion: NEET PYQs",
-  "description": "18-question NEET Previous Year set (72 marks, 18 mins, 2005–2024) on Circular Motion · +4 correct, −1 wrong, 0 skipped. (Answer key only; no explanations in source PDF.)",
+  "description": "18-question NEET Previous Year set (72 marks, 18 mins, 2005–2024) on Circular Motion with step-by-step explanations · +4 correct, −1 wrong, 0 skipped.",
   "durationMinutes": 18,
   "testType": "quick",
   "questions": [
@@ -16,7 +16,7 @@
         "$r_B : r_A$"
       ],
       "answer": "A",
-      "explanation": ""
+      "explanation": "Angular speed is given by $\\omega = \\frac{2\\pi}{T}$. Since both particles A and B have the same time period of rotation ($T_A = T_B$), $\\frac{\\omega_A}{\\omega_B} = \\frac{T_B}{T_A} = 1 : 1$, independent of their radii or speeds."
     },
     {
       "id": "cm-neet-q02",
@@ -30,7 +30,7 @@
         "$\\frac{V_0^2}{4\\pi n r}\\ \\text{rad/s}^2$"
       ],
       "answer": "C",
-      "explanation": ""
+      "explanation": "After $n$ rounds, total angular displacement is $\\theta = 2\\pi n$, initial angular velocity is $\\omega_0 = 0$, and final angular velocity is $\\omega = \\frac{V_0}{r}$. Using $\\omega^2 = \\omega_0^2 + 2\\alpha\\theta$: $\\left(\\frac{V_0}{r}\\right)^2 = 0 + 2\\alpha(2\\pi n) \\implies \\alpha = \\frac{V_0^2}{4\\pi n r^2}\\ \\text{rad/s}^2$."
     },
     {
       "id": "cm-neet-q03",
@@ -44,7 +44,7 @@
         "$10\\ \\text{rad/s}$"
       ],
       "answer": "D",
-      "explanation": ""
+      "explanation": "Normal reaction from the cylinder wall supplies the centripetal force: $N = m\\omega^2 r$. To prevent the block from slipping down, static friction must balance weight: $\\mu_s N \\ge mg \\implies \\mu_s m\\omega^2 r \\ge mg$. Hence $\\omega_{\\min} = \\sqrt{\\frac{g}{\\mu_s r}} = \\sqrt{\\frac{10}{0.1 \\times 1}} = \\sqrt{100} = 10\\ \\text{rad/s}$."
     },
     {
       "id": "cm-neet-q04",
@@ -58,7 +58,7 @@
         "Zero"
       ],
       "answer": "A",
-      "explanation": ""
+      "explanation": "On a smooth horizontal table, weight $mg$ is balanced by the normal reaction from the table. The only horizontal force acting on the particle is the string tension $T$ directed towards the centre, which itself provides the centripetal force $\\frac{mv^2}{l}$. Thus, the net force towards the centre is simply $T$."
     },
     {
       "id": "cm-neet-q05",
@@ -72,7 +72,7 @@
         "$\\sqrt{gR\\frac{\\mu_s + \\tan\\theta}{1 - \\mu_s\\tan\\theta}}$"
       ],
       "answer": "D",
-      "explanation": ""
+      "explanation": "For maximum safe speed on a banked road, static friction acts down the incline to assist banking. Vertical equilibrium: $N\\cos\\theta - f_s\\sin\\theta = mg$. Horizontal centripetal equation: $N\\sin\\theta + f_s\\cos\\theta = \\frac{mv_{\\max}^2}{R}$. Setting $f_s = \\mu_s N$ and dividing the two equations gives $\\frac{v_{\\max}^2}{gR} = \\frac{\\sin\\theta + \\mu_s\\cos\\theta}{\\cos\\theta - \\mu_s\\sin\\theta} = \\frac{\\mu_s + \\tan\\theta}{1 - \\mu_s\\tan\\theta}$, so $v_{\\max} = \\sqrt{gR\\frac{\\mu_s + \\tan\\theta}{1 - \\mu_s\\tan\\theta}}$."
     },
     {
       "id": "cm-neet-q06",
@@ -86,7 +86,7 @@
         "$6.2\\ \\text{ms}^{-1}$"
       ],
       "answer": "C",
-      "explanation": "",
+      "explanation": "From the diagram, the total acceleration $a = 15\\ \\text{m/s}^2$ makes an angle of $30^\\circ$ with the radius (inward radial direction). Therefore, the centripetal component is $a_c = a\\cos 30^\\circ = 15 \\times \\frac{\\sqrt{3}}{2} \\approx 12.99\\ \\text{m/s}^2$. Using $a_c = \\frac{v^2}{R}$ with $R = 2.5\\ \\text{m}$: $v = \\sqrt{a_c R} = \\sqrt{12.99 \\times 2.5} = \\sqrt{32.48} \\approx 5.7\\ \\text{ms}^{-1}$.",
       "image": "./images/circular-motion/02_NEET_Gallery/Q06/neet_q06_img_1.png",
       "imageAlt": "Particle in circular path of radius R with total acceleration a at 30 degrees"
     },
@@ -102,7 +102,7 @@
         "$0.18\\ \\text{m/s}^2$"
       ],
       "answer": "B",
-      "explanation": ""
+      "explanation": "By the work-energy theorem, only the tangential force does work: $W = F_t s = m a_t s = \\Delta K$. For 2 revolutions, distance $s = 2(2\\pi r) = 4\\pi \\times 0.064\\ \\text{m}$. With $m = 10\\ \\text{g} = 0.01\\ \\text{kg}$ and $\\Delta K = 8 \\times 10^{-4}\\ \\text{J}$: $a_t = \\frac{\\Delta K}{m s} = \\frac{8 \\times 10^{-4}}{0.01 \\times 4\\pi \\times 0.064} = \\frac{0.08}{0.8042} \\approx 0.1\\ \\text{m/s}^2$."
     },
     {
       "id": "cm-neet-q08",
@@ -116,7 +116,7 @@
         "3"
       ],
       "answer": "C",
-      "explanation": ""
+      "explanation": "Let $v$ be the speed of the heavier stone ($2m$, radius $r/2$) and $nv$ be the speed of the lighter stone ($m$, radius $r$). Equating centripetal forces: $\\frac{m(nv)^2}{r} = \\frac{2m v^2}{r/2} \\implies n^2 = 4 \\implies n = 2$."
     },
     {
       "id": "cm-neet-q09",
@@ -130,7 +130,7 @@
         "$10\\ \\text{ms}^{-1}$"
       ],
       "answer": "B",
-      "explanation": ""
+      "explanation": "On a frictionless banked curve, $v = \\sqrt{rg\\tan\\theta}$. Substituting $r = 90\\ \\text{m}$, $g = 10\\ \\text{m/s}^2$, and $\\theta = 45^\\circ$: $v = \\sqrt{90 \\times 10 \\times \\tan 45^\\circ} = \\sqrt{900} = 30\\ \\text{ms}^{-1}$."
     },
     {
       "id": "cm-neet-q10",
@@ -144,7 +144,7 @@
         "$\\sqrt{\\mu_s Rg}$"
       ],
       "answer": "D",
-      "explanation": ""
+      "explanation": "On a level circular track, maximum static friction provides the maximum centripetal force: $\\frac{mv_{\\max}^2}{R} = \\mu_s mg \\implies v_{\\max} = \\sqrt{\\mu_s Rg}$."
     },
     {
       "id": "cm-neet-q11",
@@ -158,7 +158,7 @@
         "$r \\ge \\frac{\\mu g}{\\omega^2}$"
       ],
       "answer": "C",
-      "explanation": ""
+      "explanation": "For the coin to revolve with the record without slipping, the required centripetal force must not exceed the maximum static friction: $m\\omega^2 r \\le \\mu mg \\implies r \\le \\frac{\\mu g}{\\omega^2}$."
     },
     {
       "id": "cm-neet-q12",
@@ -172,7 +172,7 @@
         "$2\\pi^2\\ \\text{ms}^{-2}$ and direction along the radius towards the centre"
       ],
       "answer": "A",
-      "explanation": ""
+      "explanation": "Frequency $f = \\frac{22}{44} = 0.5\\ \\text{rev/s}$, so angular velocity $\\omega = 2\\pi f = \\pi\\ \\text{rad/s}$. With $r = 1\\ \\text{m}$, centripetal acceleration has magnitude $a_c = \\omega^2 r = \\pi^2(1) = \\pi^2\\ \\text{ms}^{-2}$ and is directed along the radius towards the centre."
     },
     {
       "id": "cm-neet-q13",
@@ -186,7 +186,7 @@
         "3.92 m/s"
       ],
       "answer": "C",
-      "explanation": ""
+      "explanation": "Given $m = 0.25\\ \\text{kg}$, $r = 1.96\\ \\text{m}$, and $T_{\\max} = 25\\ \\text{N}$. From $T_{\\max} = \\frac{mv_{\\max}^2}{r}$: $v_{\\max} = \\sqrt{\\frac{T_{\\max} r}{m}} = \\sqrt{\\frac{25 \\times 1.96}{0.25}} = \\sqrt{196} = 14\\ \\text{m/s}$."
     },
     {
       "id": "cm-neet-q14",
@@ -200,7 +200,7 @@
         "2 m/s"
       ],
       "answer": "D",
-      "explanation": ""
+      "explanation": "Given $r = 20\\ \\text{cm} = 0.2\\ \\text{m}$ and $\\omega = 10\\ \\text{rad/s}$. Linear velocity $v = \\omega r = 10 \\times 0.2 = 2\\ \\text{m/s}$."
     },
     {
       "id": "cm-neet-q15",
@@ -214,7 +214,7 @@
         "$50.55\\ \\text{ms}^{-2}$"
       ],
       "answer": "B",
-      "explanation": ""
+      "explanation": "Given $r = 30\\ \\text{cm} = 0.3\\ \\text{m}$ and $f = 120\\ \\text{rpm} = \\frac{120}{60} = 2\\ \\text{rev/s}$. Angular speed $\\omega = 2\\pi f = 4\\pi\\ \\text{rad/s}$. Centripetal acceleration $a_c = \\omega^2 r = (4\\pi)^2 \\times 0.3 = 16\\pi^2 \\times 0.3 \\approx 47.4\\ \\text{ms}^{-2}$."
     },
     {
       "id": "cm-neet-q16",
@@ -228,7 +228,7 @@
         "$2\\pi$"
       ],
       "answer": "A",
-      "explanation": ""
+      "explanation": "Initial angular speed $\\omega_1 = 2\\pi \\left(\\frac{1200}{60}\\right) = 40\\pi\\ \\text{rad/s}$, final angular speed $\\omega_2 = 2\\pi \\left(\\frac{3120}{60}\\right) = 104\\pi\\ \\text{rad/s}$, time $t = 16\\ \\text{s}$. Uniform angular acceleration $\\alpha = \\frac{\\omega_2 - \\omega_1}{t} = \\frac{104\\pi - 40\\pi}{16} = \\frac{64\\pi}{16} = 4\\pi\\ \\text{rad/s}^2$."
     },
     {
       "id": "cm-neet-q17",
@@ -242,7 +242,7 @@
         "along the tangent to its position"
       ],
       "answer": "A",
-      "explanation": ""
+      "explanation": "Angular acceleration $\\vec{\\alpha} = \\frac{d\\vec{\\omega}}{dt}$ is an axial vector, directed along the axis of rotation (in the same direction as $\\vec{\\omega}$ if angular speed increases, or opposite to $\\vec{\\omega}$ if it decreases)."
     },
     {
       "id": "cm-neet-q18",
@@ -256,7 +256,7 @@
         "constant acceleration"
       ],
       "answer": "B",
-      "explanation": ""
+      "explanation": "In uniform circular motion (constant speed), the direction of velocity (tangential) and the direction of centripetal acceleration (radially inward) both change continuously. Hence, the particle maintains varying velocity and varying acceleration."
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "title": "Quick Test — Circular Motion: Exercise 1",
-  "description": "95-question chapter sheet (380 marks, 95 mins) covering Kinematics, Dynamics, Banking, Conical Pendulum & Assertion-Reason · +4 correct, −1 wrong, 0 skipped. (Answer key only; no explanations in source PDF.)",
+  "description": "95-question chapter sheet (380 marks, 95 mins) covering Kinematics, Dynamics, Banking, Conical Pendulum & Assertion-Reason with step-by-step explanations · +4 correct, −1 wrong, 0 skipped.",
   "durationMinutes": 95,
   "testType": "quick",
   "questions": [
@@ -16,7 +16,7 @@
         "$\\frac{2\\pi}{6400}\\ \\text{rad/sec}$"
       ],
       "answer": "A",
-      "explanation": ""
+      "explanation": "The Earth completes one full rotation ($2\\pi\\ \\text{rad}$) about its axis in $T = 24\\ \\text{hours} = 24 \\times 3600 = 86400\\ \\text{s}$. Therefore, its angular velocity is $\\omega = \\frac{2\\pi}{T} = \\frac{2\\pi}{86400}\\ \\text{rad/sec}$."
     },
     {
       "id": "cm-ex1-q02",
@@ -30,7 +30,7 @@
         "$4\\pi\\ \\text{rad/s}$"
       ],
       "answer": "D",
-      "explanation": ""
+      "explanation": "Frequency $f = 120\\ \\text{rpm} = \\frac{120}{60}\\ \\text{rps} = 2\\ \\text{rev/s}$. Angular speed $\\omega = 2\\pi f = 2\\pi (2) = 4\\pi\\ \\text{rad/s}$."
     },
     {
       "id": "cm-ex1-q03",
@@ -44,7 +44,7 @@
         "1 : 6"
       ],
       "answer": "C",
-      "explanation": ""
+      "explanation": "Time period of the minute hand is $T_m = 1\\ \\text{hour}$ and of the hour hand is $T_h = 12\\ \\text{hours}$. Since $\\omega = \\frac{2\\pi}{T}$, the ratio is $\\frac{\\omega_m}{\\omega_h} = \\frac{T_h}{T_m} = \\frac{12}{1} = 12 : 1$."
     },
     {
       "id": "cm-ex1-q04",
@@ -58,7 +58,7 @@
         "not related to each other"
       ],
       "answer": "B",
-      "explanation": ""
+      "explanation": "In uniform circular motion, the velocity vector $\\vec{v}$ is always tangent to the circular path, while the acceleration is purely centripetal ($\\vec{a}_c$), directed radially inward towards the centre. Hence, $\\vec{v}$ and $\\vec{a}_c$ are always perpendicular to each other."
     },
     {
       "id": "cm-ex1-q05",
@@ -72,7 +72,7 @@
         "$20\\pi\\ \\text{rad}$"
       ],
       "answer": "C",
-      "explanation": ""
+      "explanation": "Angular speed $\\omega = 300\\ \\text{rpm} = \\frac{300}{60}\\ \\text{rps} = 5\\ \\text{rev/s} = 5 \\times 2\\pi = 10\\pi\\ \\text{rad/s}$. In $t = 1\\ \\text{s}$, the angle rotated is $\\theta = \\omega t = 10\\pi \\times 1 = 10\\pi\\ \\text{rad}$."
     },
     {
       "id": "cm-ex1-q06",
@@ -86,7 +86,7 @@
         "4 : 1"
       ],
       "answer": "D",
-      "explanation": ""
+      "explanation": "Centripetal acceleration is $a_c = \\frac{v^2}{r} \\propto v^2$ for a fixed radius $r$. When velocity doubles ($v' = 2v$), $a_c' = \\frac{(2v)^2}{r} = 4a_c$. Thus, the ratio after to before the change is $a_c' : a_c = 4 : 1$."
     },
     {
       "id": "cm-ex1-q07",
@@ -100,7 +100,7 @@
         "$5\\ \\text{m/s}^2$"
       ],
       "answer": "D",
-      "explanation": ""
+      "explanation": "Given $r = 5\\ \\text{cm} = 0.05\\ \\text{m}$ and $T = 0.2\\pi\\ \\text{s}$. Angular speed $\\omega = \\frac{2\\pi}{T} = \\frac{2\\pi}{0.2\\pi} = 10\\ \\text{rad/s}$. Centripetal acceleration $a_c = \\omega^2 r = (10)^2 \\times 0.05 = 5\\ \\text{m/s}^2$."
     },
     {
       "id": "cm-ex1-q08",
@@ -114,7 +114,7 @@
         "$\\sqrt{\\frac{R}{r}}$"
       ],
       "answer": "C",
-      "explanation": ""
+      "explanation": "Angular velocity is $\\omega = \\frac{2\\pi}{T}$, which depends only on the time period $T$ and is independent of mass and radius. Since both particles have the same time period ($T_1 = T_2$), $\\frac{\\omega_1}{\\omega_2} = 1$."
     },
     {
       "id": "cm-ex1-q09",
@@ -128,7 +128,7 @@
         "The velocity and acceleration vectors are perpendicular to each other."
       ],
       "answer": "B",
-      "explanation": ""
+      "explanation": "For uniform circular motion (constant angular speed), tangential acceleration is zero and the net acceleration is purely centripetal, pointing radially towards the centre (perpendicular to the tangential velocity). Therefore, stating that the acceleration vector is tangent to the circle is false."
     },
     {
       "id": "cm-ex1-q10",
@@ -142,7 +142,7 @@
         "its velocity and acceleration both change"
       ],
       "answer": "D",
-      "explanation": ""
+      "explanation": "In uniform circular motion, the magnitudes of velocity ($v$) and centripetal acceleration ($v^2/r$) stay constant, but their directions continuously change as the particle moves around the circle. Hence, both velocity and acceleration vectors change."
     },
     {
       "id": "cm-ex1-q11",
@@ -156,7 +156,7 @@
         "$2.1 \\times 10^{4}\\ \\text{m/s}$"
       ],
       "answer": "A",
-      "explanation": ""
+      "explanation": "A watch's second hand has time period $T = 60\\ \\text{s}$ and length $r = 0.02\\ \\text{m}$. Linear velocity of the tip is $v = \\omega r = \\frac{2\\pi r}{T} = \\frac{2 \\times 3.1416 \\times 0.02}{60} \\approx 2.094 \\times 10^{-3} \\approx 2.1 \\times 10^{-3}\\ \\text{m/s}$."
     },
     {
       "id": "cm-ex1-q12",
@@ -170,7 +170,7 @@
         "none"
       ],
       "answer": "C",
-      "explanation": ""
+      "explanation": "Given $\\omega = \\theta^2 + 2\\theta$, we differentiate with respect to $\\theta$: $\\frac{d\\omega}{d\\theta} = 2\\theta + 2$. Angular acceleration is $\\alpha = \\omega \\frac{d\\omega}{d\\theta}$. At $\\theta = 1\\ \\text{rad}$, $\\omega = 1^2 + 2(1) = 3\\ \\text{rad/s}$ and $\\frac{d\\omega}{d\\theta} = 2(1) + 2 = 4$, so $\\alpha = 3 \\times 4 = 12\\ \\text{rad/sec}^2$."
     },
     {
       "id": "cm-ex1-q13",
@@ -184,7 +184,7 @@
         "$(4\\ \\text{m/s}^2)\\hat{i}$"
       ],
       "answer": "A",
-      "explanation": ""
+      "explanation": "The circle is centred at the origin and passes through $(-2\\ \\text{m}, 0)$, so radius $R = 2\\ \\text{m}$ and constant speed $v = 4\\ \\text{m/s}$. Magnitude of centripetal acceleration is $a_c = \\frac{v^2}{R} = \\frac{4^2}{2} = 8\\ \\text{m/s}^2$. At $y = 2\\ \\text{m}$, i.e., position $(0, 2\\ \\text{m})$, centripetal acceleration points towards the origin (along $-\\hat{j}$), giving $\\vec{a} = -(8\\ \\text{m/s}^2)\\hat{j}$."
     },
     {
       "id": "cm-ex1-q14",
@@ -198,7 +198,7 @@
         "0.1047 rad/sec., 0.00314 m/sec"
       ],
       "answer": "D",
-      "explanation": ""
+      "explanation": "For the second's hand, $T = 60\\ \\text{s}$ and $r = 3\\ \\text{cm} = 0.03\\ \\text{m}$. Angular velocity $\\omega = \\frac{2\\pi}{60} = \\frac{\\pi}{30} \\approx 0.1047\\ \\text{rad/sec}$. Linear velocity $v = \\omega r = 0.1047 \\times 0.03 \\approx 0.00314\\ \\text{m/sec}$."
     },
     {
       "id": "cm-ex1-q15",
@@ -212,7 +212,7 @@
         "250 N"
       ],
       "answer": "B",
-      "explanation": ""
+      "explanation": "Convert speed to SI units: $v = 36\\ \\text{km/hr} = 36 \\times \\frac{5}{18} = 10\\ \\text{m/s}$. With $m = 500\\ \\text{kg}$ and $r = 50\\ \\text{m}$, centripetal force is $F_c = \\frac{mv^2}{r} = \\frac{500 \\times 10^2}{50} = 1000\\ \\text{N}$."
     },
     {
       "id": "cm-ex1-q16",
@@ -226,7 +226,7 @@
         "Not a constant vector"
       ],
       "answer": "D",
-      "explanation": ""
+      "explanation": "Centripetal acceleration has constant magnitude $\\frac{v^2}{r}$ in UCM, but its direction always points towards the centre of the circle and therefore changes continuously with position. Because its direction changes, it is not a constant vector."
     },
     {
       "id": "cm-ex1-q17",
@@ -240,7 +240,7 @@
         "$650\\ \\text{cm s}^{-2}$"
       ],
       "answer": "B",
-      "explanation": ""
+      "explanation": "Given $r = 80\\ \\text{cm}$ and frequency $f = \\frac{14}{25}\\ \\text{rev/s}$. Using $\\pi = \\frac{22}{7}$, $\\omega = 2\\pi f = 2 \\times \\frac{22}{7} \\times \\frac{14}{25} = \\frac{88}{25} = 3.52\\ \\text{rad/s}$. Acceleration $a_c = \\omega^2 r = (3.52)^2 \\times 80 = 991.23 \\approx 992\\ \\text{cm s}^{-2}$."
     },
     {
       "id": "cm-ex1-q18",
@@ -254,7 +254,7 @@
         "in tangential direction"
       ],
       "answer": "D",
-      "explanation": ""
+      "explanation": "When the string breaks, the centripetal force (tension) vanishes instantaneously. By Newton's first law (inertia of direction), the stone continues moving along the direction of its instantaneous velocity, which is tangential to the circle."
     },
     {
       "id": "cm-ex1-q19",
@@ -268,7 +268,7 @@
         "$\\frac{4m}{\\sqrt{r}}$"
       ],
       "answer": "B",
-      "explanation": ""
+      "explanation": "Centripetal acceleration $a_c = \\frac{v^2}{r} = \\frac{4}{r^2} \\implies v^2 = \\frac{4}{r} \\implies v = \\frac{2}{\\sqrt{r}}$. Therefore, the linear momentum of the particle is $p = mv = \\frac{2m}{\\sqrt{r}}$."
     },
     {
       "id": "cm-ex1-q20",
@@ -282,7 +282,7 @@
         "Data insufficient"
       ],
       "answer": "C",
-      "explanation": ""
+      "explanation": "Centripetal acceleration in terms of angular velocity is $a = \\omega^2 r$. Since both satellites have the same $\\omega$, $a \\propto r$. Given $r_1 < r_2$, it follows that $a_1 < a_2$."
     },
     {
       "id": "cm-ex1-q21",
@@ -296,7 +296,7 @@
         "0.3 s"
       ],
       "answer": "B",
-      "explanation": ""
+      "explanation": "Frequency $f = 600\\ \\text{rpm} = \\frac{600}{60}\\ \\text{rps} = 10\\ \\text{rev/s}$. Time for one revolution (time period) is $T = \\frac{1}{f} = \\frac{1}{10} = 0.1\\ \\text{s}$."
     },
     {
       "id": "cm-ex1-q22",
@@ -310,7 +310,7 @@
         "$\\sqrt{3}R\\omega \\sin\\left(\\frac{\\theta}{2}\\right)$"
       ],
       "answer": "C",
-      "explanation": "",
+      "explanation": "Points A and B on the rim have speeds $v_A = v_B = R\\omega$, and the angle between their velocity vectors equals the central angle $\\theta$. Hence $|\\vec{v}_A - \\vec{v}_B| = \\sqrt{v_A^2 + v_B^2 - 2v_A v_B \\cos\\theta} = R\\omega\\sqrt{2(1 - \\cos\\theta)} = 2R\\omega\\sin\\left(\\frac{\\theta}{2}\\right)$. (Equivalently, the chord length $AB = 2R\\sin(\\theta/2)$, so relative speed on a rigid rotating disc is $\\omega \\cdot AB = 2R\\omega\\sin(\\theta/2)$.)",
       "image": "./images/circular-motion/01_Exercise_1/Q22/q22_img_1.png",
       "imageAlt": "Circular disc rotating with angular velocity omega showing points A and B"
     },
@@ -326,7 +326,7 @@
         "None of these"
       ],
       "answer": "A",
-      "explanation": ""
+      "explanation": "With constant angular velocity, speed $v = \\omega r$ is constant, so kinetic energy $K = \\frac{1}{2}mv^2$ (a scalar) remains conserved. Linear momentum $\\vec{p} = m\\vec{v}$ is not conserved because the direction of $\\vec{v}$ changes continuously."
     },
     {
       "id": "cm-ex1-q24",
@@ -340,7 +340,7 @@
         "$\\frac{10}{\\pi}\\ \\text{ms}^{-2}$"
       ],
       "answer": "D",
-      "explanation": ""
+      "explanation": "In half a revolution, velocity reverses from $+\\vec{v}$ to $-\\vec{v}$, so $|\\Delta \\vec{v}| = 2v = 2(5) = 10\\ \\text{m/s}$. Time taken is $\\Delta t = \\frac{\\pi r}{v} = \\frac{\\pi(5)}{5} = \\pi\\ \\text{s}$. Average acceleration magnitude is $a_{\\text{avg}} = \\frac{|\\Delta \\vec{v}|}{\\Delta t} = \\frac{10}{\\pi}\\ \\text{ms}^{-2}$."
     },
     {
       "id": "cm-ex1-q25",
@@ -354,7 +354,7 @@
         "16"
       ],
       "answer": "A",
-      "explanation": ""
+      "explanation": "Given $\\theta = 4t^2 - 2t + 3$, angular velocity is $\\omega = \\frac{d\\theta}{dt} = 8t - 2$. At $t = 2\\ \\text{sec}$, $\\omega = 8(2) - 2 = 14\\ \\text{rad/sec}$."
     },
     {
       "id": "cm-ex1-q26",
@@ -368,7 +368,7 @@
         "$360^\\circ$"
       ],
       "answer": "A",
-      "explanation": ""
+      "explanation": "Angular velocity $\\vec{\\omega}$ is an axial vector directed along the fixed axis of rotation (perpendicular to the plane of the circle). For motion with uniform speed in a fixed circle, neither the magnitude nor the direction of $\\vec{\\omega}$ changes, so the angle of change is $0^\\circ$."
     },
     {
       "id": "cm-ex1-q27",
@@ -382,7 +382,7 @@
         "$\\frac{v^2}{R}\\hat{i} + \\frac{v^2}{R}\\hat{j}$"
       ],
       "answer": "C",
-      "explanation": ""
+      "explanation": "At point $P(R, \\theta)$, the position vector is $\\vec{r} = R\\cos\\theta\\,\\hat{i} + R\\sin\\theta\\,\\hat{j}$. Centripetal acceleration has magnitude $\\frac{v^2}{R}$ and points opposite to $\\vec{r}$ (towards the origin): $\\vec{a} = -\\frac{v^2}{R}(\\cos\\theta\\,\\hat{i} + \\sin\\theta\\,\\hat{j}) = -\\frac{v^2}{R}\\cos\\theta\\,\\hat{i} - \\frac{v^2}{R}\\sin\\theta\\,\\hat{j}$."
     },
     {
       "id": "cm-ex1-q28",
@@ -396,7 +396,7 @@
         "4 : 1"
       ],
       "answer": "B",
-      "explanation": "",
+      "explanation": "When P passes through B, its velocity $v$ is perpendicular to the diameter AB. Distance from C is $CB = r$, so $\\omega_C = \\frac{v}{r}$. Distance from A is $AB = 2r$, so $\\omega_A = \\frac{v}{2r}$. Thus, $\\frac{\\omega_A}{\\omega_C} = \\frac{v/(2r)}{v/r} = \\frac{1}{2}$, i.e., $1 : 2$.",
       "image": "./images/circular-motion/01_Exercise_1/Q28/q28_img_1.png",
       "imageAlt": "Circle of radius r with centre C, diameter AB, and particle P"
     },
@@ -412,7 +412,7 @@
         "$\\frac{\\pi}{8}$"
       ],
       "answer": "A",
-      "explanation": ""
+      "explanation": "Initial angular velocity $\\omega_0 = 900\\ \\text{rpm} = \\frac{900}{60} \\times 2\\pi = 30\\pi\\ \\text{rad/s}$. Final angular velocity $\\omega = 0$ in $t = 1\\ \\text{min} = 60\\ \\text{s}$. Angular retardation $|\\alpha| = \\frac{\\omega_0 - \\omega}{t} = \\frac{30\\pi}{60} = \\frac{\\pi}{2}\\ \\text{rad s}^{-2}$."
     },
     {
       "id": "cm-ex1-q30",
@@ -426,7 +426,7 @@
         "may be positive or negative"
       ],
       "answer": "C",
-      "explanation": ""
+      "explanation": "Net acceleration is $\\vec{a} = \\vec{a}_c + \\vec{a}_t$. Since $\\vec{a}_c \\perp \\vec{v}$, $\\vec{a} \\cdot \\vec{v} = \\vec{a}_t \\cdot \\vec{v}$. Because speed is increasing, $\\vec{a}_t$ is in the same direction as $\\vec{v}$, so $\\vec{a} \\cdot \\vec{v} = a_t v > 0$ (positive)."
     },
     {
       "id": "cm-ex1-q31",
@@ -440,7 +440,7 @@
         "$a_r \\neq 0$ and $a_t \\neq 0$"
       ],
       "answer": "C",
-      "explanation": ""
+      "explanation": "For uniform circular motion, speed is constant so tangential acceleration $a_t = \\frac{dv}{dt} = 0$, while the direction of velocity changes continuously so radial (centripetal) acceleration $a_r = \\frac{v^2}{r} \\neq 0$."
     },
     {
       "id": "cm-ex1-q32",
@@ -454,7 +454,7 @@
         "$\\vec{\\omega} \\perp \\vec{a}_c$"
       ],
       "answer": "B",
-      "explanation": ""
+      "explanation": "Both angular velocity $\\vec{\\omega}$ and angular acceleration $\\vec{\\alpha}$ are axial vectors directed along the axis of rotation (parallel or antiparallel to each other). Meanwhile $\\vec{v}$ and $\\vec{a}_c$ lie in the plane of the circle perpendicular to the axis (and perpendicular to each other). Therefore, $\\vec{\\omega} \\perp \\vec{\\alpha}$ is incorrect."
     },
     {
       "id": "cm-ex1-q33",
@@ -468,7 +468,7 @@
         "velocity is transverse and acceleration has both radial and transverse components"
       ],
       "answer": "D",
-      "explanation": ""
+      "explanation": "In circular motion, velocity is always tangential (transverse, perpendicular to the radius vector). In non-uniform accelerated circular motion, both direction and magnitude of velocity change, so acceleration has both radial (centripetal) and transverse (tangential) components."
     },
     {
       "id": "cm-ex1-q34",
@@ -482,7 +482,7 @@
         "50"
       ],
       "answer": "C",
-      "explanation": ""
+      "explanation": "Initial frequency $f_0 = 2400\\ \\text{rpm} = \\frac{2400}{60} = 40\\ \\text{rps}$, final frequency $f = 0$, time $t = 10\\ \\text{s}$. Under uniform angular retardation, the number of revolutions is $N = \\left(\\frac{f_0 + f}{2}\\right)t = \\frac{40 + 0}{2} \\times 10 = 200$."
     },
     {
       "id": "cm-ex1-q35",
@@ -496,7 +496,7 @@
         "5"
       ],
       "answer": "C",
-      "explanation": ""
+      "explanation": "With $\\omega_0 = 0$ and constant $\\alpha$, $\\theta(t) = \\frac{1}{2}\\alpha t^2$. In the first $2\\ \\text{s}$: $\\theta_1 = \\frac{1}{2}\\alpha(2)^2 = 2\\alpha$. In total $4\\ \\text{s}$: $\\theta_1 + \\theta_2 = \\frac{1}{2}\\alpha(4)^2 = 8\\alpha \\implies \\theta_2 = 8\\alpha - 2\\alpha = 6\\alpha$. Hence $\\frac{\\theta_2}{\\theta_1} = \\frac{6\\alpha}{2\\alpha} = 3$."
     },
     {
       "id": "cm-ex1-q36",
@@ -510,7 +510,7 @@
         "None of these"
       ],
       "answer": "A",
-      "explanation": ""
+      "explanation": "Initial angular velocity $\\omega_0 = 2\\pi(400) = 800\\pi\\ \\text{rad/s}$ and final angular velocity $\\omega = 2\\pi(200) = 400\\pi\\ \\text{rad/s}$ in $t = 2\\ \\text{s}$. Angular retardation $|\\alpha| = \\frac{\\omega_0 - \\omega}{t} = \\frac{800\\pi - 400\\pi}{2} = 200\\pi\\ \\text{rad s}^{-2}$."
     },
     {
       "id": "cm-ex1-q37",
@@ -524,7 +524,7 @@
         "100 rad"
       ],
       "answer": "C",
-      "explanation": ""
+      "explanation": "Given $\\omega_0 = 0$, $\\omega = 80\\ \\text{rad/s}$, and $t = 5\\ \\text{s}$ with uniform angular acceleration. Total angular displacement $\\theta = \\left(\\frac{\\omega_0 + \\omega}{2}\\right)t = \\frac{0 + 80}{2} \\times 5 = 200\\ \\text{rad}$."
     },
     {
       "id": "cm-ex1-q38",
@@ -538,7 +538,7 @@
         "$4\\pi$"
       ],
       "answer": "D",
-      "explanation": ""
+      "explanation": "After one full rotation, distance covered is $s = 2\\pi r$. Starting from rest with constant tangential acceleration $a_t$, $v^2 = 0 + 2a_t s = 2a_t(2\\pi r) = 4\\pi r a_t$. Radial acceleration $a_r = \\frac{v^2}{r} = 4\\pi a_t$, so the ratio $\\frac{a_r}{a_t} = 4\\pi$."
     },
     {
       "id": "cm-ex1-q39",
@@ -552,7 +552,7 @@
         "$4.3\\ \\text{ms}^{-2}$"
       ],
       "answer": "A",
-      "explanation": ""
+      "explanation": "Centripetal acceleration $a_r = \\frac{v^2}{r} = \\frac{5^2}{10} = 2.5\\ \\text{ms}^{-2}$ and tangential acceleration $a_t = 2\\ \\text{ms}^{-2}$. Since $\\vec{a}_r \\perp \\vec{a}_t$, net acceleration $a = \\sqrt{a_r^2 + a_t^2} = \\sqrt{2.5^2 + 2^2} = \\sqrt{6.25 + 4} = \\sqrt{10.25} \\approx 3.2\\ \\text{ms}^{-2}$."
     },
     {
       "id": "cm-ex1-q40",
@@ -566,7 +566,7 @@
         "2.5 m"
       ],
       "answer": "A",
-      "explanation": ""
+      "explanation": "Given $v = 10\\ \\text{ms}^{-1}$, $|a_t| = 60\\ \\text{ms}^{-2}$, and total acceleration $a = 100\\ \\text{ms}^{-2}$. From $a^2 = a_r^2 + a_t^2$, we get $a_r = \\sqrt{100^2 - 60^2} = 80\\ \\text{ms}^{-2}$. Since $a_r = \\frac{v^2}{R}$, radius $R = \\frac{v^2}{a_r} = \\frac{10^2}{80} = 1.25\\ \\text{m}$."
     },
     {
       "id": "cm-ex1-q41",
@@ -580,7 +580,7 @@
         "$R\\sqrt{a^4 + b^2}$"
       ],
       "answer": "D",
-      "explanation": ""
+      "explanation": "Given $\\omega = a - bt$, angular acceleration is $\\alpha = \\frac{d\\omega}{dt} = -b$. At $t = \\frac{2a}{b}$, $\\omega = a - b\\left(\\frac{2a}{b}\\right) = -a$. Thus $a_r = \\omega^2 R = a^2 R$ and $|a_t| = |\\alpha| R = bR$. Net acceleration $a_{\\text{net}} = \\sqrt{a_r^2 + a_t^2} = \\sqrt{(a^2 R)^2 + (bR)^2} = R\\sqrt{a^4 + b^2}$."
     },
     {
       "id": "cm-ex1-q42",
@@ -594,7 +594,7 @@
         "3 : 1"
       ],
       "answer": "B",
-      "explanation": ""
+      "explanation": "Given $s = 2t^3$ and $r = 12\\ \\text{m}$: speed $v = \\frac{ds}{dt} = 6t^2$ and tangential acceleration $a_t = \\frac{dv}{dt} = 12t$. At $t = 2\\ \\text{s}$: $v = 6(4) = 24\\ \\text{m/s}$, $a_t = 12(2) = 24\\ \\text{m/s}^2$, and $a_c = \\frac{v^2}{r} = \\frac{24^2}{12} = 48\\ \\text{m/s}^2$. Therefore, $\\frac{a_t}{a_c} = \\frac{24}{48} = 1 : 2$."
     },
     {
       "id": "cm-ex1-q43",
@@ -608,7 +608,7 @@
         "$0^\\circ$"
       ],
       "answer": "C",
-      "explanation": ""
+      "explanation": "Centripetal acceleration $a_c = \\frac{v^2}{r} = \\frac{20^2}{80} = 5\\ \\text{ms}^{-2}$ (at $90^\\circ$ to $\\vec{v}$). Since speed is decreasing, tangential acceleration $a_t = 5\\ \\text{ms}^{-2}$ is opposite to $\\vec{v}$ (at $180^\\circ$ to $\\vec{v}$). The resultant lies midway between $90^\\circ$ and $180^\\circ$: $\\tan\\phi = \\frac{a_c}{|a_t|} = 1 \\implies \\phi = 45^\\circ$ from $-\\vec{v}$, so the angle with $\\vec{v}$ is $180^\\circ - 45^\\circ = 135^\\circ$."
     },
     {
       "id": "cm-ex1-q44",
@@ -622,7 +622,7 @@
         "None of these"
       ],
       "answer": "B",
-      "explanation": ""
+      "explanation": "Kinetic energy $K = \\frac{1}{2}mv^2 = as^2 \\implies mv^2 = 2as^2$. Centripetal force $F_c = \\frac{mv^2}{R} = \\frac{2as^2}{R}$. Differentiating $K = \\frac{1}{2}mv^2 = as^2$ with respect to $s$: $mv\\frac{dv}{ds} = 2as \\implies F_t = ma_t = 2as$. Net force $F = \\sqrt{F_t^2 + F_c^2} = \\sqrt{(2as)^2 + \\left(\\frac{2as^2}{R}\\right)^2} = 2as\\left(1 + \\frac{s^2}{R^2}\\right)^{1/2}$."
     },
     {
       "id": "cm-ex1-q45",
@@ -636,7 +636,7 @@
         "All of these"
       ],
       "answer": "D",
-      "explanation": ""
+      "explanation": "Given $r = 1.0\\ \\text{cm}$ and $v = 2.0t\\ \\text{cm/s}$. At $t = 1\\ \\text{s}$, $v = 2\\ \\text{cm/s}$. (1) Radial acceleration $a_r = \\frac{v^2}{r} = \\frac{2^2}{1} = 4\\ \\text{cm/s}^2$. (2) Tangential acceleration $a_t = \\frac{dv}{dt} = 2\\ \\text{cm/s}^2$. (3) Net acceleration $a = \\sqrt{a_r^2 + a_t^2} = \\sqrt{4^2 + 2^2} = \\sqrt{20}\\ \\text{cm/s}^2$. All three statements are correct."
     },
     {
       "id": "cm-ex1-q46",
@@ -650,7 +650,7 @@
         "$\\left(\\frac{v^2}{r} + a\\right)$"
       ],
       "answer": "C",
-      "explanation": ""
+      "explanation": "Centripetal acceleration is $a_c = \\frac{v^2}{r}$ and tangential acceleration is $a_t = a$, which are perpendicular to each other. Resultant acceleration is $a_{\\text{net}} = \\sqrt{a_c^2 + a_t^2} = \\sqrt{\\frac{v^4}{r^2} + a^2}$."
     },
     {
       "id": "cm-ex1-q47",
@@ -664,7 +664,7 @@
         "Both (2) and (3)"
       ],
       "answer": "D",
-      "explanation": ""
+      "explanation": "For uniform circular motion in an inertial frame, the net force $\\vec{F}_{\\text{net}} = \\vec{F} + \\vec{F}_{\\text{other}}$ must have constant magnitude $\\frac{mv^2}{r}$ and continuously rotating direction towards the centre. Since $\\vec{F}$ is constant, other forces must exist ($\\vec{F}_{\\text{other}} = \\vec{F}_{\\text{net}} - \\vec{F}$). As the angle between $\\vec{F}_{\\text{net}}$ and $\\vec{F}$ changes continuously around the circle, $\\vec{F}_{\\text{other}}$ varies in both magnitude and direction. Hence both (2) and (3) are true."
     },
     {
       "id": "cm-ex1-q48",
@@ -678,7 +678,7 @@
         "48"
       ],
       "answer": "B",
-      "explanation": ""
+      "explanation": "Using $\\omega^2 = \\omega_0^2 - 2\\alpha\\theta$ with $\\theta \\propto N$ (number of rotations): when $\\omega = \\frac{\\omega_0}{2}$ after $N_1 = 36$ rotations, $\\left(\\frac{\\omega_0}{2}\\right)^2 = \\omega_0^2 - 2\\alpha(2\\pi \\cdot 36) \\implies \\frac{3}{4}\\omega_0^2 = 2\\alpha(2\\pi \\cdot 36)$. For the remaining $N_2$ rotations until $\\omega = 0$: $0 = \\left(\\frac{\\omega_0}{2}\\right)^2 - 2\\alpha(2\\pi N_2) \\implies \\frac{1}{4}\\omega_0^2 = 2\\alpha(2\\pi N_2)$. Dividing the two equations gives $\\frac{N_2}{36} = \\frac{1}{3} \\implies N_2 = 12$."
     },
     {
       "id": "cm-ex1-q49",
@@ -692,7 +692,7 @@
         "None of these"
       ],
       "answer": "C",
-      "explanation": ""
+      "explanation": "At the topmost point P of a projectile's trajectory, the velocity $\\vec{v}$ is purely horizontal while the acceleration $\\vec{g}$ is purely vertical (downward). Since $\\vec{g} \\perp \\vec{v}$, the component of acceleration along the tangent is $a_t = g\\cos 90^\\circ = 0$."
     },
     {
       "id": "cm-ex1-q50",
@@ -706,7 +706,7 @@
         "a, c"
       ],
       "answer": "D",
-      "explanation": ""
+      "explanation": "Centripetal force has magnitude $F_c = \\frac{mv^2}{r}$ and is always directed radially towards the centre of the circle, regardless of whether the motion is clockwise or anticlockwise. Reversing the direction of motion at the same speed leaves both its magnitude (a) and its direction (c) unchanged."
     },
     {
       "id": "cm-ex1-q51",
@@ -720,7 +720,7 @@
         "$F_A = F_B = F_C$."
       ],
       "answer": "C",
-      "explanation": ""
+      "explanation": "At the middle of each bridge: on a plane bridge, $F_A = mg$; on a convex upward bridge, $mg - F_B = \\frac{mv^2}{R} \\implies F_B = mg - \\frac{mv^2}{R}$; on a concave upward bridge, $F_C - mg = \\frac{mv^2}{R} \\implies F_C = mg + \\frac{mv^2}{R}$. Clearly $F_C > F_A > F_B$, so $F_C$ is the maximum."
     },
     {
       "id": "cm-ex1-q52",
@@ -734,7 +734,7 @@
         "Proportional to 1/r"
       ],
       "answer": "B",
-      "explanation": ""
+      "explanation": "Given central attractive force $F = \\frac{k}{r}$ (where $k$ is a constant). This provides the centripetal force: $\\frac{mv^2}{r} = \\frac{k}{r} \\implies v^2 = \\frac{k}{m} \\implies v = \\sqrt{\\frac{k}{m}}$, which is independent of $r$."
     },
     {
       "id": "cm-ex1-q53",
@@ -748,7 +748,7 @@
         "Unchanged"
       ],
       "answer": "B",
-      "explanation": ""
+      "explanation": "Centripetal force is $F_c = \\frac{mv^2}{R}$. For constant mass $m$ and speed $v$, $F_c \\propto \\frac{1}{R}$. Doubling the radius ($R' = 2R$) halves the required centripetal force."
     },
     {
       "id": "cm-ex1-q54",
@@ -762,7 +762,7 @@
         "Free-body diagram D"
       ],
       "answer": "C",
-      "explanation": "",
+      "explanation": "In the non-inertial frame rotating with the mass (stationary with respect to the mass), the forces acting on the mass are: (i) tension $T$ along the thread upward and inward, (ii) weight $W$ vertically downward, and (iii) outward centrifugal pseudo-force $F$ horizontally away from the axis of rotation. These three forces are shown in diagram (3).",
       "image": "./images/circular-motion/01_Exercise_1/Q54/q54_img_1.png",
       "imageAlt": "Conical pendulum of length l and mass m whirling in horizontal circle",
       "optionImages": [
@@ -784,7 +784,7 @@
         "$0.1\\ \\text{rad s}^{-1}$"
       ],
       "answer": "A",
-      "explanation": ""
+      "explanation": "Given $T_{\\max} = 100\\ \\text{N}$, $r = 0.1\\ \\text{m}$, and $m = 100\\ \\text{g} = 0.1\\ \\text{kg}$. Tension provides centripetal force: $T_{\\max} = m\\omega_{\\max}^2 r \\implies \\omega_{\\max} = \\sqrt{\\frac{T_{\\max}}{mr}} = \\sqrt{\\frac{100}{0.1 \\times 0.1}} = \\sqrt{10000} = 100\\ \\text{rad s}^{-1}$."
     },
     {
       "id": "cm-ex1-q56",
@@ -798,7 +798,7 @@
         "14 r.p.m."
       ],
       "answer": "A",
-      "explanation": ""
+      "explanation": "For constant mass and radius, tension $T = m\\omega^2 r \\propto \\omega^2 \\propto (\\text{rpm})^2$. When $T_2 = \\frac{T_1}{4}$, $\\frac{N_2}{N_1} = \\sqrt{\\frac{T_2}{T_1}} = \\sqrt{\\frac{1}{4}} = \\frac{1}{2}$, so $N_2 = \\frac{10}{2} = 5\\ \\text{r.p.m.}$"
     },
     {
       "id": "cm-ex1-q57",
@@ -812,7 +812,7 @@
         "4"
       ],
       "answer": "B",
-      "explanation": ""
+      "explanation": "Let $v$ be the speed of the heavier stone ($2m$, radius $r/2$) and $nv$ be the speed of the lighter stone ($m$, radius $r$). Equating centripetal forces: $\\frac{m(nv)^2}{r} = \\frac{(2m)v^2}{r/2} \\implies n^2 = 4 \\implies n = 2$."
     },
     {
       "id": "cm-ex1-q58",
@@ -826,7 +826,7 @@
         "None of these"
       ],
       "answer": "B",
-      "explanation": ""
+      "explanation": "Let $x$ be the extension of the spring, so the radius of the circular path is $r = l + x$. The spring force provides the centripetal force: $kx = m\\omega^2(l + x) \\implies x(k - m\\omega^2) = m\\omega^2 l \\implies x = \\frac{m\\omega^2 l}{k - m\\omega^2}$."
     },
     {
       "id": "cm-ex1-q59",
@@ -840,7 +840,7 @@
         "$8\\pi^2\\ \\text{N}$"
       ],
       "answer": "D",
-      "explanation": ""
+      "explanation": "Given $m = 2\\ \\text{kg}$, $r = 1\\ \\text{m}$, and $\\omega = 2\\pi\\ \\text{rad s}^{-1}$. Centripetal force $F_c = m\\omega^2 r = 2 \\times (2\\pi)^2 \\times 1 = 8\\pi^2\\ \\text{N}$."
     },
     {
       "id": "cm-ex1-q60",
@@ -854,7 +854,7 @@
         "$\\left(\\frac{r_2}{r_1}\\right)^2$"
       ],
       "answer": "A",
-      "explanation": ""
+      "explanation": "Centripetal force $F_c = \\frac{mv^2}{r}$. Since both particles have equal mass $m$ and the same speed $v$, $F_c \\propto \\frac{1}{r}$. Therefore, $\\frac{F_1}{F_2} = \\frac{r_2}{r_1}$."
     },
     {
       "id": "cm-ex1-q61",
@@ -868,7 +868,7 @@
         "1 cm"
       ],
       "answer": "D",
-      "explanation": ""
+      "explanation": "At the threshold of slipping, maximum static friction balances centripetal force: $\\mu mg = m\\omega^2 r \\implies \\omega^2 r = \\mu g = \\text{constant}$. When angular velocity is tripled ($\\omega_2 = 3\\omega_1$), $r_2 = r_1 \\left(\\frac{\\omega_1}{\\omega_2}\\right)^2 = 9 \\times \\left(\\frac{1}{3}\\right)^2 = 1\\ \\text{cm}$."
     },
     {
       "id": "cm-ex1-q62",
@@ -882,7 +882,7 @@
         "$\\frac{p^2}{rm}$"
       ],
       "answer": "D",
-      "explanation": ""
+      "explanation": "Linear momentum $p = mv \\implies v = \\frac{p}{m}$. Radial (centripetal) force is $F_r = \\frac{mv^2}{r} = \\frac{m(p/m)^2}{r} = \\frac{p^2}{rm}$."
     },
     {
       "id": "cm-ex1-q63",
@@ -896,7 +896,7 @@
         "$12\\ \\text{ms}^{-1}$"
       ],
       "answer": "D",
-      "explanation": ""
+      "explanation": "Given $m = 16\\ \\text{kg}$, $r = 144\\ \\text{m}$, and $T_{\\max} = 16\\ \\text{N}$. From $T_{\\max} = \\frac{mv_{\\max}^2}{r}$, we get $v_{\\max} = \\sqrt{\\frac{T_{\\max} r}{m}} = \\sqrt{\\frac{16 \\times 144}{16}} = \\sqrt{144} = 12\\ \\text{ms}^{-1}$."
     },
     {
       "id": "cm-ex1-q64",
@@ -910,7 +910,7 @@
         "100%"
       ],
       "answer": "B",
-      "explanation": ""
+      "explanation": "Each quantity increases by 50%, so $m' = 1.5m$, $v' = 1.5v$, and $r' = 1.5r$. New force $F' = \\frac{m'v'^2}{r'} = \\frac{(1.5m)(1.5v)^2}{1.5r} = (1.5)^2 \\frac{mv^2}{r} = 2.25F$. Percentage increase $= \\frac{F' - F}{F} \\times 100\\% = (2.25 - 1) \\times 100\\% = 125\\%$."
     },
     {
       "id": "cm-ex1-q65",
@@ -924,7 +924,7 @@
         "$0.1\\ \\text{rad s}^{-1}$"
       ],
       "answer": "A",
-      "explanation": ""
+      "explanation": "Given $T_{\\max} = 100\\ \\text{N}$, $r = 0.1\\ \\text{m}$, and $m = 100\\ \\text{g} = 0.1\\ \\text{kg}$. From $T_{\\max} = m\\omega_{\\max}^2 r$, $\\omega_{\\max} = \\sqrt{\\frac{100}{0.1 \\times 0.1}} = \\sqrt{10000} = 100\\ \\text{rad s}^{-1}$."
     },
     {
       "id": "cm-ex1-q66",
@@ -938,7 +938,7 @@
         "$5\\sqrt{2}\\ \\text{rpm}$"
       ],
       "answer": "D",
-      "explanation": ""
+      "explanation": "With constant mass and radius, tension $T = m\\omega^2 r \\propto (\\text{rpm})^2$. When tension is doubled ($T_2 = 2T_1$), $N_2 = N_1\\sqrt{\\frac{T_2}{T_1}} = 5\\sqrt{2}\\ \\text{rpm}$."
     },
     {
       "id": "cm-ex1-q67",
@@ -952,7 +952,7 @@
         "87.64 N"
       ],
       "answer": "D",
-      "explanation": ""
+      "explanation": "Given $m = 100\\ \\text{g} = 0.1\\ \\text{kg}$, $r = 2\\ \\text{m}$, and $f = \\frac{200}{60} = \\frac{10}{3}\\ \\text{rev/s}$. Angular speed $\\omega = 2\\pi f = \\frac{20\\pi}{3}\\ \\text{rad/s}$. Maximum tension $T = m\\omega^2 r = 0.1 \\times \\left(\\frac{20 \\times 3.14}{3}\\right)^2 \\times 2 \\approx 87.64\\ \\text{N}$."
     },
     {
       "id": "cm-ex1-q68",
@@ -966,7 +966,7 @@
         "20 m/s"
       ],
       "answer": "B",
-      "explanation": ""
+      "explanation": "In a rotor, the normal force from the wall supplies the centripetal force ($N = \\frac{mv^2}{r}$), and upward static friction balances weight ($\\mu_s N \\ge mg$). Thus $\\mu_s \\frac{mv^2}{r} \\ge mg \\implies v_{\\min} = \\sqrt{\\frac{rg}{\\mu_s}} = \\sqrt{\\frac{2 \\times 10}{0.2}} = \\sqrt{100} = 10\\ \\text{m/s}$."
     },
     {
       "id": "cm-ex1-q69",
@@ -980,7 +980,7 @@
         "$\\sqrt{\\frac{R}{\\mu_s g}}$"
       ],
       "answer": "A",
-      "explanation": ""
+      "explanation": "To prevent slipping down the vertical wall, upward static friction must balance weight: $f_s = mg$. Since $f_s \\le \\mu_s N$ and the normal reaction provides the centripetal force ($N = \\frac{mv^2}{R}$), we need $\\mu_s \\frac{mv^2}{R} \\ge mg \\implies v_{\\min} = \\sqrt{\\frac{Rg}{\\mu_s}}$."
     },
     {
       "id": "cm-ex1-q70",
@@ -994,7 +994,7 @@
         "0.40"
       ],
       "answer": "D",
-      "explanation": ""
+      "explanation": "From the death-well condition $v_{\\min} = \\sqrt{\\frac{Rg}{\\mu_s}}$, we have $\\mu_s = \\frac{Rg}{v_{\\min}^2}$. Substituting $R = 5\\ \\text{m}$, $g = 10\\ \\text{ms}^{-2}$, and $v_{\\min} = 5\\sqrt{5}\\ \\text{ms}^{-1}$: $\\mu_s = \\frac{5 \\times 10}{(5\\sqrt{5})^2} = \\frac{50}{125} = 0.40$."
     },
     {
       "id": "cm-ex1-q71",
@@ -1008,7 +1008,7 @@
         "210 km/hr"
       ],
       "answer": "C",
-      "explanation": ""
+      "explanation": "Maximum safe speed on a level circular road is $v_{\\max} = \\sqrt{\\mu_s r g}$. With $\\mu_s = 2.0$, $r = 45\\ \\text{m}$, and $g = 10\\ \\text{m/s}^2$: $v_{\\max} = \\sqrt{2.0 \\times 45 \\times 10} = \\sqrt{900} = 30\\ \\text{m/s}$. Converting to km/hr: $30 \\times \\frac{18}{5} = 108\\ \\text{km/hr}$."
     },
     {
       "id": "cm-ex1-q72",
@@ -1022,7 +1022,7 @@
         "7 m/s"
       ],
       "answer": "C",
-      "explanation": ""
+      "explanation": "Maximum speed on an unbanked curve is $v_{\\max} = \\sqrt{\\mu_s r g}$. Using $g = 9.8\\ \\text{m/s}^2$, $r = 60\\ \\text{m}$, and $\\mu_s = 0.75$: $v_{\\max} = \\sqrt{0.75 \\times 60 \\times 9.8} = \\sqrt{441} = 21\\ \\text{m/s}$."
     },
     {
       "id": "cm-ex1-q73",
@@ -1036,7 +1036,7 @@
         "Either wheel leaves the ground first"
       ],
       "answer": "A",
-      "explanation": ""
+      "explanation": "While turning, taking moments about the car's centre of mass (of height $h$ above the road, track width $2a$) gives normal reactions $N_{\\text{in}} = \\frac{mg}{2}\\left(1 - \\frac{v^2 h}{gra}\\right)$ on the inner wheels and $N_{\\text{out}} = \\frac{mg}{2}\\left(1 + \\frac{v^2 h}{gra}\\right)$ on the outer wheels. As speed rises, $N_{\\text{in}}$ drops to zero first, so the inner wheel leaves the ground first."
     },
     {
       "id": "cm-ex1-q74",
@@ -1050,7 +1050,7 @@
         "$(2\\mu Rg)^{1/2}$"
       ],
       "answer": "C",
-      "explanation": ""
+      "explanation": "Static friction provides the required centripetal force: $\\frac{mv^2}{R} \\le \\mu mg \\implies v_{\\max} = \\sqrt{\\mu Rg} = (\\mu Rg)^{1/2}$."
     },
     {
       "id": "cm-ex1-q75",
@@ -1064,7 +1064,7 @@
         "$\\pi^2/25$"
       ],
       "answer": "A",
-      "explanation": ""
+      "explanation": "Frequency $f = \\frac{33\\frac{1}{3}}{60} = \\frac{100}{3 \\times 60} = \\frac{5}{9}\\ \\text{rev/s}$, so $\\omega = 2\\pi f = \\frac{10\\pi}{9}\\ \\text{rad/s}$. For no slipping at $r = 10\\ \\text{cm} = 0.1\\ \\text{m}$: $\\mu mg = m\\omega^2 r \\implies \\mu = \\frac{\\omega^2 r}{g} = \\frac{(10\\pi/9)^2 \\times 0.1}{10} = \\frac{100\\pi^2}{81} \\times \\frac{1}{100} = \\frac{\\pi^2}{81}$."
     },
     {
       "id": "cm-ex1-q76",
@@ -1078,7 +1078,7 @@
         "$\\tan^{-1}\\left(\\frac{1}{4}\\right)$"
       ],
       "answer": "A",
-      "explanation": ""
+      "explanation": "Convert speed: $v = 18\\ \\text{km/h} = 18 \\times \\frac{5}{18} = 5\\ \\text{m/s}$. For balance on a curve of radius $r = 15\\ \\text{m}$ with $g = 10\\ \\text{m/s}^2$, the bending angle from the vertical satisfies $\\tan\\theta = \\frac{v^2}{rg} = \\frac{5^2}{15 \\times 10} = \\frac{25}{150} = \\frac{1}{6} \\implies \\theta = \\tan^{-1}\\left(\\frac{1}{6}\\right)$."
     },
     {
       "id": "cm-ex1-q77",
@@ -1092,7 +1092,7 @@
         "200 m"
       ],
       "answer": "D",
-      "explanation": ""
+      "explanation": "For a banked road, $\\tan\\theta = \\frac{v^2}{rg}$. Keeping the banking angle $\\theta$ constant implies $r \\propto v^2$. If speed is doubled ($v' = 2v$), the radius must become $r' = 4r = 4 \\times 50 = 200\\ \\text{m}$."
     },
     {
       "id": "cm-ex1-q78",
@@ -1106,7 +1106,7 @@
         "$10\\ \\text{ms}^{-1}$"
       ],
       "answer": "B",
-      "explanation": ""
+      "explanation": "On a frictionless banked curve, $v = \\sqrt{rg\\tan\\theta}$. With $r = 90\\ \\text{m}$, $g = 10\\ \\text{m/s}^2$, and $\\theta = 45^\\circ$ ($\\tan 45^\\circ = 1$): $v = \\sqrt{90 \\times 10 \\times 1} = \\sqrt{900} = 30\\ \\text{ms}^{-1}$."
     },
     {
       "id": "cm-ex1-q79",
@@ -1120,7 +1120,7 @@
         "$45^\\circ$"
       ],
       "answer": "A",
-      "explanation": ""
+      "explanation": "Convert speed: $v = 180\\ \\text{km/hr} = 180 \\times \\frac{5}{18} = 50\\ \\text{m/s}$. Banking angle satisfies $\\tan\\theta = \\frac{v^2}{rg} = \\frac{50^2}{600 \\times 10} = \\frac{2500}{6000} = \\frac{5}{12} \\implies \\theta = \\tan^{-1}\\left(\\frac{5}{12}\\right) \\approx 22.6^\\circ$."
     },
     {
       "id": "cm-ex1-q80",
@@ -1134,7 +1134,7 @@
         "$10\\ \\text{ms}^{-1}$"
       ],
       "answer": "B",
-      "explanation": ""
+      "explanation": "Speed on a frictionless banked curve is independent of mass: $v = \\sqrt{rg\\tan\\theta}$. With $r = 90\\ \\text{m}$, $g = 10\\ \\text{m/s}^2$, and $\\theta = 45^\\circ$: $v = \\sqrt{90 \\times 10 \\times \\tan 45^\\circ} = 30\\ \\text{ms}^{-1}$."
     },
     {
       "id": "cm-ex1-q81",
@@ -1148,7 +1148,7 @@
         "100%"
       ],
       "answer": "D",
-      "explanation": ""
+      "explanation": "Maximum speed on a banked road satisfies $v \\propto \\sqrt{r}$ when the banking angle (and friction, if any) is unchanged. If $r' = 4r$, then $v' = \\sqrt{4}\\,v = 2v$. Percentage increase $= \\frac{2v - v}{v} \\times 100\\% = 100\\%$."
     },
     {
       "id": "cm-ex1-q82",
@@ -1162,7 +1162,7 @@
         "70 cm"
       ],
       "answer": "B",
-      "explanation": ""
+      "explanation": "Convert speed: $v = 54\\ \\text{km h}^{-1} = 15\\ \\text{m/s}$, radius $r = 0.5\\ \\text{km} = 500\\ \\text{m}$, track width $d = 1.67\\ \\text{m}$. For small banking angle, $\\frac{h}{d} \\approx \\tan\\theta = \\frac{v^2}{rg} \\implies h = \\frac{d v^2}{rg} = \\frac{1.67 \\times 15^2}{500 \\times 10} = 0.07515\\ \\text{m} \\approx 75\\ \\text{mm}$."
     },
     {
       "id": "cm-ex1-q83",
@@ -1176,7 +1176,7 @@
         "zero"
       ],
       "answer": "D",
-      "explanation": ""
+      "explanation": "Minimum safe speed on a banked road with friction is $v_{\\min} = \\sqrt{Rg\\frac{\\tan\\theta - \\mu}{1 + \\mu\\tan\\theta}}$. Given $\\theta = 45^\\circ$ ($\\tan 45^\\circ = 1$) and $\\mu = 1$, we have $\\tan\\theta - \\mu = 1 - 1 = 0$, so $v_{\\min} = 0$ (even a stationary car will not slide down)."
     },
     {
       "id": "cm-ex1-q84",
@@ -1190,7 +1190,7 @@
         "$\\sqrt{4.9}\\ \\text{m/s}$"
       ],
       "answer": "A",
-      "explanation": "",
+      "explanation": "From the diagram, road width (hypotenuse) is $b = 20\\ \\text{m}$ and outer-edge elevation is $h = 2\\ \\text{m}$, so $\\sin\\theta = \\frac{2}{20} = 0.1$. For small angle $\\theta$, $\\tan\\theta \\approx \\sin\\theta = 0.1$. Using $r = 15\\ \\text{m}$ and $g = 9.8\\ \\text{m/s}^2$: $v = \\sqrt{rg\\tan\\theta} = \\sqrt{15 \\times 9.8 \\times 0.1} = \\sqrt{14.7}\\ \\text{m/s}$.",
       "image": "./images/circular-motion/01_Exercise_1/Q84/q84_img_1.png",
       "imageAlt": "Banked circular road cross-section showing width and outer edge elevation"
     },
@@ -1206,7 +1206,7 @@
         "between 30.7 km/hr and 60 km/hr"
       ],
       "answer": "A",
-      "explanation": ""
+      "explanation": "Design speed $v_0 = 36\\ \\text{km/h} = 10\\ \\text{m/s}$ at $r = 20\\ \\text{m}$ gives $\\tan\\theta = \\frac{v_0^2}{rg} = \\frac{100}{20 \\times 10} = 0.5$ (taking $g = 10\\ \\text{m/s}^2$). With $\\mu_s = 0.4$: $v_{\\min} = \\sqrt{rg\\frac{\\tan\\theta - \\mu_s}{1 + \\mu_s\\tan\\theta}} = \\sqrt{200 \\times \\frac{0.5 - 0.4}{1 + 0.2}} = \\sqrt{\\frac{20}{1.2}} \\approx 4.08\\ \\text{m/s} \\approx 14.7\\ \\text{km/hr}$, and $v_{\\max} = \\sqrt{rg\\frac{\\tan\\theta + \\mu_s}{1 - \\mu_s\\tan\\theta}} = \\sqrt{200 \\times \\frac{0.5 + 0.4}{1 - 0.2}} = \\sqrt{225} = 15\\ \\text{m/s} = 54\\ \\text{km/hr}$."
     },
     {
       "id": "cm-ex1-q86",
@@ -1220,7 +1220,7 @@
         "$v = \\sqrt{rg\\cot\\theta}$"
       ],
       "answer": "A",
-      "explanation": ""
+      "explanation": "For a conical pendulum making angle $\\theta$ with the vertical, balancing vertical and horizontal components of tension $T$ gives: $T\\cos\\theta = mg$ and $T\\sin\\theta = \\frac{mv^2}{r}$. Dividing the two equations: $\\tan\\theta = \\frac{v^2}{rg} \\implies v = \\sqrt{rg\\tan\\theta}$."
     },
     {
       "id": "cm-ex1-q87",
@@ -1234,7 +1234,7 @@
         "$60^\\circ$"
       ],
       "answer": "C",
-      "explanation": ""
+      "explanation": "The plumb bob experiences downward gravity $mg$ and horizontal centrifugal force $\\frac{mv^2}{r}$ in the car's frame. Its equilibrium angle $\\theta$ with the vertical satisfies $\\tan\\theta = \\frac{v^2}{rg} = \\frac{10^2}{10 \\times 10} = 1 \\implies \\theta = 45^\\circ$. Therefore, the angle made with the horizontal track is $90^\\circ - 45^\\circ = 45^\\circ$."
     },
     {
       "id": "cm-ex1-q88",
@@ -1248,7 +1248,7 @@
         "2.5 cm"
       ],
       "answer": "D",
-      "explanation": ""
+      "explanation": "Let $\\alpha$ be the semi-vertical angle of the smooth conical funnel. Normal force components satisfy $N\\sin\\alpha = mg$ and $N\\cos\\alpha = \\frac{mv^2}{r}$, so $\\cot\\alpha = \\frac{v^2}{rg}$. From cone geometry, height above the vertex is $h = r\\cot\\alpha = \\frac{v^2}{g}$. With $v = 0.5\\ \\text{m/s}$ and $g = 10\\ \\text{m/s}^2$: $h = \\frac{(0.5)^2}{10} = 0.025\\ \\text{m} = 2.5\\ \\text{cm}$."
     },
     {
       "id": "cm-ex1-q89",
@@ -1262,7 +1262,7 @@
         "$\\sqrt{\\frac{g\\cos\\theta}{R}}$"
       ],
       "answer": "A",
-      "explanation": ""
+      "explanation": "At angle $\\theta$ from the vertical, the block revolves in a horizontal circle of radius $r = R\\sin\\theta$. Resolving normal force $N$: $N\\cos\\theta = mg$ and $N\\sin\\theta = m\\omega^2 r = m\\omega^2(R\\sin\\theta) \\implies N = m\\omega^2 R$. Substituting $N$ into the vertical equation gives $m\\omega^2 R\\cos\\theta = mg \\implies \\omega = \\sqrt{\\frac{g}{R\\cos\\theta}}$."
     },
     {
       "id": "cm-ex1-q90",
@@ -1276,7 +1276,7 @@
         "Both Assertion and Reason are false."
       ],
       "answer": "C",
-      "explanation": ""
+      "explanation": "Assertion is true: by definition, uniform circular motion has constant linear speed $v$ and constant angular speed $\\omega = v/r$. Reason is false: moving along a circular path requires continuous change in the direction of velocity, which always requires centripetal acceleration $a_c = v^2/r \\neq 0$."
     },
     {
       "id": "cm-ex1-q91",
@@ -1290,7 +1290,7 @@
         "Both Assertion and Reason are false."
       ],
       "answer": "B",
-      "explanation": ""
+      "explanation": "Assertion is true: when speed is constant, tangential acceleration $a_t = 0$, so the resultant acceleration is purely centripetal (directed towards the centre). Reason is also true: rotating a non-zero vector by an angle other than $360^\\circ$ (or multiples thereof) changes its direction and hence changes the vector. However, Reason does not explain why the resultant acceleration is directed specifically towards the centre, so Reason is not the correct explanation of Assertion."
     },
     {
       "id": "cm-ex1-q92",
@@ -1304,7 +1304,7 @@
         "Both Assertion and Reason are false."
       ],
       "answer": "D",
-      "explanation": ""
+      "explanation": "Assertion is false: centripetal force is a real force in an inertial frame, whereas centrifugal force is a pseudo-force introduced only in a rotating non-inertial frame; they do not act together in an inertial frame to cancel each other out. Reason is also false because they do not simultaneously exist as an equal-and-opposite pair in the same inertial frame."
     },
     {
       "id": "cm-ex1-q93",
@@ -1318,7 +1318,7 @@
         "Both Assertion and Reason are false."
       ],
       "answer": "A",
-      "explanation": ""
+      "explanation": "Assertion is true: in uniform circular motion, the speed of the particle remains constant. Reason is true and is the correct explanation: speed changes only if there is a tangential force/acceleration parallel or antiparallel to velocity; in UCM, the net force is purely perpendicular (centripetal), so no tangential component exists to change the speed."
     },
     {
       "id": "cm-ex1-q94",
@@ -1332,7 +1332,7 @@
         "Both Assertion and Reason are false."
       ],
       "answer": "A",
-      "explanation": ""
+      "explanation": "Assertion is true: reversing the sense of revolution at a given point does not change the direction of radial acceleration. Reason is true and correctly explains the Assertion: whether the particle revolves clockwise or anticlockwise, radial (centripetal) acceleration at any point is always directed radially inward towards the centre of the circle."
     },
     {
       "id": "cm-ex1-q95",
@@ -1346,7 +1346,7 @@
         "Both Assertion and Reason are false."
       ],
       "answer": "C",
-      "explanation": ""
+      "explanation": "Assertion is true: centrifugal force is a pseudo-force (fictitious force) that appears only in a non-inertial rotating frame, never in an inertial frame. Reason is false: in an inertial frame, there is no centrifugal force counterbalancing the centripetal force; instead, the unbalanced centripetal force produces the centripetal acceleration."
     }
   ]
 }
