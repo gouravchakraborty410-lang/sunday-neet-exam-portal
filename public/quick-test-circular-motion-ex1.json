@@ -1,0 +1,1352 @@
+{
+  "title": "Quick Test — Circular Motion: Exercise 1",
+  "description": "95-question chapter sheet (380 marks, 95 mins) covering Kinematics, Dynamics, Banking, Conical Pendulum & Assertion-Reason · +4 correct, −1 wrong, 0 skipped. (Answer key only; no explanations in source PDF.)",
+  "durationMinutes": 95,
+  "testType": "quick",
+  "questions": [
+    {
+      "id": "cm-ex1-q01",
+      "subject": "Physics",
+      "topic": "Uniform Circular Motion (UCM)",
+      "question": "What is the angular velocity of earth",
+      "options": [
+        "$\\frac{2\\pi}{86400}\\ \\text{rad/sec}$",
+        "$\\frac{2\\pi}{3600}\\ \\text{rad/sec}$",
+        "$\\frac{2\\pi}{24}\\ \\text{rad/sec}$",
+        "$\\frac{2\\pi}{6400}\\ \\text{rad/sec}$"
+      ],
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q02",
+      "subject": "Physics",
+      "topic": "Uniform Circular Motion (UCM)",
+      "question": "The angular speed of a fly wheel making 120 revolutions/minute is",
+      "options": [
+        "$2\\pi\\ \\text{rad/s}$",
+        "$4\\pi^2\\ \\text{rad/s}$",
+        "$\\pi\\ \\text{rad/s}$",
+        "$4\\pi\\ \\text{rad/s}$"
+      ],
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q03",
+      "subject": "Physics",
+      "topic": "Uniform Circular Motion (UCM)",
+      "question": "The ratio of angular speeds of minute hand and hour hand of a watch is",
+      "options": [
+        "1 : 12",
+        "6 : 1",
+        "12 : 1",
+        "1 : 6"
+      ],
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q04",
+      "subject": "Physics",
+      "topic": "Uniform Circular Motion (UCM)",
+      "question": "Velocity vector and acceleration vector in a uniform circular motion are related as",
+      "options": [
+        "both in the same direction",
+        "perpendicular to each other",
+        "both in opposite direction",
+        "not related to each other"
+      ],
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q05",
+      "subject": "Physics",
+      "topic": "Uniform Circular Motion (UCM)",
+      "question": "A wheel rotates with a constant angular velocity of 300 rpm. The angle through which the wheel rotates in one second is",
+      "options": [
+        "$\\pi\\ \\text{rad}$",
+        "$5\\pi\\ \\text{rad}$",
+        "$10\\pi\\ \\text{rad}$",
+        "$20\\pi\\ \\text{rad}$"
+      ],
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q06",
+      "subject": "Physics",
+      "topic": "Uniform Circular Motion (UCM)",
+      "question": "A body is moving in a circular path with acceleration 'a'. If its velocity gets doubled, find the ratio of centripetal acceleration after and before the change",
+      "options": [
+        "1 : 4",
+        "$\\frac{1}{4} : 2$",
+        "2 : 1",
+        "4 : 1"
+      ],
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q07",
+      "subject": "Physics",
+      "topic": "Uniform Circular Motion (UCM)",
+      "question": "A particle moves in a circle of radius 5 cm with constant speed and time period $0.2\\pi\\ \\text{s}$. The acceleration of the particle is",
+      "options": [
+        "$15\\ \\text{m/s}^2$",
+        "$25\\ \\text{m/s}^2$",
+        "$36\\ \\text{m/s}^2$",
+        "$5\\ \\text{m/s}^2$"
+      ],
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q08",
+      "subject": "Physics",
+      "topic": "Uniform Circular Motion (UCM)",
+      "question": "Two particles having mass M and m are moving in a circular path having radius R and r. If their time period are same then the ratio of angular velocity will be",
+      "options": [
+        "r/R",
+        "R/r",
+        "1",
+        "$\\sqrt{\\frac{R}{r}}$"
+      ],
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q09",
+      "subject": "Physics",
+      "topic": "Uniform Circular Motion (UCM)",
+      "question": "Which of the following statements is false for a particle moving in a circle with a constant angular speed ?",
+      "options": [
+        "The velocity vector is tangent to the circle",
+        "The acceleration vector is tangent to the circle",
+        "The acceleration vector points to the centre of the circle",
+        "The velocity and acceleration vectors are perpendicular to each other."
+      ],
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q10",
+      "subject": "Physics",
+      "topic": "Uniform Circular Motion (UCM)",
+      "question": "When a particle moves in a circle with a uniform speed",
+      "options": [
+        "its velocity and acceleration are both constant",
+        "its velocity is constant but the acceleration changes",
+        "its acceleration is constant but the velocity changes",
+        "its velocity and acceleration both change"
+      ],
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q11",
+      "subject": "Physics",
+      "topic": "Uniform Circular Motion (UCM)",
+      "question": "Calculate the linear velocity of the tip of a second hand of a watch of length 0.02 metre",
+      "options": [
+        "$2.1 \\times 10^{-3}\\ \\text{m/s}$",
+        "$2.1 \\times 10^{3}\\ \\text{m/s}$",
+        "$2.1 \\times 10^{-4}\\ \\text{m/s}$",
+        "$2.1 \\times 10^{4}\\ \\text{m/s}$"
+      ],
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q12",
+      "subject": "Physics",
+      "topic": "Uniform Circular Motion (UCM)",
+      "question": "If angular velocity of a disc depends on angle rotated $\\theta$ as $\\omega = \\theta^2 + 2\\theta$, then its angular acceleration $\\alpha$ at $\\theta = 1\\ \\text{rad}$ is:",
+      "options": [
+        "$8\\ \\text{rad/sec}^2$",
+        "$10\\ \\text{rad/sec}^2$",
+        "$12\\ \\text{rad/sec}^2$",
+        "none"
+      ],
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q13",
+      "subject": "Physics",
+      "topic": "Uniform Circular Motion (UCM)",
+      "question": "An object moves at a constant speed along a circular path in a horizontal XY plane, with the centre at the origin. When the object is at $x = -2\\ \\text{m}$, its velocity is $-(4\\ \\text{m/s})\\hat{j}$. What is the object's acceleration when it is at $y = 2\\ \\text{m}$",
+      "options": [
+        "$-(8\\ \\text{m/s}^2)\\hat{j}$",
+        "$-(8\\ \\text{m/s}^2)\\hat{i}$",
+        "$-(4\\ \\text{m/s}^2)\\hat{j}$",
+        "$(4\\ \\text{m/s}^2)\\hat{i}$"
+      ],
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q14",
+      "subject": "Physics",
+      "topic": "Uniform Circular Motion (UCM)",
+      "question": "If the length of the second's hand in a stop clock is 3 cm. The angular velocity and linear velocity of the tip is",
+      "options": [
+        "0.2047 rad/sec., 0.0314 m/sec",
+        "0.2547 rad/sec., 0.314 m/sec",
+        "0.1472 rad/sec., 0.06314 m/sec",
+        "0.1047 rad/sec., 0.00314 m/sec"
+      ],
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q15",
+      "subject": "Physics",
+      "topic": "Uniform Circular Motion (UCM)",
+      "question": "A 500 kg crane takes a turn of radius 50 m with velocity of 36 km/hr. The centripetal force is",
+      "options": [
+        "1200 N",
+        "1000 N",
+        "750 N",
+        "250 N"
+      ],
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q16",
+      "subject": "Physics",
+      "topic": "Uniform Circular Motion (UCM)",
+      "question": "Centripetal acceleration is",
+      "options": [
+        "A constant vector",
+        "A constant scalar",
+        "A magnitude changing vector",
+        "Not a constant vector"
+      ],
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q17",
+      "subject": "Physics",
+      "topic": "Uniform Circular Motion (UCM)",
+      "question": "A stone tied to one end of a string 80 cm long is whirled in horizontal circle with a constant speed. If stone makes 14 revolutions in 25 s, the magnitude of acceleration of stone is",
+      "options": [
+        "$850\\ \\text{cm s}^{-2}$",
+        "$992\\ \\text{cm s}^{-2}$",
+        "$720\\ \\text{cm s}^{-2}$",
+        "$650\\ \\text{cm s}^{-2}$"
+      ],
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q18",
+      "subject": "Physics",
+      "topic": "Uniform Circular Motion (UCM)",
+      "question": "A stone is tied to one end of rope and rotated in a horizontal circle. If the string suddenly breaks, then the stone travels",
+      "options": [
+        "in vertically upward direction",
+        "in direction of centrifugal force",
+        "towards centripetal force",
+        "in tangential direction"
+      ],
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q19",
+      "subject": "Physics",
+      "topic": "Uniform Circular Motion (UCM)",
+      "question": "A particle of mass 'm' describes a circle of radius (r). The centripetal acceleration of the particle is $\\frac{4}{r^2}$. The momentum of the particle :",
+      "options": [
+        "$\\frac{2m}{r}$",
+        "$\\frac{2m}{\\sqrt{r}}$",
+        "$\\frac{4m}{r}$",
+        "$\\frac{4m}{\\sqrt{r}}$"
+      ],
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q20",
+      "subject": "Physics",
+      "topic": "Uniform Circular Motion (UCM)",
+      "question": "The circular orbit of two satellites have radii $r_1$ and $r_2$ respectively ($r_1 < r_2$). If angular velocities of satellites are same, then their centripetal acceleration are related as",
+      "options": [
+        "$a_1 > a_2$",
+        "$a_1 = a_2$",
+        "$a_1 < a_2$",
+        "Data insufficient"
+      ],
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q21",
+      "subject": "Physics",
+      "topic": "Uniform Circular Motion (UCM)",
+      "question": "A particle moving on a circular path makes 600 rpm. In how much time it will complete one revolution?",
+      "options": [
+        "0.2 s",
+        "0.1 s",
+        "0.4 s",
+        "0.3 s"
+      ],
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q22",
+      "subject": "Physics",
+      "topic": "Uniform Circular Motion (UCM)",
+      "question": "A circular disc of radius R is rotating about its axis O with a uniform angular velocity $\\omega\\ \\text{rad s}^{-1}$. The magnitude of the relative velocity of any point A relative to point B on the disc is",
+      "options": [
+        "Zero",
+        "$R\\omega \\sin\\left(\\frac{\\theta}{2}\\right)$",
+        "$2R\\omega \\sin\\left(\\frac{\\theta}{2}\\right)$",
+        "$\\sqrt{3}R\\omega \\sin\\left(\\frac{\\theta}{2}\\right)$"
+      ],
+      "answer": "C",
+      "explanation": "",
+      "image": "./images/circular-motion/01_Exercise_1/Q22/q22_img_1.png",
+      "imageAlt": "Circular disc rotating with angular velocity omega showing points A and B"
+    },
+    {
+      "id": "cm-ex1-q23",
+      "subject": "Physics",
+      "topic": "Uniform Circular Motion (UCM)",
+      "question": "A particle moving with constant angular velocity in a circle. During the motion its",
+      "options": [
+        "energy is conserved",
+        "momentum is conserved",
+        "energy and momentum both are conserved",
+        "None of these"
+      ],
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q24",
+      "subject": "Physics",
+      "topic": "Uniform Circular Motion (UCM)",
+      "question": "A particle is moving along a circular path of radius 5 m with a uniform speed $5\\ \\text{ms}^{-1}$. What will be the average acceleration when the particle completes half revolution ?",
+      "options": [
+        "Zero",
+        "$10\\ \\text{ms}^{-2}$",
+        "$10\\pi\\ \\text{ms}^{-2}$",
+        "$\\frac{10}{\\pi}\\ \\text{ms}^{-2}$"
+      ],
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q25",
+      "subject": "Physics",
+      "topic": "Uniform Circular Motion (UCM)",
+      "question": "If angular displacement of a particle moving along a circle is given by $\\theta = 4t^2 - 2t + 3$. Angular velocity of particle at $t = 2\\ \\text{sec}$ will be (in rad/sec)",
+      "options": [
+        "14",
+        "10",
+        "12",
+        "16"
+      ],
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q26",
+      "subject": "Physics",
+      "topic": "Uniform Circular Motion (UCM)",
+      "question": "A particle is moving along a circular path with uniform speed. Through what angle does its angular velocity change when it completes half of the circular path ?",
+      "options": [
+        "$0^\\circ$",
+        "$45^\\circ$",
+        "$180^\\circ$",
+        "$360^\\circ$"
+      ],
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q27",
+      "subject": "Physics",
+      "topic": "Uniform Circular Motion (UCM)",
+      "question": "For a particle in uniform circular motion the acceleration $\\vec{a}$ at a point $P(R, \\theta)$ in the circle of radius R is (here, $\\theta$ is measured from the x-axis)",
+      "options": [
+        "$-\\frac{v^2}{R}\\cos\\theta\\,\\hat{i} + \\frac{v^2}{R}\\sin\\theta\\,\\hat{j}$",
+        "$-\\frac{v^2}{R}\\sin\\theta\\,\\hat{i} + \\frac{v^2}{R}\\cos\\theta\\,\\hat{j}$",
+        "$-\\frac{v^2}{R}\\cos\\theta\\,\\hat{i} - \\frac{v^2}{R}\\sin\\theta\\,\\hat{j}$",
+        "$\\frac{v^2}{R}\\hat{i} + \\frac{v^2}{R}\\hat{j}$"
+      ],
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q28",
+      "subject": "Physics",
+      "topic": "Uniform Circular Motion (UCM)",
+      "question": "A particle P is moving in a circle of radius r with a uniform speed v. C is the centre of the circle and AB is a diameter. When passing through B the angular velocity of P about A and C are in the ratio",
+      "options": [
+        "1 : 1",
+        "1 : 2",
+        "3 : 1",
+        "4 : 1"
+      ],
+      "answer": "B",
+      "explanation": "",
+      "image": "./images/circular-motion/01_Exercise_1/Q28/q28_img_1.png",
+      "imageAlt": "Circle of radius r with centre C, diameter AB, and particle P"
+    },
+    {
+      "id": "cm-ex1-q29",
+      "subject": "Physics",
+      "topic": "Non-Uniform Circular Motion (NUCM)",
+      "question": "A wheel is rotating at 900 rpm about its axis. When the power is cut off, it comes to rest in 1 min. The angular retardation (in $\\text{rad s}^{-2}$) is :",
+      "options": [
+        "$\\frac{\\pi}{2}$",
+        "$\\frac{\\pi}{4}$",
+        "$\\frac{\\pi}{6}$",
+        "$\\frac{\\pi}{8}$"
+      ],
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q30",
+      "subject": "Physics",
+      "topic": "Non-Uniform Circular Motion (NUCM)",
+      "question": "The speed of a particle moving in a circle is increasing. The dot product of its acceleration and velocity is",
+      "options": [
+        "negative",
+        "zero",
+        "positive",
+        "may be positive or negative"
+      ],
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q31",
+      "subject": "Physics",
+      "topic": "Non-Uniform Circular Motion (NUCM)",
+      "question": "If $a_r$ and $a_t$ represent radial and tangential accelerations, the motion of a particle will be uniformly circular if",
+      "options": [
+        "$a_r = 0$ and $a_t = 0$",
+        "$a_r = 0$ but $a_t \\neq 0$",
+        "$a_r \\neq 0$ but $a_t = 0$",
+        "$a_r \\neq 0$ and $a_t \\neq 0$"
+      ],
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q32",
+      "subject": "Physics",
+      "topic": "Non-Uniform Circular Motion (NUCM)",
+      "question": "A particle is moving along a circular path. The angular velocity, linear velocity, angular acceleration and centripetal acceleration of the particle at any instant respectively are $\\vec{\\omega}, \\vec{v}, \\vec{\\alpha}, \\vec{a}_c$. Which of the following relation is incorrect ?",
+      "options": [
+        "$\\vec{\\omega} \\perp \\vec{v}$",
+        "$\\vec{\\omega} \\perp \\vec{\\alpha}$",
+        "$\\vec{v} \\perp \\vec{a}_c$",
+        "$\\vec{\\omega} \\perp \\vec{a}_c$"
+      ],
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q33",
+      "subject": "Physics",
+      "topic": "Non-Uniform Circular Motion (NUCM)",
+      "question": "For a particle in a non-uniform accelerated circular motion :-",
+      "options": [
+        "velocity is radial and acceleration is transverse only",
+        "velocity is transverse and acceleration is radial only",
+        "velocity is radial and acceleration has both radial and transverse components",
+        "velocity is transverse and acceleration has both radial and transverse components"
+      ],
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q34",
+      "subject": "Physics",
+      "topic": "Non-Uniform Circular Motion (NUCM)",
+      "question": "A fan makes 2400 rpm. If after it is switched off, it comes to rest in 10 s, then find the number of times it will rotate before it comes to rest after it is switched off.",
+      "options": [
+        "400",
+        "100",
+        "200",
+        "50"
+      ],
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q35",
+      "subject": "Physics",
+      "topic": "Non-Uniform Circular Motion (NUCM)",
+      "question": "A wheel is subjected to uniform angular acceleration about its axis. Initially its angular velocity is zero. In the first 2 sec, it rotates through an angle $\\theta_1$. In the next 2 sec, it rotates through an additional angle $\\theta_2$. The ratio of $\\theta_2 / \\theta_1$ is",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "5"
+      ],
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q36",
+      "subject": "Physics",
+      "topic": "Non-Uniform Circular Motion (NUCM)",
+      "question": "The wheel of a toy car rotates about a fixed axis. It slows down from 400 rps to 200 rps in 2 s. Then its angular retardation in $\\text{rad s}^{-1}$ is (rps = revolutions per second)",
+      "options": [
+        "$200\\pi$",
+        "$100\\pi$",
+        "$400\\pi$",
+        "None of these"
+      ],
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q37",
+      "subject": "Physics",
+      "topic": "Non-Uniform Circular Motion (NUCM)",
+      "question": "A wheel is at rest. Its angular velocity increases uniformly and becomes 80 radian per second after 5 second. The total angular displacement is :",
+      "options": [
+        "800 rad",
+        "400 rad",
+        "200 rad",
+        "100 rad"
+      ],
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q38",
+      "subject": "Physics",
+      "topic": "Non-Uniform Circular Motion (NUCM)",
+      "question": "A point starts from rest and moves along a circular path with a constant tangential acceleration. After one rotation, the ratio of its radial acceleration to its tangential acceleration will be equal to",
+      "options": [
+        "1",
+        "$2\\pi$",
+        "$\\frac{1}{2}\\pi$",
+        "$4\\pi$"
+      ],
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q39",
+      "subject": "Physics",
+      "topic": "Non-Uniform Circular Motion (NUCM)",
+      "question": "A particle is moving in a circular path of 10 m radius. At any instant of time, its speed is $5\\ \\text{ms}^{-1}$ and the speed is increasing at a rate of $2\\ \\text{ms}^{-2}$. At this instant, the magnitude of net acceleration will be",
+      "options": [
+        "$3.2\\ \\text{ms}^{-2}$",
+        "$2\\ \\text{ms}^{-2}$",
+        "$2.5\\ \\text{ms}^{-2}$",
+        "$4.3\\ \\text{ms}^{-2}$"
+      ],
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q40",
+      "subject": "Physics",
+      "topic": "Non-Uniform Circular Motion (NUCM)",
+      "question": "A point on the rim of a flywheel has a peripheral speed $10\\ \\text{ms}^{-1}$ at an instant when it is decreasing at the rate of $60\\ \\text{ms}^{-2}$. If the magnitude of the total acceleration of the point at this instant is $100\\ \\text{ms}^{-2}$, the radius of the flywheel is",
+      "options": [
+        "1.25 m",
+        "12.5 m",
+        "25 m",
+        "2.5 m"
+      ],
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q41",
+      "subject": "Physics",
+      "topic": "Non-Uniform Circular Motion (NUCM)",
+      "question": "A particle moves in a circular path of radius R with an angular velocity $\\omega = a - bt$, where a and b are positive constants and t is time. The magnitude of the acceleration of the particle after time $\\frac{2a}{b}$ is",
+      "options": [
+        "$\\frac{a}{R}$",
+        "$a^2 R$",
+        "$R(a^2 + b)$",
+        "$R\\sqrt{a^4 + b^2}$"
+      ],
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q42",
+      "subject": "Physics",
+      "topic": "Non-Uniform Circular Motion (NUCM)",
+      "question": "The distance of a particle moving on a circle of radius 12 m measured from a fixed point on the circle and measured along the circle is given by $s = 2t^3$ (in meters). The ratio of its tangential to centripetal acceleration at $t = 2\\ \\text{s}$ is",
+      "options": [
+        "1 : 1",
+        "1 : 2",
+        "2 : 1",
+        "3 : 1"
+      ],
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q43",
+      "subject": "Physics",
+      "topic": "Non-Uniform Circular Motion (NUCM)",
+      "question": "A body is moving on a circle of radius 80 m at speed 20 m/s which is decreasing at the rate $5\\ \\text{ms}^{-2}$ at an instant. The angle made by its acceleration with its velocity",
+      "options": [
+        "$45^\\circ$",
+        "$90^\\circ$",
+        "$135^\\circ$",
+        "$0^\\circ$"
+      ],
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q44",
+      "subject": "Physics",
+      "topic": "Non-Uniform Circular Motion (NUCM)",
+      "question": "The kinetic energy K of a particle moving along a circle of radius R depends on the distance covered s as $K = as^2$. The force acting on the particle is",
+      "options": [
+        "$\\frac{2as^2}{R}$",
+        "$2as\\left(1 + \\frac{s^2}{R^2}\\right)^{1/2}$",
+        "$as\\left(1 + \\frac{s^2}{R^2}\\right)^{1/2}$",
+        "None of these"
+      ],
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q45",
+      "subject": "Physics",
+      "topic": "Non-Uniform Circular Motion (NUCM)",
+      "question": "A particle moves in a circle of radius 1.0 cm at a speed given by $v = 2.0t$ where $v$ is in cm/s and $t$ in seconds. Choose the correct statement",
+      "options": [
+        "The radial acceleration of the particle at $t = 1\\ \\text{s}$ is $4\\ \\text{cm/s}^2$",
+        "The tangential acceleration at $t = 1\\ \\text{s}$ is $2\\ \\text{cm/s}^2$",
+        "The magnitude of the acceleration at $t = 1\\ \\text{s}$ is $\\sqrt{20}\\ \\text{cm/s}^2$",
+        "All of these"
+      ],
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q46",
+      "subject": "Physics",
+      "topic": "Non-Uniform Circular Motion (NUCM)",
+      "question": "A car is circulating on a circular path of radius r. At some instant its velocity is v and rate of increase of speed is a. The resultant acceleration of the car will be",
+      "options": [
+        "$\\sqrt{\\frac{v^2}{a^2} + r^2}$",
+        "$\\sqrt{\\frac{v^2}{r} + a}$",
+        "$\\sqrt{\\frac{v^4}{r^2} + a^2}$",
+        "$\\left(\\frac{v^2}{r} + a\\right)$"
+      ],
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q47",
+      "subject": "Physics",
+      "topic": "Non-Uniform Circular Motion (NUCM)",
+      "question": "A person applies a constant force $\\vec{F}$ on a particle of mass m and finds that the particle moves in a circle of radius r with a uniform speed v as seen from an inertial frame of reference.",
+      "options": [
+        "This is not possible",
+        "There are other forces on the particle",
+        "The resultant of the other forces varies in magnitude as well as in direction",
+        "Both (2) and (3)"
+      ],
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q48",
+      "subject": "Physics",
+      "topic": "Non-Uniform Circular Motion (NUCM)",
+      "question": "When a ceiling fan is switched off its angular velocity reduces to 50% while it makes 36 rotations. How many more rotations will it make before coming to rest? (Assume uniform angular retardation)",
+      "options": [
+        "18",
+        "12",
+        "36",
+        "48"
+      ],
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q49",
+      "subject": "Physics",
+      "topic": "Non-Uniform Circular Motion (NUCM)",
+      "question": "In a typical projectile motion, tangential acceleration at the topmost point P of the trajectory is",
+      "options": [
+        "g",
+        "$g\\cos\\theta$",
+        "0",
+        "None of these"
+      ],
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q50",
+      "subject": "Physics",
+      "topic": "Centripetal Force Basics",
+      "question": "A body is revolving with a constant speed along a circle. If its direction of motion is reversed but the speed remains the same then\n(a) the centripetal force will not suffer any change in magnitude\n(b) the centripetal force will have its direction reversed\n(c) the centripetal force will not suffer any change in direction\n(d) the centripetal force is doubled",
+      "options": [
+        "a, b",
+        "b, c",
+        "c, d",
+        "a, c"
+      ],
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q51",
+      "subject": "Physics",
+      "topic": "Centripetal Force Basics",
+      "question": "Three identical cars A, B and C are moving with the same speed on three bridges. The car A goes on a plane bridge, B on a bridge convex upward and C goes on a bridge concave upward. Let $F_A$, $F_B$ and $F_C$ be the normal forces exerted by the cars on the bridges when they are at the middle of bridges then",
+      "options": [
+        "$F_A$ is maximum of the three forces",
+        "$F_B$ is maximum of the three forces",
+        "$F_C$ is maximum of the three forces",
+        "$F_A = F_B = F_C$."
+      ],
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q52",
+      "subject": "Physics",
+      "topic": "Centripetal Force Basics",
+      "question": "A particle moves in a circular orbit under the action of a central attractive force inversely proportional to the distance 'r'. The speed of the particle is",
+      "options": [
+        "Proportional to $r^2$",
+        "Independent of r",
+        "Proportional to r",
+        "Proportional to 1/r"
+      ],
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q53",
+      "subject": "Physics",
+      "topic": "Centripetal Force Basics",
+      "question": "A particle is moving in a circle of radius R with constant speed v, if radius is double then its centripetal force to keep the same speed should be:",
+      "options": [
+        "Doubled",
+        "Halved",
+        "Quadrupled",
+        "Unchanged"
+      ],
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q54",
+      "subject": "Physics",
+      "topic": "Centripetal Force Basics",
+      "question": "A point mass m is suspended from a light thread of length l, fixed at O, is whirled in a horizontal circle at constant speed as shown. From your point of view, stationary with respect to the mass, the forces on the mass are:",
+      "options": [
+        "Free-body diagram A",
+        "Free-body diagram B",
+        "Free-body diagram C",
+        "Free-body diagram D"
+      ],
+      "answer": "C",
+      "explanation": "",
+      "image": "./images/circular-motion/01_Exercise_1/Q54/q54_img_1.png",
+      "imageAlt": "Conical pendulum of length l and mass m whirling in horizontal circle",
+      "optionImages": [
+        "./images/circular-motion/01_Exercise_1/Q54/q54_opt_1.png",
+        "./images/circular-motion/01_Exercise_1/Q54/q54_opt_2.png",
+        "./images/circular-motion/01_Exercise_1/Q54/q54_opt_3.png",
+        "./images/circular-motion/01_Exercise_1/Q54/q54_opt_4.png"
+      ]
+    },
+    {
+      "id": "cm-ex1-q55",
+      "subject": "Physics",
+      "topic": "Centripetal Force Basics",
+      "question": "A string of length 0.1 m cannot bear a tension more than 100 N. It is tied to body of mass 100 g and rotated in a horizontal circle. The maximum angular velocity can be",
+      "options": [
+        "$100\\ \\text{rad s}^{-1}$",
+        "$1000\\ \\text{rad s}^{-1}$",
+        "$10000\\ \\text{s}^{-1}$",
+        "$0.1\\ \\text{rad s}^{-1}$"
+      ],
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q56",
+      "subject": "Physics",
+      "topic": "Centripetal Force Basics",
+      "question": "A ball of mass 0.1 kg is whirled in a horizontal circle of radius 1 m by means of a string at an initial speed of 10 r.p.m. Keeping the radius constant, the tension in the string is reduced to one quarter of its initial value. The new speed is",
+      "options": [
+        "5 r.p.m.",
+        "10 r.p.m.",
+        "20 r.p.m.",
+        "14 r.p.m."
+      ],
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q57",
+      "subject": "Physics",
+      "topic": "Centripetal Force Basics",
+      "question": "Two stones of masses m and 2m are whirled in horizontal circles, the heavier one in a radius $\\frac{r}{2}$ and the lighter one in radius r. The tangential speed of lighter stone is n times that of the value of heavier stone. If they experience same centripetal forces, then value of n is :",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q58",
+      "subject": "Physics",
+      "topic": "Centripetal Force Basics",
+      "question": "A particle of mass m is fixed to one end of a light spring of force constant k and unstretched length $l$. The system is rotated in horizontal plane about the other end of the spring with an angular velocity $\\omega$, in gravity free space. The increase in length of the spring will be",
+      "options": [
+        "$\\frac{m\\omega^2 l}{k}$",
+        "$\\frac{m\\omega^2 l}{k - m\\omega^2}$",
+        "$\\frac{m\\omega^2 l}{k + m\\omega^2}$",
+        "None of these"
+      ],
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q59",
+      "subject": "Physics",
+      "topic": "Centripetal Force Basics",
+      "question": "A particle of mass 2 kg is moving along a circular path of radius 1 m. If its angular speed is $2\\pi\\ \\text{rad s}^{-1}$, the centripetal force on it is",
+      "options": [
+        "$4\\pi\\ \\text{N}$",
+        "$8\\pi\\ \\text{N}$",
+        "$4\\pi^4\\ \\text{N}$",
+        "$8\\pi^2\\ \\text{N}$"
+      ],
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q60",
+      "subject": "Physics",
+      "topic": "Centripetal Force Basics",
+      "question": "Two particles of equal masses are revolving in circular paths of radii $r_1$ and $r_2$ respectively with the same speed. The ratio of their centripetal forces is",
+      "options": [
+        "$\\frac{r_2}{r_1}$",
+        "$\\sqrt{\\frac{r_2}{r_1}}$",
+        "$\\left(\\frac{r_1}{r_2}\\right)^2$",
+        "$\\left(\\frac{r_2}{r_1}\\right)^2$"
+      ],
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q61",
+      "subject": "Physics",
+      "topic": "Centripetal Force Basics",
+      "question": "A coin placed on a rotating turn-table slips, when it is placed at a distance of 9 cm from the centre. If the angular velocity of the turn-table is tripled, it will just slip, if its distance from the centre is",
+      "options": [
+        "27 cm",
+        "9 cm",
+        "3 cm",
+        "1 cm"
+      ],
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q62",
+      "subject": "Physics",
+      "topic": "Centripetal Force Basics",
+      "question": "A particle of mass m is executing uniform circular motion on a path of radius r. If p is the magnitude of its linear momentum. The radial force acting on the particle is",
+      "options": [
+        "pmr",
+        "$\\frac{rm}{p}$",
+        "$\\frac{mp^2}{r}$",
+        "$\\frac{p^2}{rm}$"
+      ],
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q63",
+      "subject": "Physics",
+      "topic": "Centripetal Force Basics",
+      "question": "A stone of mass of 16 kg is attached to string 144 m long and is whirled in a horizontal circle on a smooth surface. The maximum tension the string can withstand is 16 N. The maximum velocity of revolution that can be given to the stone without breaking it, will be",
+      "options": [
+        "$20\\ \\text{ms}^{-1}$",
+        "$16\\ \\text{ms}^{-1}$",
+        "$14\\ \\text{ms}^{-1}$",
+        "$12\\ \\text{ms}^{-1}$"
+      ],
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q64",
+      "subject": "Physics",
+      "topic": "Centripetal Force Basics",
+      "question": "If mass, speed and radius of the circle of particle moving uniformly in a circular path are all increased by 50%, the necessary force required to maintain the body moving in the circular path will have to be increased by",
+      "options": [
+        "225%",
+        "125%",
+        "150%",
+        "100%"
+      ],
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q65",
+      "subject": "Physics",
+      "topic": "Centripetal Force Basics",
+      "question": "A string of length 0.1 m cannot bear a tension more than 100 N. It is tied to a body of mass 100 g and rotated in a horizontal circle. The maximum angular velocity can be",
+      "options": [
+        "$100\\ \\text{rad s}^{-1}$",
+        "$1000\\ \\text{rad s}^{-1}$",
+        "$10000\\ \\text{s}^{-1}$",
+        "$0.1\\ \\text{rad s}^{-1}$"
+      ],
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q66",
+      "subject": "Physics",
+      "topic": "Centripetal Force Basics",
+      "question": "A mass of 2 kg is whirled in a horizontal circle by means of a string at an initial speed of $5\\ \\text{rev min}^{-1}$. Keeping the radius constant the tension in the string is doubled. The new speed is nearly",
+      "options": [
+        "$\\frac{5}{\\sqrt{2}}\\ \\text{rpm}$",
+        "10 rpm",
+        "$10\\sqrt{2}\\ \\text{rpm}$",
+        "$5\\sqrt{2}\\ \\text{rpm}$"
+      ],
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q67",
+      "subject": "Physics",
+      "topic": "Centripetal Force Basics",
+      "question": "A mass of 100 g is tied to one end of a string 2 m long. The body is revolving in horizontal circle making a maximum of $200\\ \\text{rev min}^{-1}$. The other end of the string is fixed at the centre of the circle. The maximum tension that the string can bear is (approximately)",
+      "options": [
+        "8.76 N",
+        "8.94 N",
+        "89.42 N",
+        "87.64 N"
+      ],
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q68",
+      "subject": "Physics",
+      "topic": "Death Well & Rotor",
+      "question": "In a rotor, a hollow vertical cylindrical structure rotates about its axis and a person rests against the inner wall. At a particular speed of the rotor, the floor below the person is removed and the person hangs resting against the wall without any floor. If the radius of the rotor is 2 m and the coefficient of static friction between the wall & the person is 0.2, find the minimum speed at which the floor may be removed. Take $g = 10\\ \\text{m/s}^2$.",
+      "options": [
+        "5 m/s",
+        "10 m/s",
+        "15 m/s",
+        "20 m/s"
+      ],
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q69",
+      "subject": "Physics",
+      "topic": "Death Well & Rotor",
+      "question": "A person wants to drive on the vertical surface of a large cylindrical wooden 'well' commonly known as 'death well' in a circus. The radius of the well is R and the coefficient of friction between the tyres of the motorcycle and the wall is $\\mu_s$. The minimum speed, the motorcycle must have in order to prevent slipping, should be :",
+      "options": [
+        "$\\sqrt{\\frac{Rg}{\\mu_s}}$",
+        "$\\sqrt{\\frac{\\mu_s}{Rg}}$",
+        "$\\sqrt{\\frac{\\mu_s g}{R}}$",
+        "$\\sqrt{\\frac{R}{\\mu_s g}}$"
+      ],
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q70",
+      "subject": "Physics",
+      "topic": "Death Well & Rotor",
+      "question": "A motorcyclist wants to drive on the vertical of wooden 'well' of radius 5 m, with a minimum speed of $5\\sqrt{5}\\ \\text{ms}^{-1}$. The minimum value of coefficient of friction between the tyre and the wall of the well must be (take, $g = 10\\ \\text{ms}^{-2}$)",
+      "options": [
+        "0.10",
+        "0.20",
+        "0.30",
+        "0.40"
+      ],
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q71",
+      "subject": "Physics",
+      "topic": "Turn on Level Circular Road",
+      "question": "A car has to move on a level turn of radius 45 m. If the coefficient of static friction between the tyre and the road is $\\mu_s = 2.0$, find the maximum speed the car can take without skidding.",
+      "options": [
+        "120 km/hr",
+        "150 km/hr",
+        "108 km/hr",
+        "210 km/hr"
+      ],
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q72",
+      "subject": "Physics",
+      "topic": "Turn on Level Circular Road",
+      "question": "An unbanked curve has a radius of 60 m. The maximum speed at which a car can make a turn if the coefficient of static friction is 0.75, is",
+      "options": [
+        "2.1 m/s",
+        "14 m/s",
+        "21 m/s",
+        "7 m/s"
+      ],
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q73",
+      "subject": "Physics",
+      "topic": "Turn on Level Circular Road",
+      "question": "A car sometimes overturns while taking a turn. When it overturns, it is",
+      "options": [
+        "The inner wheel which leaves the ground first",
+        "The outer wheel which leaves the ground first",
+        "Both the wheel leave the ground simultaneously",
+        "Either wheel leaves the ground first"
+      ],
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q74",
+      "subject": "Physics",
+      "topic": "Turn on Level Circular Road",
+      "question": "A car is taking turn on a circular path of radius R. If the coefficient of friction between the tyres and road is $\\mu$, the maximum velocity for no slipping is",
+      "options": [
+        "$\\mu Rg$",
+        "$2\\mu Rg$",
+        "$(\\mu Rg)^{1/2}$",
+        "$(2\\mu Rg)^{1/2}$"
+      ],
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q75",
+      "subject": "Physics",
+      "topic": "Turn on Level Circular Road",
+      "question": "A mosquito is sitting on an L.P. record disc rotating on a turn table at $33\\frac{1}{3}$ revolutions per minute. The distance of the mosquito from the centre of the turn table is 10 cm. Find the minimum coefficient of friction between the record and the mosquito. Take $g = 10\\ \\text{m/s}^2$.",
+      "options": [
+        "$\\pi^2/81$",
+        "$\\pi^2/49$",
+        "$\\pi^2/36$",
+        "$\\pi^2/25$"
+      ],
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q76",
+      "subject": "Physics",
+      "topic": "Bending of Cyclist",
+      "question": "A scooterist is going round a circular path of radius 15 metre with a velocity of 18 km/h. At what angle he should bend himself from the vertical so that he can maintain his balance.",
+      "options": [
+        "$\\tan^{-1}\\left(\\frac{1}{6}\\right)$",
+        "$\\tan^{-1}\\left(\\frac{1}{3}\\right)$",
+        "$\\tan^{-1}\\left(\\frac{1}{2}\\right)$",
+        "$\\tan^{-1}\\left(\\frac{1}{4}\\right)$"
+      ],
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q77",
+      "subject": "Physics",
+      "topic": "Banking of Road",
+      "question": "A curved road of 50 m radius is banked at correct angle for a given speed. If the speed is to be doubled keeping the same banking angle, the radius of curvature of the road should be changed to",
+      "options": [
+        "25 m",
+        "100 m",
+        "150 m",
+        "200 m"
+      ],
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q78",
+      "subject": "Physics",
+      "topic": "Banking of Road",
+      "question": "A car of mass 1000 kg negotiates a banked curve of radius 90 m on a frictionless road. If the banking angle is $45^\\circ$, the speed of the car is",
+      "options": [
+        "$20\\ \\text{ms}^{-1}$",
+        "$30\\ \\text{ms}^{-1}$",
+        "$5\\ \\text{ms}^{-1}$",
+        "$10\\ \\text{ms}^{-1}$"
+      ],
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q79",
+      "subject": "Physics",
+      "topic": "Banking of Road",
+      "question": "A circular track of radius 600 m is to be designed for cars at an average speed of 180 km/hr. What should be the angle of banking of the track ?",
+      "options": [
+        "$22.6^\\circ$",
+        "$53^\\circ$",
+        "$37^\\circ$",
+        "$45^\\circ$"
+      ],
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q80",
+      "subject": "Physics",
+      "topic": "Banking of Road",
+      "question": "A car of mass 100 kg negotiates banked curve of radius 90 m on a frictionless road. If the banking angle is $45^\\circ$, the speed of the car is",
+      "options": [
+        "$20\\ \\text{ms}^{-1}$",
+        "$30\\ \\text{ms}^{-1}$",
+        "$5\\ \\text{ms}^{-1}$",
+        "$10\\ \\text{ms}^{-1}$"
+      ],
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q81",
+      "subject": "Physics",
+      "topic": "Banking of Road",
+      "question": "Keeping the angle of banking, unchanged if the radius of curvature is made four times, the percentage increase in the maximum speed with which a vehicle can travel on a circular road is",
+      "options": [
+        "25%",
+        "50%",
+        "75%",
+        "100%"
+      ],
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q82",
+      "subject": "Physics",
+      "topic": "Banking of Road",
+      "question": "The distance between the rails of the track is 1.67 m. How much the outer rail be elevated for curve of 0.5 km radius, so that a train moving with speed $54\\ \\text{km h}^{-1}$ can take safe turn on track.",
+      "options": [
+        "80 mm",
+        "75 mm",
+        "60 mm",
+        "70 cm"
+      ],
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q83",
+      "subject": "Physics",
+      "topic": "Banking of Road",
+      "question": "An automobile enters a turn of radius R. If the road is banked at angle of $45^\\circ$ and the coefficient of friction is 1, the minimum speed with which the automobile can negotiate the turn without skidding is :",
+      "options": [
+        "$\\sqrt{\\frac{rg}{2}}$",
+        "$\\frac{\\sqrt{rg}}{2}$",
+        "$\\sqrt{rg}$",
+        "zero"
+      ],
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q84",
+      "subject": "Physics",
+      "topic": "Banking of Road",
+      "question": "A road of width 20 metre forms an arc of radius 15 metre. Its outer edge is 2 metre higher than its inner edge. Calculate for what velocity the road is banked.",
+      "options": [
+        "$\\sqrt{14.7}\\ \\text{m/s}$",
+        "$\\sqrt{9.8}\\ \\text{m/s}$",
+        "$\\sqrt{28.4}\\ \\text{m/s}$",
+        "$\\sqrt{4.9}\\ \\text{m/s}$"
+      ],
+      "answer": "A",
+      "explanation": "",
+      "image": "./images/circular-motion/01_Exercise_1/Q84/q84_img_1.png",
+      "imageAlt": "Banked circular road cross-section showing width and outer edge elevation"
+    },
+    {
+      "id": "cm-ex1-q85",
+      "subject": "Physics",
+      "topic": "Banking of Road",
+      "question": "A turn of radius 20 m is banked for the vehicles going at a speed of 36 km/h. If the coefficient of static friction between the road and the tyre is 0.4, what are the possible speeds of a vehicle so that it neither slips down nor skids up ?",
+      "options": [
+        "between 14.7 km/hr and 54 km/hr",
+        "between 22.7 km/hr and 52 km/hr",
+        "between 20.7 km/hr and 50 km/hr",
+        "between 30.7 km/hr and 60 km/hr"
+      ],
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q86",
+      "subject": "Physics",
+      "topic": "Conical Pendulum, Flask & Bowl",
+      "question": "A particle of mass m is suspended from a ceiling through a string of length L and particle is made to move in horizontal circle of radius r such that system is called conical pendulum. Find the speed of particle",
+      "options": [
+        "$v = \\sqrt{rg\\tan\\theta}$",
+        "$v = \\sqrt{rg\\cos\\theta}$",
+        "$v = \\sqrt{rg\\sin\\theta}$",
+        "$v = \\sqrt{rg\\cot\\theta}$"
+      ],
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q87",
+      "subject": "Physics",
+      "topic": "Conical Pendulum, Flask & Bowl",
+      "question": "A car is moving in a circular horizontal track of radius 10 m with a constant speed of $10\\ \\text{ms}^{-1}$. A plumb bob is suspended from the roof of the car by a light rigid rod of length 1 m. The angle made by the rod with track is",
+      "options": [
+        "Zero",
+        "$30^\\circ$",
+        "$45^\\circ$",
+        "$60^\\circ$"
+      ],
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q88",
+      "subject": "Physics",
+      "topic": "Conical Pendulum, Flask & Bowl",
+      "question": "A particle describes a horizontal circle in conical funnel whose inner surface is smooth with speed of 0.5 m/s. What is the height of the plane of circle from vertex of the funnel",
+      "options": [
+        "0.25 cm",
+        "2 cm",
+        "4 cm",
+        "2.5 cm"
+      ],
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q89",
+      "subject": "Physics",
+      "topic": "Conical Pendulum, Flask & Bowl",
+      "question": "A hemispherical bowl of radius R is set rotating about its axis of symmetry which is kept vertical. A small block kept in the bowl rotates with the bowl without slipping on its surface. If the surface of the bowl is smooth, and the angle made by the radius through the block with the vertical is $\\theta$, find the angular speed at which the bowl is rotating.",
+      "options": [
+        "$\\sqrt{\\frac{g}{R\\cos\\theta}}$",
+        "$\\sqrt{\\frac{2g}{R\\cos\\theta}}$",
+        "$\\sqrt{\\frac{g}{2R\\cos\\theta}}$",
+        "$\\sqrt{\\frac{g\\cos\\theta}{R}}$"
+      ],
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q90",
+      "subject": "Physics",
+      "topic": "Assertion & Reason (Extra Edge)",
+      "question": "Direction for Assertion and Reason:\n(1) If both Assertion and Reason are true, and the Reason is the correct explanation of the Assertion.\n(2) If both Assertion and Reason are true, but the Reason is not the correct explanation of the Assertion.\n(3) If Assertion is true, but Reason is false.\n(4) If both Assertion and Reason are false.\n\nAssertion : In uniform circular motion, the linear speed and angular speed of the body are constant\nReason : A body can move on a circular path without having acceleration",
+      "options": [
+        "Both Assertion and Reason are true, and the Reason is the correct explanation of the Assertion.",
+        "Both Assertion and Reason are true, but the Reason is not the correct explanation of the Assertion.",
+        "Assertion is true, but Reason is false.",
+        "Both Assertion and Reason are false."
+      ],
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q91",
+      "subject": "Physics",
+      "topic": "Assertion & Reason (Extra Edge)",
+      "question": "Direction for Assertion and Reason:\n(1) If both Assertion and Reason are true, and the Reason is the correct explanation of the Assertion.\n(2) If both Assertion and Reason are true, but the Reason is not the correct explanation of the Assertion.\n(3) If Assertion is true, but Reason is false.\n(4) If both Assertion and Reason are false.\n\nAssertion : The resultant acceleration of an object in circular motion is towards the centre if the speed is constant\nReason : A vector is necessarily changed if it is rotated through an angle other than $360^\\circ$",
+      "options": [
+        "Both Assertion and Reason are true, and the Reason is the correct explanation of the Assertion.",
+        "Both Assertion and Reason are true, but the Reason is not the correct explanation of the Assertion.",
+        "Assertion is true, but Reason is false.",
+        "Both Assertion and Reason are false."
+      ],
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q92",
+      "subject": "Physics",
+      "topic": "Assertion & Reason (Extra Edge)",
+      "question": "Direction for Assertion and Reason:\n(1) If both Assertion and Reason are true, and the Reason is the correct explanation of the Assertion.\n(2) If both Assertion and Reason are true, but the Reason is not the correct explanation of the Assertion.\n(3) If Assertion is true, but Reason is false.\n(4) If both Assertion and Reason are false.\n\nAssertion : Centripetal and centrifugal forces cancel each other.\nReason : This is because they are always equal and opposite.",
+      "options": [
+        "Both Assertion and Reason are true, and the Reason is the correct explanation of the Assertion.",
+        "Both Assertion and Reason are true, but the Reason is not the correct explanation of the Assertion.",
+        "Assertion is true, but Reason is false.",
+        "Both Assertion and Reason are false."
+      ],
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q93",
+      "subject": "Physics",
+      "topic": "Assertion & Reason (Extra Edge)",
+      "question": "Direction for Assertion and Reason:\n(1) If both Assertion and Reason are true, and the Reason is the correct explanation of the Assertion.\n(2) If both Assertion and Reason are true, but the Reason is not the correct explanation of the Assertion.\n(3) If Assertion is true, but Reason is false.\n(4) If both Assertion and Reason are false.\n\nAssertion : In uniform circular motion speed of particle remains constant.\nReason : In uniform circular motion no force or acceleration is acting on particle acting parallel or in anti parallel to the direction of velocity",
+      "options": [
+        "Both Assertion and Reason are true, and the Reason is the correct explanation of the Assertion.",
+        "Both Assertion and Reason are true, but the Reason is not the correct explanation of the Assertion.",
+        "Assertion is true, but Reason is false.",
+        "Both Assertion and Reason are false."
+      ],
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q94",
+      "subject": "Physics",
+      "topic": "Assertion & Reason (Extra Edge)",
+      "question": "Direction for Assertion and Reason:\n(1) If both Assertion and Reason are true, and the Reason is the correct explanation of the Assertion.\n(2) If both Assertion and Reason are true, but the Reason is not the correct explanation of the Assertion.\n(3) If Assertion is true, but Reason is false.\n(4) If both Assertion and Reason are false.\n\nAssertion : When the direction of motion of a particle moving in a circular path is reversed, the direction of radial acceleration still remains the same (at the given point)\nReason : For a particle revolving on circular path in any direction such as clockwise or anticlockwise, the direction of radial acceleration is always towards the centre of the circular path.",
+      "options": [
+        "Both Assertion and Reason are true, and the Reason is the correct explanation of the Assertion.",
+        "Both Assertion and Reason are true, but the Reason is not the correct explanation of the Assertion.",
+        "Assertion is true, but Reason is false.",
+        "Both Assertion and Reason are false."
+      ],
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "id": "cm-ex1-q95",
+      "subject": "Physics",
+      "topic": "Assertion & Reason (Extra Edge)",
+      "question": "Direction for Assertion and Reason:\n(1) If both Assertion and Reason are true, and the Reason is the correct explanation of the Assertion.\n(2) If both Assertion and Reason are true, but the Reason is not the correct explanation of the Assertion.\n(3) If Assertion is true, but Reason is false.\n(4) If both Assertion and Reason are false.\n\nAssertion : In the inertial frame centrifugal force can't appear.\nReason : In the uniform circular motion centripetal force will counter balance to the centrifugal force",
+      "options": [
+        "Both Assertion and Reason are true, and the Reason is the correct explanation of the Assertion.",
+        "Both Assertion and Reason are true, but the Reason is not the correct explanation of the Assertion.",
+        "Assertion is true, but Reason is false.",
+        "Both Assertion and Reason are false."
+      ],
+      "answer": "C",
+      "explanation": ""
+    }
+  ]
+}

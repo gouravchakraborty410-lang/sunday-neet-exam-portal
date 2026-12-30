@@ -1,5 +1,21 @@
 [
   {
+    "id": "circular-motion-ex1",
+    "file": "quick-test-circular-motion-ex1.json",
+    "subject": "Physics",
+    "chapterId": "phy-circular-motion",
+    "chapter": "Circular Motion",
+    "difficulty": "mixed"
+  },
+  {
+    "id": "circular-motion-pyq",
+    "file": "quick-test-circular-motion-pyq.json",
+    "subject": "Physics",
+    "chapterId": "phy-circular-motion",
+    "chapter": "Circular Motion",
+    "difficulty": "mixed"
+  },
+  {
     "id": "human-reproduction",
     "file": "quick-test.json",
     "subject": "Zoology",

@@ -1,4 +1,6 @@
 import './styles.css';
+import katex from 'katex';
+import 'katex/dist/katex.min.css';
 import { formatIstDateTime, normalizeQuestionsPayload, sanitizeImageUrl } from '../lib/exam-utils.js';
 import { buildSyllabusIndex } from './neet-syllabus.js';
 import {
@@ -161,6 +163,40 @@ function esc(value) {
     .replaceAll("'", '&#39;');
 }
 
+const MATH_TOKEN_RE = /\$\$([\s\S]+?)\$\$|\$((?:\\.|[^$\\])+?)\$/g;
+
+function renderMathText(value) {
+  const str = String(value ?? '');
+  if (!str.includes('$')) return esc(str);
+  let out = '';
+  let lastIndex = 0;
+  MATH_TOKEN_RE.lastIndex = 0;
+  let match;
+  while ((match = MATH_TOKEN_RE.exec(str)) !== null) {
+    if (match.index > lastIndex) {
+      out += esc(str.slice(lastIndex, match.index));
+    }
+    const isDisplay = match[1] !== undefined;
+    const expr = isDisplay ? match[1] : match[2];
+    try {
+      out += katex.renderToString(expr, {
+        displayMode: isDisplay,
+        throwOnError: false,
+        strict: false,
+        trust: false,
+        output: 'html',
+      });
+    } catch {
+      out += esc(match[0]);
+    }
+    lastIndex = MATH_TOKEN_RE.lastIndex;
+  }
+  if (lastIndex < str.length) {
+    out += esc(str.slice(lastIndex));
+  }
+  return out;
+}
+
 function renderQuestionImage(rawUrl, rawAlt = '', fallbackLabel = 'Question diagram', compact = false) {
   const safeUrl = sanitizeImageUrl(rawUrl);
   if (!safeUrl) return '';
@@ -185,12 +221,12 @@ function renderQuestionImage(rawUrl, rawAlt = '', fallbackLabel = 'Question diag
 function renderOptionContent(optText, optionImages, idx, optKey) {
   const safeImg = Array.isArray(optionImages) ? sanitizeImageUrl(optionImages[idx]) : '';
   if (!safeImg) {
-    return `<span class="option-text">${esc(optText)}</span>`;
+    return `<span class="option-text">${renderMathText(optText)}</span>`;
   }
   const alt = `Option ${optKey}${optText ? `: ${optText}` : ''}`;
   return `
     <span class="option-text option-with-media">
-      <span>${esc(optText)}</span>
+      <span>${renderMathText(optText)}</span>
       <span class="opt-media-wrap">
         <img src="${esc(safeImg)}" alt="${esc(alt)}" class="opt-image" loading="lazy" decoding="async" data-img-src="${esc(safeImg)}" />
         <span
@@ -2182,7 +2218,7 @@ function renderReportsView() {
                           ${item.status.toUpperCase()} (${m})
                         </span>
                       </div>
-                      <p class="question-stem" style="font-size:15px;">${esc(item.question)}</p>
+                      <p class="question-stem" style="font-size:15px;">${renderMathText(item.question)}</p>
                       ${renderQuestionImage(item.image, item.imageAlt, `Question ${item.number} figure`)}
                       <div class="options-list">
                         ${item.options
@@ -2203,7 +2239,7 @@ function renderReportsView() {
                       </div>
                       <div class="explanation-box">
                         <strong>Explanation</strong>
-                        ${esc(item.explanation)}
+                        ${renderMathText(item.explanation)}
                         ${renderQuestionImage(item.explanationImage, item.explanationImageAlt, `Question ${item.number} solution diagram`, true)}
                       </div>
                     </article>
@@ -2273,17 +2309,17 @@ function renderSavedBankView() {
                          </div>
                          <span class="status-badge violation">−1</span>
                        </div>
-                       <p class="question-stem" style="font-size:14.5px;">${esc(item.question)}</p>
+                       <p class="question-stem" style="font-size:14.5px;">${renderMathText(item.question)}</p>
                        ${renderQuestionImage(item.image, item.imageAlt, `Question ${item.number} figure`, true)}
                        <div style="font-size:13px;">
-                         <span style="color:var(--crimson);font-weight:700;">Your pick:</span> ${esc(item.options[item.selectedIndex] ?? '—')}
+                         <span style="color:var(--crimson);font-weight:700;">Your pick:</span> ${renderMathText(item.options[item.selectedIndex] ?? '—')}
                          ${Array.isArray(item.optionImages) && sanitizeImageUrl(item.optionImages[item.selectedIndex]) ? renderQuestionImage(item.optionImages[item.selectedIndex], 'Your picked option diagram', 'Your picked option diagram', true) : ''}
                          <br/>
-                         <span style="color:var(--teal);font-weight:700;">Correct:</span> ${esc(item.options[item.correctIndex] ?? '—')}
+                         <span style="color:var(--teal);font-weight:700;">Correct:</span> ${renderMathText(item.options[item.correctIndex] ?? '—')}
                          ${Array.isArray(item.optionImages) && sanitizeImageUrl(item.optionImages[item.correctIndex]) ? renderQuestionImage(item.optionImages[item.correctIndex], 'Correct option diagram', 'Correct option diagram', true) : ''}
                        </div>
                        <div class="explanation-box">
-                         <strong>Explanation</strong>${esc(item.explanation)}
+                         <strong>Explanation</strong>${renderMathText(item.explanation)}
                          ${renderQuestionImage(item.explanationImage, item.explanationImageAlt, `Question ${item.number} solution diagram`, true)}
                        </div>
                      </article>
@@ -2562,7 +2598,7 @@ function renderProctoredExamView() {
           <span style="font-size:12px;color:var(--ink-muted);font-weight:700;">${isQuick ? esc(state.activeCustomQuickTest?.topic || getActiveQuickTest()?.chapter || 'Quick Practice Drill') : 'No switching apps'}</span>
         </div>
 
-        <h1 class="question-stem">${esc(q.question)}</h1>
+        <h1 class="question-stem">${renderMathText(q.question)}</h1>
         ${renderQuestionImage(q.image, q.imageAlt, `Question ${q.number} figure`)}
 
         <div class="options-list" role="radiogroup">

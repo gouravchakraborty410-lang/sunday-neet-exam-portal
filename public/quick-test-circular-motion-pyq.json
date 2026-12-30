@@ -1,0 +1,262 @@
+{
+  "title": "Quick Test — Circular Motion: NEET PYQs",
+  "description": "18-question NEET Previous Year set (72 marks, 18 mins, 2005–2024) on Circular Motion · +4 correct, −1 wrong, 0 skipped. (Answer key only; no explanations in source PDF.)",
+  "durationMinutes": 18,
+  "testType": "quick",
+  "questions": [
+    {
+      "id": "cm-neet-q01",
+      "subject": "Physics",
+      "topic": "NEET Previous Year Questions (PYQ)",
+      "question": "[NEET 2019] Two particles A and B are moving in uniform circular motion in concentric circles of radii $r_A$ and $r_B$ with speed $v_A$ and $v_B$ respectively. Their time period of rotation is the same. The ratio of angular speed of A to that of B will be",
+      "options": [
+        "1 : 1",
+        "$r_A : r_B$",
+        "$v_A : v_B$",
+        "$r_B : r_A$"
+      ],
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "id": "cm-neet-q02",
+      "subject": "Physics",
+      "topic": "NEET Previous Year Questions (PYQ)",
+      "question": "[NEET 2019] A particle starting from rest, moves in a circle of radius 'r'. It attains a velocity of $V_0\\ \\text{m/s}$ in the nth round. Its angular acceleration will be",
+      "options": [
+        "$\\frac{V_0}{n}\\ \\text{rad/s}^2$",
+        "$\\frac{V_0}{2\\pi n r^2}\\ \\text{rad/s}^2$",
+        "$\\frac{V_0^2}{4\\pi n r^2}\\ \\text{rad/s}^2$",
+        "$\\frac{V_0^2}{4\\pi n r}\\ \\text{rad/s}^2$"
+      ],
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "id": "cm-neet-q03",
+      "subject": "Physics",
+      "topic": "NEET Previous Year Questions (PYQ)",
+      "question": "[NEET 2019] A block of mass 10 kg is in contact against the inner wall of a hollow cylindrical drum of radius 1 m. The coefficient of friction between the block and the inner wall of the cylinder is 0.1. The minimum angular velocity needed for the cylinder to keep the block stationary when the cylinder is vertical and rotating about its axis, will be ($g = 10\\ \\text{m/s}^2$)",
+      "options": [
+        "$10\\pi\\ \\text{rad/s}$",
+        "$\\sqrt{10}\\ \\text{rad/s}$",
+        "$\\frac{10}{2\\pi}\\ \\text{rad/s}$",
+        "$10\\ \\text{rad/s}$"
+      ],
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "id": "cm-neet-q04",
+      "subject": "Physics",
+      "topic": "NEET Previous Year Questions (PYQ)",
+      "question": "[NEET 2017] One end of a string of length l connected to a particle of mass m and the other to a small peg on a smooth horizontal table. If the particle moves in a circle with speed v, the net force on the particle (directed towards the centre) is",
+      "options": [
+        "$T$",
+        "$T - \\frac{mv^2}{l}$",
+        "$T + \\frac{mv^2}{l}$",
+        "Zero"
+      ],
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "id": "cm-neet-q05",
+      "subject": "Physics",
+      "topic": "NEET Previous Year Questions (PYQ)",
+      "question": "[NEET 2016] A car is negotiating a curved road of radius R. The road is banked at an angle $\\theta$. The coefficient of friction between the tyres of the car and the road is $\\mu_s$. The maximum safe velocity on this road is",
+      "options": [
+        "$\\sqrt{\\frac{g\\,\\mu_s + \\tan\\theta}{R\\,1 - \\mu_s\\tan\\theta}}$",
+        "$\\sqrt{\\frac{g}{R^2}\\frac{\\mu_s + \\tan\\theta}{1 - \\mu_s\\tan\\theta}}$",
+        "$\\sqrt{gR^2\\frac{\\mu_s + \\tan\\theta}{1 - \\mu_s\\tan\\theta}}$",
+        "$\\sqrt{gR\\frac{\\mu_s + \\tan\\theta}{1 - \\mu_s\\tan\\theta}}$"
+      ],
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "id": "cm-neet-q06",
+      "subject": "Physics",
+      "topic": "NEET Previous Year Questions (PYQ)",
+      "question": "[NEET 2016] In the given figure, $a = 15\\ \\text{m/s}^2$ represents the total acceleration of a particle moving in a circle of radius $R = 2.5\\ \\text{m}$ at a given instant of time. The speed of the particle is",
+      "options": [
+        "$4.5\\ \\text{ms}^{-1}$",
+        "$5.0\\ \\text{ms}^{-1}$",
+        "$5.7\\ \\text{ms}^{-1}$",
+        "$6.2\\ \\text{ms}^{-1}$"
+      ],
+      "answer": "C",
+      "explanation": "",
+      "image": "./images/circular-motion/02_NEET_Gallery/Q06/neet_q06_img_1.png",
+      "imageAlt": "Particle in circular path of radius R with total acceleration a at 30 degrees"
+    },
+    {
+      "id": "cm-neet-q07",
+      "subject": "Physics",
+      "topic": "NEET Previous Year Questions (PYQ)",
+      "question": "[NEET 2016] A particle of mass 10 g moves along a circle of radius 6.4 cm with a constant tangential acceleration. What is the magnitude of this acceleration if the kinetic energy of the particle becomes equal to $8 \\times 10^{-4}\\ \\text{J}$ by the end of the second revolution after the beginning of the motion",
+      "options": [
+        "$0.2\\ \\text{m/s}^2$",
+        "$0.1\\ \\text{m/s}^2$",
+        "$0.15\\ \\text{m/s}^2$",
+        "$0.18\\ \\text{m/s}^2$"
+      ],
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "id": "cm-neet-q08",
+      "subject": "Physics",
+      "topic": "NEET Previous Year Questions (PYQ)",
+      "question": "[NEET 2015] Two stones of masses m and 2m are whirled in horizontal circles, the heavier one in a radius r/2 and the lighter one in radius r. The tangential speed of lighter stone is n times that of the value of heavier stone when they experience same centripetal forces. The value of n is",
+      "options": [
+        "4",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "id": "cm-neet-q09",
+      "subject": "Physics",
+      "topic": "NEET Previous Year Questions (PYQ)",
+      "question": "[NEET 2012] A car of mass 1000 kg negotiates a banked curve of radius 90 m on a frictionless road. If the banking angle is $45^\\circ$, the speed of the car is",
+      "options": [
+        "$20\\ \\text{ms}^{-1}$",
+        "$30\\ \\text{ms}^{-1}$",
+        "$5\\ \\text{ms}^{-1}$",
+        "$10\\ \\text{ms}^{-1}$"
+      ],
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "id": "cm-neet-q10",
+      "subject": "Physics",
+      "topic": "NEET Previous Year Questions (PYQ)",
+      "question": "[NEET 2012] A car of mass m is moving on a level circular track of radius R. If $\\mu_s$ represents the static friction between the road and tyres of the car, the maximum speed of the car in circular motion is given by",
+      "options": [
+        "$\\sqrt{\\mu_s mRg}$",
+        "$\\sqrt{\\frac{Rg}{\\mu_s}}$",
+        "$\\sqrt{\\frac{mRg}{\\mu_s}}$",
+        "$\\sqrt{\\mu_s Rg}$"
+      ],
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "id": "cm-neet-q11",
+      "subject": "Physics",
+      "topic": "NEET Previous Year Questions (PYQ)",
+      "question": "[NEET 2010] A gramophone record is revolving with an angular velocity $\\omega$. A coin is placed at a distance r from the centre of the record. The static coefficient of friction is $\\mu$. The coin will revolve with the record if",
+      "options": [
+        "$r = mg\\omega^2$",
+        "$r < \\frac{\\omega^2}{\\mu g}$",
+        "$r \\le \\frac{\\mu g}{\\omega^2}$",
+        "$r \\ge \\frac{\\mu g}{\\omega^2}$"
+      ],
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "id": "cm-neet-q12",
+      "subject": "Physics",
+      "topic": "NEET Previous Year Questions (PYQ)",
+      "question": "[NEET 2005] A stone tied to end of a string 1 m long is whirled in a horizontal circle with a constant speed. If the stone makes 22 revolution in 44 seconds, what is the magnitude and direction of acceleration of the stone",
+      "options": [
+        "$\\pi^2\\ \\text{ms}^{-2}$ and direction along the radius towards the centre",
+        "$\\pi^2\\ \\text{ms}^{-2}$ and direction along the radius away from the centre",
+        "$\\pi^2\\ \\text{ms}^{-2}$ & direction along the tangent to the circle",
+        "$2\\pi^2\\ \\text{ms}^{-2}$ and direction along the radius towards the centre"
+      ],
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "id": "cm-neet-q13",
+      "subject": "Physics",
+      "topic": "NEET Previous Year Questions (PYQ)",
+      "question": "A ball of mass 0.25 kg attached to the end of a string of length 1.96 m moving in a horizontal circle. The string will break if the tension is more than 25 N. What is the maximum speed with which the ball can be moved",
+      "options": [
+        "5 m/s",
+        "3 m/s",
+        "14 m/s",
+        "3.92 m/s"
+      ],
+      "answer": "C",
+      "explanation": ""
+    },
+    {
+      "id": "cm-neet-q14",
+      "subject": "Physics",
+      "topic": "NEET Previous Year Questions (PYQ)",
+      "question": "A body is whirled in a horizontal circle of radius 20 cm. It has angular velocity of 10 rad/s. What is the linear velocity at any point on circular path",
+      "options": [
+        "20 m/s",
+        "$\\sqrt{2}\\ \\text{m/s}$",
+        "10 m/s",
+        "2 m/s"
+      ],
+      "answer": "D",
+      "explanation": ""
+    },
+    {
+      "id": "cm-neet-q15",
+      "subject": "Physics",
+      "topic": "NEET Previous Year Questions (PYQ)",
+      "question": "An electric fan had blades of length 30 cm measured from the axis of rotation. If the fan is rotating at 120 rpm, the acceleration of a point on the tip of the blade is",
+      "options": [
+        "$1600\\ \\text{ms}^{-2}$",
+        "$47.4\\ \\text{ms}^{-2}$",
+        "$23.7\\ \\text{ms}^{-2}$",
+        "$50.55\\ \\text{ms}^{-2}$"
+      ],
+      "answer": "B",
+      "explanation": ""
+    },
+    {
+      "id": "cm-neet-q16",
+      "subject": "Physics",
+      "topic": "NEET Previous Year Questions (PYQ)",
+      "question": "[NEET 2023] The angular speed of a fly wheel moving with uniform angular acceleration changes from 1200 rpm to 3120 rpm in 16 seconds. The angular acceleration in $\\text{rad/s}^2$ is :",
+      "options": [
+        "$4\\pi$",
+        "$12\\pi$",
+        "$104\\pi$",
+        "$2\\pi$"
+      ],
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "id": "cm-neet-q17",
+      "subject": "Physics",
+      "topic": "NEET Previous Year Questions (PYQ)",
+      "question": "[NEET 2023] The angular acceleration of a body, moving along the circumference of a circle, is :",
+      "options": [
+        "along the axis of rotation",
+        "along the radius, away from centre",
+        "along the radius towards the centre",
+        "along the tangent to its position"
+      ],
+      "answer": "A",
+      "explanation": ""
+    },
+    {
+      "id": "cm-neet-q18",
+      "subject": "Physics",
+      "topic": "NEET Previous Year Questions (PYQ)",
+      "question": "[NEET 2024] A particle moving with uniform speed in a circular path maintains",
+      "options": [
+        "constant velocity but varying acceleration",
+        "varying velocity and varying acceleration",
+        "constant velocity",
+        "constant acceleration"
+      ],
+      "answer": "B",
+      "explanation": ""
+    }
+  ]
+}
