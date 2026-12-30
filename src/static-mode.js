@@ -186,35 +186,68 @@ function saveStaticAttempt(attempt) {
   return existing;
 }
 
-let quickPaperCache = null;
+let quickTestsCache = null;
 
-export async function loadQuickTestPaper(forceReload = false) {
-  if (!forceReload && quickPaperCache) return quickPaperCache;
-  const res = await fetch(`./quick-test.json?t=${Date.now()}`, { cache: 'no-store' });
+async function fetchSingleQuickTest(id, file) {
+  const safeFile = String(file || '').replace(/[^a-zA-Z0-9._-]/g, '');
+  if (!safeFile) throw new Error('Invalid quick test file name.');
+  const res = await fetch(`./${safeFile}?t=${Date.now()}`, { cache: 'no-store' });
   if (!res.ok) {
-    throw new Error(`Could not load ./quick-test.json (HTTP ${res.status}).`);
+    throw new Error(`Could not load ./${safeFile} (HTTP ${res.status}).`);
   }
   const raw = await res.json();
   const normalized = normalizeQuestionsPayload(raw);
   const topics = Array.from(
     new Set((raw.questions || []).map((q) => String(q?.topic || '').trim()).filter(Boolean))
   );
-  quickPaperCache = {
+  return {
     ...normalized,
-    durationMinutes: Number(raw.durationMinutes) || 10,
+    id: String(id || safeFile.replace(/\.json$/i, '')),
+    durationMinutes: Number(raw.durationMinutes) || normalized.questionCount || 10,
     testType: 'quick',
     topics,
-    examVersion: hashPaperVersion(normalized.questions, 'quick'),
+    examVersion: hashPaperVersion(normalized.questions, `quick-${id || 'default'}`),
   };
-  return quickPaperCache;
+}
+
+export async function loadQuickTests(forceReload = false) {
+  if (!forceReload && quickTestsCache) return quickTestsCache;
+  let manifest = null;
+  try {
+    const res = await fetch(`./quick-tests.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (res.ok) {
+      const parsed = await res.json();
+      if (Array.isArray(parsed) && parsed.length > 0) manifest = parsed;
+    }
+  } catch {
+    manifest = null;
+  }
+  if (!manifest) {
+    manifest = [{ id: 'human-reproduction', file: 'quick-test.json' }];
+  }
+  const results = await Promise.allSettled(
+    manifest.map((entry) => fetchSingleQuickTest(entry.id, entry.file))
+  );
+  quickTestsCache = results
+    .filter((r) => r.status === 'fulfilled')
+    .map((r) => r.value);
+  return quickTestsCache;
+}
+
+export async function loadQuickTestPaper(quickId = '', forceReload = false) {
+  const list = await loadQuickTests(forceReload);
+  if (!list.length) throw new Error('No quick tests available.');
+  if (!quickId) return list[0];
+  return list.find((qt) => qt.id === quickId) || list[0];
 }
 
 export async function getStaticExamResponse() {
   const paper = await loadStaticPaper(false);
-  let quickTest = null;
+  let quickTests = [];
   try {
-    const qp = await loadQuickTestPaper(false);
-    quickTest = {
+    const loaded = await loadQuickTests(false);
+    quickTests = loaded.map((qp) => ({
+      id: qp.id,
       title: qp.title,
       description: qp.description,
       durationMinutes: qp.durationMinutes,
@@ -225,9 +258,9 @@ export async function getStaticExamResponse() {
       topics: qp.topics,
       examVersion: qp.examVersion,
       questions: stripAnswersForLiveExam(qp.questions),
-    };
+    }));
   } catch {
-    quickTest = null;
+    quickTests = [];
   }
 
   const time = await getStaticTimePayload(paper.scheduledDate || '');
@@ -251,7 +284,8 @@ export async function getStaticExamResponse() {
     updatedAt: paper.updatedAt,
     time,
     existingAttempt,
-    quickTest,
+    quickTests,
+    quickTest: quickTests[0] || null,
     isAdmin: false,
     persistenceAvailable: true,
     staticMode: true,
@@ -269,13 +303,14 @@ export async function getStaticExamResponse() {
 }
 
 export async function submitQuickTestAttempt(rawResponses = {}, options = {}) {
-  const paper = await loadQuickTestPaper(false);
+  const paper = await loadQuickTestPaper(options?.quickId || '', false);
   const time = await getStaticTimePayload('');
   const graded = gradeAttempt(paper.questions, rawResponses);
   const datePart = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date(time.epochMs));
   const autoSubmitted = Boolean(options?.autoSubmitted);
   const attempt = {
-    id: `quick_${Date.now()}`,
+    id: `quick_${paper.id}_${Date.now()}`,
+    quickId: paper.id,
     testType: 'quick',
     examVersion: paper.examVersion,
     examTitle: paper.title,

@@ -58,8 +58,10 @@ const state = {
   attemptStatusFilter: 'all',
   selectedReportId: 'latest', // 'latest' | attempt.id
 
-  // Quick practice test state (always available, any time)
+  // Quick practice tests state (always available, any time)
+  quickTests: [],
   quickTest: null,
+  activeQuickId: null,
   activeSessionKind: null, // 'sunday' | 'quick' | null
   quickEndEpochMs: 0,
   savedMistakeFilter: 'all', // 'all' | 'sunday' | 'quick'
@@ -296,6 +298,7 @@ function teardownProctoring() {
   }
   state.examSessionActive = false;
   state.activeSessionKind = null;
+  state.activeQuickId = null;
   state.quickEndEpochMs = 0;
   state.cameraVerified = false;
   document.body.classList.remove('exam-locked');
@@ -326,7 +329,12 @@ async function fetchExamPortalData() {
     }
 
     state.exam = data;
-    state.quickTest = data.quickTest || null;
+    state.quickTests = Array.isArray(data.quickTests)
+      ? data.quickTests
+      : data.quickTest
+        ? [data.quickTest]
+        : [];
+    state.quickTest = state.quickTests[0] || null;
     state.isAdmin = STATIC_MODE ? false : Boolean(data.isAdmin);
     if (!state.isAdmin && state.activeModal === 'admin') {
       state.activeModal = null;
@@ -400,6 +408,7 @@ async function submitCurrentAttempt({ submissionType = 'manual', autoSubmitted =
 
   // Always stop camera + unlock fullscreen on submission / violation
   const isQuickSession = state.activeSessionKind === 'quick';
+  const capturedQuickId = state.activeQuickId || state.quickTest?.id || '';
   const capturedCameraVerified = state.cameraVerified;
   const capturedFullscreenUsed = state.fullscreenUsed;
   const capturedLog = [...state.proctoringLog];
@@ -408,6 +417,7 @@ async function submitCurrentAttempt({ submissionType = 'manual', autoSubmitted =
   try {
     if (isQuickSession) {
       const data = await submitQuickTestAttempt(state.responses, {
+        quickId: capturedQuickId,
         autoSubmitted: submissionType === 'time_up' || autoSubmitted,
       });
       state.activeAttempt = data.attempt;
@@ -660,15 +670,28 @@ async function handleLaunchProctoredExam() {
   proctorMonitor.start();
 }
 
-function handleStartQuickTest() {
-  if (!state.quickTest?.questions?.length) {
+function getActiveQuickTest() {
+  if (state.activeQuickId) {
+    const match = state.quickTests.find((qt) => qt.id === state.activeQuickId);
+    if (match) return match;
+  }
+  return state.quickTest || state.quickTests[0] || null;
+}
+
+function handleStartQuickTest(quickId = '') {
+  const qt = quickId
+    ? state.quickTests.find((item) => item.id === quickId) || state.quickTests[0]
+    : state.quickTests[0] || state.quickTest;
+  if (!qt?.questions?.length) {
     showToast('Quick test is unavailable right now.');
     return;
   }
   state.activeModal = null;
   state.examSessionActive = true;
   state.activeSessionKind = 'quick';
-  state.quickEndEpochMs = nowAuthoritativeMs() + (state.quickTest.durationMinutes || 10) * 60_000;
+  state.activeQuickId = qt.id || null;
+  state.quickTest = qt;
+  state.quickEndEpochMs = nowAuthoritativeMs() + (qt.durationMinutes || qt.questionCount || 10) * 60_000;
   state.activeIndex = 0;
   state.subjectFilter = 'All';
   state.responses = {};
@@ -684,6 +707,7 @@ function handleStartQuickTest() {
 function handleExitQuickTest() {
   state.examSessionActive = false;
   state.activeSessionKind = null;
+  state.activeQuickId = null;
   state.quickEndEpochMs = 0;
   state.responses = {};
   state.markedForReview.clear();
@@ -703,14 +727,14 @@ function cancelPreflightModal() {
 
 function getActiveSessionQuestions() {
   if (state.activeSessionKind === 'quick') {
-    return state.quickTest?.questions || [];
+    return getActiveQuickTest()?.questions || [];
   }
   return state.exam?.questions || [];
 }
 
 function getActiveSessionSubjects() {
   if (state.activeSessionKind === 'quick') {
-    return state.quickTest?.subjects || [];
+    return getActiveQuickTest()?.subjects || [];
   }
   return state.exam?.subjects || [];
 }
@@ -993,20 +1017,21 @@ function renderHomeView() {
   }
 
   const quickAttempts = state.pastAttempts.filter((a) => a.testType === 'quick');
-  const latestQuick = quickAttempts[0] || null;
+  const latestByQuickId = new Map();
+  for (const qa of quickAttempts) {
+    const key = qa.quickId || qa.examVersion || qa.examTitle;
+    if (!latestByQuickId.has(key)) latestByQuickId.set(key, qa);
+  }
   const allItems = [
-    ...(state.quickTest
-      ? [
-          {
-            kind: 'quick',
-            title: state.quickTest.title,
-            meta: `${state.quickTest.questionCount} Qs • ${state.quickTest.maxMarks} Marks • ${state.quickTest.durationMinutes} Mins`,
-            sub: `Anytime practice • ${(state.quickTest.topics || []).slice(0, 4).join(', ')}`,
-            status: 'quick',
-            attempt: latestQuick,
-          },
-        ]
-      : []),
+    ...state.quickTests.map((qt) => ({
+      kind: 'quick',
+      quickId: qt.id,
+      title: qt.title,
+      meta: `${qt.questionCount} Qs • ${qt.maxMarks} Marks • ${qt.durationMinutes} Mins`,
+      sub: `Anytime practice • ${(qt.topics || []).slice(0, 4).join(', ')}`,
+      status: 'quick',
+      attempt: latestByQuickId.get(qt.id) || latestByQuickId.get(qt.examVersion) || latestByQuickId.get(qt.title) || null,
+    })),
     {
       kind: 'current',
       title: state.exam.title,
@@ -1137,21 +1162,44 @@ function renderHomeView() {
       </div>
 
       ${
-        state.quickTest
-          ? `<section class="card list-card" style="background:linear-gradient(135deg,#ecfdf5 0%,#f7f8fc 100%);border-color:#a7e4dc;">
-               <div class="list-card-top">
-                 <div class="list-card-lead">
-                   <div class="list-icon-box teal">${ICONS.flame}</div>
-                   <div style="min-width:0;">
-                     <h2 class="list-card-title">${esc(state.quickTest.title)}</h2>
-                     <p class="list-card-sub">${state.quickTest.questionCount} Qs • ${state.quickTest.maxMarks} Marks • ${state.quickTest.durationMinutes} Mins • New Topics (Not in Sunday Mock)</p>
-                   </div>
-                 </div>
-                 <span class="status-badge completed">Take Anytime</span>
+        state.quickTests.length > 0
+          ? `<section aria-label="Quick Practice Tests" style="display:flex;flex-direction:column;gap:10px;">
+               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                 <h2 style="margin:0;font-size:16px;font-weight:800;">Quick Practice Tests (${state.quickTests.length})</h2>
+                 <span style="font-size:12px;color:var(--ink-muted);font-weight:600;">Take anytime • Relaxed mode • Wrong answers saved</span>
                </div>
-               <div class="list-card-footer">
-                 <span style="font-size:12px;color:var(--ink-secondary);">Wrong answers are automatically added to your <strong>Saved</strong> mistake bank.</span>
-                 <button type="button" class="btn btn-teal btn-sm" data-start-quick>Start Quick Test ${ICONS.arrowRight}</button>
+               <div class="list-grid two-col">
+                 ${state.quickTests
+                   .map((qt) => {
+                     const latest =
+                       latestByQuickId.get(qt.id) ||
+                       latestByQuickId.get(qt.examVersion) ||
+                       latestByQuickId.get(qt.title) ||
+                       null;
+                     const pct = latest?.maxScore > 0 ? Math.max(0, Math.round((latest.score / latest.maxScore) * 100)) : 0;
+                     return `
+                       <article class="card list-card" style="background:linear-gradient(135deg,#ecfdf5 0%,#f7f8fc 100%);border-color:#a7e4dc;">
+                         <div class="list-card-top">
+                           <div class="list-card-lead">
+                             <div class="list-icon-box teal">${ICONS.flame}</div>
+                             <div style="min-width:0;">
+                               <h3 class="list-card-title">${esc(qt.title)}</h3>
+                               <p class="list-card-sub">${qt.questionCount} Qs • ${qt.maxMarks} Marks • ${qt.durationMinutes} Mins</p>
+                             </div>
+                           </div>
+                           <span class="status-badge completed">${latest ? `Last • ${pct}%` : 'Take Anytime'}</span>
+                         </div>
+                         <div class="list-card-footer">
+                           <span style="font-size:12px;color:var(--ink-secondary);">${esc((qt.subjects || []).join(', '))}${qt.topics?.length ? ` • ${esc(qt.topics.slice(0, 2).join(', '))}` : ''}</span>
+                           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                             ${latest ? `<button type="button" class="text-link-btn" data-open-report="${esc(latest.id)}">Report</button>` : ''}
+                             <button type="button" class="btn btn-teal btn-sm" data-start-quick="${esc(qt.id)}">${latest ? 'Retake' : 'Start Quick Test'} ${ICONS.arrowRight}</button>
+                           </div>
+                         </div>
+                       </article>
+                     `;
+                   })
+                   .join('')}
                </div>
              </section>`
           : ''
@@ -1209,7 +1257,7 @@ function renderHomeView() {
                           item.status === 'quick'
                             ? `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
                                  ${item.attempt ? `<button type="button" class="text-link-btn" data-open-report="${esc(item.attempt.id)}">Report</button>` : ''}
-                                 <button type="button" class="btn btn-primary btn-sm" data-start-quick>${item.attempt ? 'Retake' : 'Start Quick Test'} ${ICONS.arrowRight}</button>
+                                 <button type="button" class="btn btn-primary btn-sm" data-start-quick="${esc(item.quickId || '')}">${item.attempt ? 'Retake' : 'Start Quick Test'} ${ICONS.arrowRight}</button>
                                </div>`
                             : item.attempt
                               ? `<button type="button" class="text-link-btn" data-open-report="${esc(item.attempt.id)}">Full Report</button>`
@@ -2263,7 +2311,7 @@ function bindEvents() {
 
   // Quick practice test launch/exit & saved mistake filters
   document.querySelectorAll('[data-start-quick]').forEach((btn) => {
-    btn.addEventListener('click', handleStartQuickTest);
+    btn.addEventListener('click', () => handleStartQuickTest(btn.dataset.startQuick || ''));
   });
   document.getElementById('btn-exit-quick')?.addEventListener('click', handleExitQuickTest);
   document.querySelectorAll('[data-saved-filter]').forEach((btn) => {

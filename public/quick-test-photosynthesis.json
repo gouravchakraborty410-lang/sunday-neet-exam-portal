@@ -1,0 +1,368 @@
+{
+  "title": "Quick Test — Photosynthesis in Higher Plants",
+  "description": "24-question anytime practice drill (96 marks, 24 mins) on Photosynthesis in Higher Plants · +4 correct, −1 wrong, 0 skipped.",
+  "durationMinutes": 24,
+  "testType": "quick",
+  "questions": [
+    {
+      "id": "ps-1",
+      "subject": "Botany",
+      "topic": "Historical Discoveries",
+      "difficulty": "easy",
+      "question": "In Joseph Priestley's 1770 bell jar experiment, what happened when a mint plant was placed inside the jar alongside a burning candle and a mouse?",
+      "options": {
+        "A": "The candle extinguished immediately, but the mouse survived.",
+        "B": "The mouse stayed alive and the candle continued to burn.",
+        "C": "Both the candle and the mouse died due to excess carbon dioxide.",
+        "D": "The mint plant wilted because the candle consumed all the water vapor."
+      },
+      "answer": "B",
+      "explanation": "Priestley hypothesized that plants restore to the air whatever breathing animals and burning candles remove, allowing both the mouse to stay alive and the candle to continue burning."
+    },
+    {
+      "id": "ps-2",
+      "subject": "Botany",
+      "topic": "Historical Discoveries",
+      "difficulty": "easy",
+      "question": "What did Jan Ingenhousz demonstrate using an aquatic plant (Hydrilla) in bright sunlight versus in the dark?",
+      "options": {
+        "A": "Glucose is stored in the form of starch inside chloroplasts.",
+        "B": "Only the green parts of plants release oxygen in the presence of sunlight.",
+        "C": "Carbon dioxide is absorbed by aqueous KOH.",
+        "D": "Blue and red wavelengths are the most effective for photosynthesis."
+      },
+      "answer": "B",
+      "explanation": "Ingenhousz observed small bubbles forming around the green parts of the aquatic plant in bright sunlight—but not in the dark—and identified them as oxygen, proving sunlight and green parts are essential for oxygen release."
+    },
+    {
+      "id": "ps-3",
+      "subject": "Botany",
+      "topic": "Historical Discoveries",
+      "difficulty": "medium",
+      "question": "In T.W. Engelmann's prism experiment with the green alga Cladophora, why did aerobic bacteria accumulate predominantly in the blue and red regions of the spectrum?",
+      "options": {
+        "A": "Aerobic bacteria are attracted to heat produced by red and blue light.",
+        "B": "Cladophora pigments reflect blue and red light toward the bacteria.",
+        "C": "Maximum photosynthesis and oxygen evolution occurred in the blue and red regions.",
+        "D": "Aerobic bacteria can only survive in acidic regions created by blue light."
+      },
+      "answer": "C",
+      "explanation": "Aerobic bacteria were used to detect sites of O2 evolution. Because chlorophyll a and b absorb maximally in the blue and red regions, photosynthesis and O2 release were highest there, yielding the first action spectrum of photosynthesis."
+    },
+    {
+      "id": "ps-4",
+      "subject": "Botany",
+      "topic": "Historical Discoveries",
+      "difficulty": "medium",
+      "question": "How did Cornelius van Niel infer that the oxygen evolved by green plants during photosynthesis comes from H2O and not from CO2?",
+      "options": {
+        "A": "By using radioactive 14C to trace carbon assimilation in Chlorella.",
+        "B": "By observing that purple and green sulfur bacteria use H2S as a hydrogen donor and release sulfur or sulfate instead of O2.",
+        "C": "By showing that leaves kept in KOH-containing tubes cannot form starch.",
+        "D": "By separating leaf pigments using paper chromatography."
+      },
+      "answer": "B",
+      "explanation": "Van Niel showed that photosynthesis is a light-dependent redox reaction where a hydrogen donor reduces CO2. Because sulfur bacteria use H2S and release sulfur/sulfate instead of O2, he inferred that green plants split H2O to evolve O2."
+    },
+    {
+      "id": "ps-5",
+      "subject": "Botany",
+      "topic": "Historical Discoveries",
+      "difficulty": "easy",
+      "question": "Which scientist provided evidence around 1854 that glucose is produced when plants grow and is usually stored as starch inside special bodies called chloroplasts?",
+      "options": {
+        "A": "Julius von Sachs",
+        "B": "Melvin Calvin",
+        "C": "F.F. Blackman",
+        "D": "Peter Mitchell"
+      },
+      "answer": "A",
+      "explanation": "Julius von Sachs showed that green parts of plants make glucose during growth, store it as starch, and house chlorophyll in special cellular bodies later named chloroplasts."
+    },
+    {
+      "id": "ps-6",
+      "subject": "Botany",
+      "topic": "Site of Photosynthesis",
+      "difficulty": "easy",
+      "question": "In Moll's half-leaf experiment, why did the portion of the leaf enclosed inside the test tube containing KOH-soaked cotton test negative for starch?",
+      "options": {
+        "A": "KOH blocked sunlight from reaching the leaf.",
+        "B": "KOH absorbed all the CO2 inside the tube, preventing photosynthesis.",
+        "C": "KOH destroyed the chlorophyll molecules in that half of the leaf.",
+        "D": "KOH prevented oxygen from entering the stomata."
+      },
+      "answer": "B",
+      "explanation": "Aqueous KOH absorbs CO2. Without CO2, the enclosed half of the leaf could not carry out photosynthesis to synthesize starch, proving CO2 is essential."
+    },
+    {
+      "id": "ps-7",
+      "subject": "Botany",
+      "topic": "Site of Photosynthesis",
+      "difficulty": "medium",
+      "question": "Within a chloroplast, how is the division of labour organized between the membranous system and the stroma?",
+      "options": {
+        "A": "The membranous system fixes CO2 into sugar, while the stroma splits water.",
+        "B": "The membranous system traps light energy to synthesize ATP and NADPH, while the stroma carries out enzymatic carbon reactions.",
+        "C": "Both light and dark reactions occur exclusively in the granal thylakoids.",
+        "D": "The stroma produces O2, while the stroma lamellae synthesize starch."
+      },
+      "answer": "B",
+      "explanation": "The membranous system (grana and stroma lamellae) performs light reactions (light capture, water splitting, ATP and NADPH synthesis), whereas the stroma houses enzymes for sugar synthesis (dark/carbon reactions)."
+    },
+    {
+      "id": "ps-8",
+      "subject": "Botany",
+      "topic": "Photosynthetic Pigments",
+      "difficulty": "easy",
+      "question": "Which technique is used to separate leaf pigments of a green plant, and which pigment appears bright or blue-green on the chromatogram?",
+      "options": {
+        "A": "Centrifugation; Chlorophyll b",
+        "B": "Paper chromatography; Chlorophyll a",
+        "C": "Spectrophotometry; Xanthophyll",
+        "D": "Gel electrophoresis; Carotenoids"
+      },
+      "answer": "B",
+      "explanation": "Leaf pigments are separated by paper chromatography, revealing four pigments: chlorophyll a (bright or blue-green), chlorophyll b (yellow-green), xanthophylls (yellow), and carotenoids (yellow to yellow-orange)."
+    },
+    {
+      "id": "ps-9",
+      "subject": "Botany",
+      "topic": "Photosynthetic Pigments",
+      "difficulty": "medium",
+      "question": "What are the two primary roles of accessory pigments (chlorophyll b, xanthophylls, and carotenoids) in photosynthesis?",
+      "options": {
+        "A": "They directly split water molecules and synthesize ATP.",
+        "B": "They fix CO2 in bundle sheath cells and prevent stomatal closure.",
+        "C": "They absorb a wider range of wavelengths to transfer energy to chlorophyll a and protect chlorophyll a from photo-oxidation.",
+        "D": "They replace chlorophyll a as the reaction centre under high light intensity."
+      },
+      "answer": "C",
+      "explanation": "Accessory pigments broaden the spectrum of light usable for photosynthesis by funneling absorbed energy to the reaction centre (chlorophyll a) and protect chlorophyll a from photo-oxidation."
+    },
+    {
+      "id": "ps-10",
+      "subject": "Botany",
+      "topic": "Photosynthetic Pigments",
+      "difficulty": "easy",
+      "question": "What wavelength range corresponds to Photosynthetically Active Radiation (PAR) in higher plants?",
+      "options": {
+        "A": "100 to 400 nm",
+        "B": "400 to 700 nm",
+        "C": "700 to 1000 nm",
+        "D": "280 to 520 nm"
+      },
+      "answer": "B",
+      "explanation": "Photosynthetically Active Radiation (PAR) spans the visible light spectrum from 400 nm to 700 nm."
+    },
+    {
+      "id": "ps-11",
+      "subject": "Botany",
+      "topic": "Light Reaction",
+      "difficulty": "easy",
+      "question": "Why are Photosystem I (PS I) and Photosystem II (PS II) named 'I' and 'II'?",
+      "options": {
+        "A": "PS I functions before PS II during non-cyclic electron transport.",
+        "B": "They are named in the sequence of their discovery, not the sequence in which they function.",
+        "C": "PS I has two reaction centres, whereas PS II has one.",
+        "D": "PS I is found only in C3 plants, while PS II is found in C4 plants."
+      },
+      "answer": "B",
+      "explanation": "PS I and PS II are named in the order of their discovery (PS I was discovered first), even though PS II functions first in the Z-scheme of non-cyclic electron transport."
+    },
+    {
+      "id": "ps-12",
+      "subject": "Botany",
+      "topic": "Light Reaction",
+      "difficulty": "easy",
+      "question": "What are the absorption peaks of the reaction centre chlorophyll a molecules in PS II and PS I, respectively?",
+      "options": {
+        "A": "700 nm in PS II and 680 nm in PS I",
+        "B": "680 nm in PS II and 700 nm in PS I",
+        "C": "430 nm in PS II and 660 nm in PS I",
+        "D": "550 nm in PS II and 680 nm in PS I"
+      },
+      "answer": "B",
+      "explanation": "In PS II, the reaction centre chlorophyll a absorbs maximally at 680 nm (P680), while in PS I it has an absorption peak at 700 nm (P700)."
+    },
+    {
+      "id": "ps-13",
+      "subject": "Botany",
+      "topic": "Light Reaction",
+      "difficulty": "medium",
+      "question": "Which of the following correctly describes the distribution of photosystems and enzymes in chloroplast membranes?",
+      "options": {
+        "A": "Stroma lamellae contain both PS I and PS II, but lack ATP synthase.",
+        "B": "Granal thylakoids contain only PS II, while stroma lamellae contain only PS I.",
+        "C": "Granal thylakoids have both PS I and PS II, whereas stroma lamellae lack PS II and NADP reductase.",
+        "D": "Stroma lamellae perform non-cyclic photophosphorylation exclusively."
+      },
+      "answer": "C",
+      "explanation": "Granal thylakoids possess both PS II and PS I (enabling non-cyclic photophosphorylation), whereas stroma lamellae lack PS II as well as the NADP reductase enzyme, so they only perform cyclic photophosphorylation via PS I."
+    },
+    {
+      "id": "ps-14",
+      "subject": "Botany",
+      "topic": "Light Reaction",
+      "difficulty": "hard",
+      "question": "In the Z-scheme of non-cyclic electron transport, what is the correct sequence of electron flow from PS II to NADP+?",
+      "options": {
+        "A": "PS II -> Plastocyanin -> Cytochrome b6f -> Plastoquinone -> PS I -> Ferredoxin -> NADP+",
+        "B": "PS II -> Pheophytin -> Plastoquinone -> Cytochrome b6f -> Plastocyanin -> PS I -> FeS -> Ferredoxin -> NADP+ reductase -> NADP+",
+        "C": "PS I -> Ferredoxin -> Plastoquinone -> Cytochrome b6f -> Plastocyanin -> PS II -> NADP+",
+        "D": "PS II -> Ferredoxin -> Plastoquinone -> Plastocyanin -> Cytochrome b6f -> PS I -> NADP+"
+      },
+      "answer": "B",
+      "explanation": "Excited electrons from PS II (P680) pass to pheophytin, then downhill via plastoquinone (PQ), cytochrome b6f complex, and plastocyanin (PC) to PS I (P700), and after re-excitation pass via FeS and ferredoxin (Fd) to NADP+ reductase to form NADPH."
+    },
+    {
+      "id": "ps-15",
+      "subject": "Botany",
+      "topic": "Light Reaction",
+      "difficulty": "medium",
+      "question": "Where does the splitting of water (photolysis) occur, and which photosystem is directly associated with it?",
+      "options": {
+        "A": "On the outer (stromal) side of the thylakoid membrane, associated with PS I.",
+        "B": "On the inner (lumen) side of the thylakoid membrane, associated with PS II.",
+        "C": "Free in the chloroplast stroma, associated with RuBisCO.",
+        "D": "In the intermembrane space of the chloroplast envelope, associated with ATP synthase."
+      },
+      "answer": "B",
+      "explanation": "Water splitting is associated with PS II and takes place on the inner side of the thylakoid membrane, releasing protons (H+) into the lumen, O2 as a byproduct, and electrons to replace those lost by PS II."
+    },
+    {
+      "id": "ps-16",
+      "subject": "Botany",
+      "topic": "Light Reaction",
+      "difficulty": "medium",
+      "question": "What happens when a plant is illuminated exclusively with light of wavelength greater than 680 nm (up to 700 nm)?",
+      "options": {
+        "A": "Both PS I and PS II remain active, increasing oxygen evolution.",
+        "B": "Only PS II remains active, producing NADPH without ATP.",
+        "C": "Only PS I is active, resulting in cyclic photophosphorylation that produces ATP but no NADPH or O2.",
+        "D": "Neither photosystem is active, stopping all ATP synthesis."
+      },
+      "answer": "C",
+      "explanation": "PS II (P680) does not function at wavelengths above 680 nm, whereas PS I (P700) remains active up to 700 nm. Consequently, only cyclic photophosphorylation occurs, generating ATP without NADPH or O2."
+    },
+    {
+      "id": "ps-17",
+      "subject": "Botany",
+      "topic": "Chemiosmotic Hypothesis",
+      "difficulty": "medium",
+      "question": "During chemiosmosis in chloroplasts, where do protons (H+) accumulate to establish the proton gradient, and how does this compare to mitochondria?",
+      "options": {
+        "A": "In the stroma of chloroplasts; in the matrix of mitochondria.",
+        "B": "In the thylakoid lumen of chloroplasts; in the intermembrane space of mitochondria.",
+        "C": "In the intermembrane space of chloroplasts; in the matrix of mitochondria.",
+        "D": "In the thylakoid lumen of chloroplasts; in the cristae lumen only."
+      },
+      "answer": "B",
+      "explanation": "In chloroplasts, protons accumulate inside the thylakoid lumen (lowering lumen pH), whereas in mitochondria during respiration, protons accumulate in the intermembrane space."
+    },
+    {
+      "id": "ps-18",
+      "subject": "Botany",
+      "topic": "Chemiosmotic Hypothesis",
+      "difficulty": "medium",
+      "question": "Which combination of four components is essential for chemiosmotic ATP synthesis?",
+      "options": {
+        "A": "A membrane, an electron gradient, RuBisCO, and NADP+ reductase",
+        "B": "A membrane, a proton pump, a proton gradient, and ATP synthase",
+        "C": "Light, chlorophyll b, PEPcase, and a proton gradient",
+        "D": "Stroma lamellae, O2, an electron gradient, and CF1"
+      },
+      "answer": "B",
+      "explanation": "Chemiosmosis requires an intact membrane, a proton pump, a proton gradient, and ATP synthase."
+    },
+    {
+      "id": "ps-19",
+      "subject": "Botany",
+      "topic": "Chemiosmotic Hypothesis",
+      "difficulty": "medium",
+      "question": "What are the roles of the CF0 and CF1 parts of the chloroplast ATP synthase complex?",
+      "options": {
+        "A": "CF0 synthesizes ATP in the lumen, while CF1 pumps electrons into the stroma.",
+        "B": "CF0 forms a transmembrane channel for facilitated diffusion of protons, while CF1 protrudes into the stroma and undergoes conformational change to synthesize ATP.",
+        "C": "CF0 splits water molecules, while CF1 reduces NADP+ to NADPH.",
+        "D": "Both CF0 and CF1 are located entirely within the thylakoid lumen."
+      },
+      "answer": "B",
+      "explanation": "CF0 is embedded in the thylakoid membrane and acts as a transmembrane channel for facilitated proton diffusion back to the stroma; the resulting energy causes a conformational change in the stroma-facing CF1 particle to synthesize ATP."
+    },
+    {
+      "id": "ps-20",
+      "subject": "Botany",
+      "topic": "Chemiosmotic Hypothesis",
+      "difficulty": "hard",
+      "question": "Which three processes collectively build the proton gradient across the thylakoid membrane during the light reaction?",
+      "options": {
+        "A": "CO2 fixation by RuBisCO, starch breakdown, and water uptake",
+        "B": "Water splitting in the lumen, proton translocation by hydrogen carriers across the membrane, and consumption of stromal protons by NADP+ reductase",
+        "C": "Cyclic electron flow through PS II, photorespiration, and sucrose export",
+        "D": "Facilitated diffusion through CF0, decarboxylation of malate, and PEP regeneration"
+      },
+      "answer": "B",
+      "explanation": "Lumenal H+ increases due to water splitting on the inner membrane side and proton pumping by plastoquinone/hydrogen carriers, while stromal H+ decreases as NADP+ reductase uses stromal protons to form NADPH + H+."
+    },
+    {
+      "id": "ps-21",
+      "subject": "Botany",
+      "topic": "Calvin Cycle",
+      "difficulty": "easy",
+      "question": "In which photosynthetic plants does the Calvin (C3) cycle operate?",
+      "options": {
+        "A": "Only in C3 plants",
+        "B": "Only in C4 plants",
+        "C": "In all photosynthetic plants (both C3 and C4)",
+        "D": "Only in aquatic algae like Chlorella"
+      },
+      "answer": "C",
+      "explanation": "The Calvin pathway is universal to all photosynthetic plants—occurring in the mesophyll cells of C3 plants and in the bundle sheath cells of C4 plants."
+    },
+    {
+      "id": "ps-22",
+      "subject": "Botany",
+      "topic": "Calvin Cycle",
+      "difficulty": "easy",
+      "question": "What is the primary CO2 acceptor and the first stable product in the Calvin cycle?",
+      "options": {
+        "A": "Primary acceptor: PEP (3C); First stable product: OAA (4C)",
+        "B": "Primary acceptor: RuBP (5C); First stable product: 3-PGA (3C)",
+        "C": "Primary acceptor: 3-PGA (3C); First stable product: RuBP (5C)",
+        "D": "Primary acceptor: Glucose (6C); First stable product: Triose phosphate (3C)"
+      },
+      "answer": "B",
+      "explanation": "In the carboxylation step of the Calvin cycle, CO2 combines with the 5-carbon sugar RuBP (catalyzed by RuBisCO) to form two molecules of the 3-carbon acid 3-phosphoglyceric acid (3-PGA)."
+    },
+    {
+      "id": "ps-23",
+      "subject": "Botany",
+      "topic": "Calvin Cycle",
+      "difficulty": "medium",
+      "question": "How many ATP and NADPH molecules are required in the Calvin cycle to fix 1 molecule of CO2, and how many for 1 molecule of glucose?",
+      "options": {
+        "A": "2 ATP and 2 NADPH per CO2; 12 ATP and 12 NADPH per glucose",
+        "B": "3 ATP and 2 NADPH per CO2; 18 ATP and 12 NADPH per glucose",
+        "C": "5 ATP and 2 NADPH per CO2; 30 ATP and 12 NADPH per glucose",
+        "D": "1 ATP and 2 NADPH per CO2; 6 ATP and 12 NADPH per glucose"
+      },
+      "answer": "B",
+      "explanation": "Each turn fixing 1 CO2 uses 2 ATP + 2 NADPH in reduction and 1 ATP in RuBP regeneration (3 ATP + 2 NADPH total). Forming 1 glucose requires 6 turns (6 CO2), consuming 18 ATP and 12 NADPH."
+    },
+    {
+      "id": "ps-24",
+      "subject": "Botany",
+      "topic": "Calvin Cycle",
+      "difficulty": "medium",
+      "question": "Why are the Calvin cycle reactions often called 'dark reactions' even though they stop shortly after light is turned off?",
+      "options": {
+        "A": "They are inhibited by photons and can only proceed at night.",
+        "B": "They do not require light directly, but depend continuously on the ATP and NADPH produced during the light reactions.",
+        "C": "They occur in the roots where sunlight cannot penetrate.",
+        "D": "RuBisCO is active only in complete darkness."
+      },
+      "answer": "B",
+      "explanation": "Dark (biosynthetic) reactions are not directly light-driven, but they rely on the ATP and NADPH generated by the light reactions; once those supplies are depleted after light stops, carbon fixation halts."
+    }
+  ]
+}
