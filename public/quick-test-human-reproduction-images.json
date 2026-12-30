@@ -1,0 +1,263 @@
+{
+  "title": "Quick Test — Human Reproduction (15 Image Qs)",
+  "description": "15-question diagram-based anytime practice drill (60 marks, 15 mins) on Human Reproduction · +4 correct, −1 wrong, 0 skipped.",
+  "durationMinutes": 15,
+  "testType": "quick",
+  "questions": [
+    {
+      "id": "hrimg-1",
+      "subject": "Zoology",
+      "topic": "Menstrual Cycle",
+      "difficulty": "medium",
+      "question": "The graph shows pituitary and ovarian hormone levels across a 28-day human menstrual cycle. Which option correctly identifies curves A, B, C, and D?",
+      "image": "./images/human-reproduction/q01.png",
+      "imageAlt": "Hormonal Regulation of the Menstrual Cycle",
+      "options": [
+        "A = LH, B = FSH, C = Estrogen, D = Progesterone",
+        "A = FSH, B = LH, C = Progesterone, D = Estrogen",
+        "A = LH, B = FSH, C = Progesterone, D = Estrogen",
+        "A = Estrogen, B = Progesterone, C = LH, D = FSH"
+      ],
+      "answer": "A",
+      "explanation": "At mid-cycle (Day 14), the taller sharp pituitary surge is LH (A) which triggers ovulation, and the smaller peak is FSH (B). In the ovary, estrogen (C) peaks just before ovulation with a secondary luteal rise, while progesterone (D) remains low in the follicular phase and surges during the luteal phase due to the corpus luteum."
+    },
+    {
+      "id": "hrimg-2",
+      "subject": "Zoology",
+      "topic": "Gametogenesis",
+      "difficulty": "easy",
+      "question": "Study the schematic diagram of a human spermatozoon. Which option correctly pairs the labelled structures with their respective roles?",
+      "image": "./images/human-reproduction/q02.png",
+      "imageAlt": "Structure of a Human Spermatozoon",
+      "options": [
+        "A: Nucleus (haploid genetic material) | C: Centriole (triggers cleavage)",
+        "A: Acrosome (hydrolytic enzymes) | C: Mitochondria (energy source for motility)",
+        "B: Acrosome (dissolves corona radiata) | C: Golgi body (packages enzymes)",
+        "B: Mitochondria (ATP production) | D: Neck (connects head to middle piece)"
+      ],
+      "answer": "B",
+      "explanation": "The anterior cap-like acrosome (A) is filled with hydrolytic enzymes that help fertilise the ovum. The nucleus (B) carries haploid chromosomal material. The middle piece contains spirally arranged mitochondria (C) supplying energy for movement of the tail (D)."
+    },
+    {
+      "id": "hrimg-3",
+      "subject": "Zoology",
+      "topic": "Gametogenesis",
+      "difficulty": "medium",
+      "question": "In the schematic representation of spermatogenesis, identify cells A, B, and C (with chromosome count) and the transformation process labelled D.",
+      "image": "./images/human-reproduction/q03.png",
+      "imageAlt": "Schematic Representation of Spermatogenesis",
+      "options": [
+        "A = Primary spermatocyte (46), B = Secondary spermatocytes (23), C = Spermatids (23), D = Spermiation",
+        "A = Secondary spermatocyte (46), B = Spermatids (23), C = Primary spermatocytes (23), D = Spermiogenesis",
+        "A = Primary spermatocyte (46), B = Secondary spermatocytes (23), C = Spermatids (23), D = Spermiogenesis",
+        "A = Primary spermatocyte (23), B = Secondary spermatocytes (23), C = Spermatids (23), D = Capacitation"
+      ],
+      "answer": "C",
+      "explanation": "Diploid spermatogonia differentiate into diploid primary spermatocytes (A, 46). Meiosis I produces two haploid secondary spermatocytes (B, 23). Meiosis II yields four haploid spermatids (C, 23), which transform into spermatozoa via spermiogenesis (D)—not spermiation, which is the release of sperm from seminiferous tubules."
+    },
+    {
+      "id": "hrimg-4",
+      "subject": "Zoology",
+      "topic": "Gametogenesis",
+      "difficulty": "hard",
+      "question": "In the schematic representation of human oogenesis across life stages, which option correctly identifies A, B, C, and D along with their chromosome numbers and arrest stage?",
+      "image": "./images/human-reproduction/q04.png",
+      "imageAlt": "Schematic Representation of Oogenesis",
+      "options": [
+        "A = Primary oocyte (46, Metaphase I), B = Secondary oocyte (23), C = First polar body (46), D = Second polar body (23)",
+        "A = Primary oocyte (23, Prophase I), B = Ovum (23), C = First polar body (23), D = Second polar body (23)",
+        "A = Secondary oocyte (46, Prophase I), B = Primary oocyte (23), C = First polar body (23), D = Ootid (23)",
+        "A = Primary oocyte (46, Prophase I), B = Secondary oocyte (23), C = First polar body (23), D = Second polar body (23)"
+      ],
+      "answer": "D",
+      "explanation": "During foetal life, oogonia divide and enter meiosis I, forming primary oocytes (A, 2n = 46) arrested at prophase I. At puberty, unequal meiosis I yields a large haploid secondary oocyte (B, 23) and tiny first polar body (C, 23). Unequal meiosis II at fertilisation produces the ovum and second polar body (D, 23)."
+    },
+    {
+      "id": "hrimg-5",
+      "subject": "Zoology",
+      "topic": "Male Reproductive System",
+      "difficulty": "medium",
+      "question": "The diagram shows a sectional view of a human seminiferous tubule and adjacent interstitial space. Which pair correctly identifies structures B and D along with their functions?",
+      "image": "./images/human-reproduction/q05.png",
+      "imageAlt": "Sectional View of a Seminiferous Tubule",
+      "options": [
+        "B: Sertoli cells (provide nutrition to germ cells) | D: Leydig cells (synthesise and secrete androgens)",
+        "B: Leydig cells (secrete androgens) | D: Sertoli cells (nourish germ cells)",
+        "B: Spermatogonia (undergo meiosis) | D: Immunologically competent cells (secrete LH)",
+        "B: Sertoli cells (secrete testosterone) | D: Interstitial cells (undergo spermiogenesis)"
+      ],
+      "answer": "A",
+      "explanation": "Inside the seminiferous tubule, spermatogonia (A) line the basement membrane, tall Sertoli cells (B) nourish developing germ cells, and spermatozoa (C) project into the lumen. Outside the tubule, interstitial or Leydig cells (D) synthesise and secrete testicular hormones (androgens)."
+    },
+    {
+      "id": "hrimg-6",
+      "subject": "Zoology",
+      "topic": "Menstrual Cycle",
+      "difficulty": "medium",
+      "question": "The graph illustrates cyclical changes in human uterine endometrial thickness over 28 days. Which option accurately matches phases P, Q, and S with their primary driving hormonal events?",
+      "image": "./images/human-reproduction/q06.png",
+      "imageAlt": "Uterine Endometrium Across the Menstrual Cycle",
+      "options": [
+        "P = Menstrual phase (LH surge), Q = Luteal phase (progesterone peak), S = Follicular phase (FSH fall)",
+        "P = Menstrual phase (drop in progesterone after corpus luteum degenerates), Q = Follicular phase (rising estrogen), S = Luteal/secretory phase (high progesterone)",
+        "P = Proliferative phase (corpus luteum forms), Q = Secretory phase (estrogen drops), S = Menstrual phase (progesterone peaks)",
+        "P = Menstrual phase (rising estrogen), Q = Follicular phase (high progesterone), S = Luteal phase (absence of corpus luteum)"
+      ],
+      "answer": "B",
+      "explanation": "Without fertilisation, the corpus luteum degenerates, dropping progesterone and causing endometrial breakdown in the menstrual phase (P, Days 1–5). Growing ovarian follicles secrete estrogen to regenerate the lining in the follicular/proliferative phase (Q). After ovulation (R), high progesterone from the corpus luteum maintains the thick secretory endometrium (S)."
+    },
+    {
+      "id": "hrimg-7",
+      "subject": "Zoology",
+      "topic": "Menstrual Cycle",
+      "difficulty": "easy",
+      "question": "Observe the sequence of ovarian events during a menstrual cycle. Identify fluid-filled cavity B, mid-cycle event C, and yellow endocrine body D (along with the major hormone D secretes).",
+      "image": "./images/human-reproduction/q07.png",
+      "imageAlt": "Ovarian Events During the Menstrual Cycle",
+      "options": [
+        "B: Blastocoel | C: Implantation | D: Graafian follicle (secretes FSH)",
+        "B: Perivitelline space | C: Spermiation | D: Corpus albicans (secretes estrogen)",
+        "B: Antrum | C: Ovulation | D: Corpus luteum (secretes large amounts of progesterone)",
+        "B: Antrum | C: Menstruation | D: Secondary follicle (secretes LH)"
+      ],
+      "answer": "C",
+      "explanation": "Primary follicles (A) develop into tertiary follicles characterised by a fluid-filled cavity called the antrum (B). On Day 14, the mature Graafian follicle ruptures to release the secondary oocyte during ovulation (C). The remaining follicle transforms into the corpus luteum (D), secreting large amounts of progesterone."
+    },
+    {
+      "id": "hrimg-8",
+      "subject": "Zoology",
+      "topic": "Male Reproductive System",
+      "difficulty": "easy",
+      "question": "Trace the path of spermatozoa leaving the seminiferous tubules toward the ejaculatory duct. Which option gives the correct sequential order A → B → C → D?",
+      "image": "./images/human-reproduction/q08.png",
+      "imageAlt": "Pathway of Sperm Through Male Accessory Ducts",
+      "options": [
+        "A: Vasa efferentia → B: Rete testis → C: Epididymis → D: Vas deferens",
+        "A: Rete testis → B: Epididymis → C: Vasa efferentia → D: Vas deferens",
+        "A: Epididymis → B: Rete testis → C: Vasa efferentia → D: Urethra",
+        "A: Rete testis → B: Vasa efferentia → C: Epididymis → D: Vas deferens"
+      ],
+      "answer": "D",
+      "explanation": "Spermatozoa leave the seminiferous tubules into the rete testis (A), pass via vasa efferentia (B) out of the testis into the coiled epididymis (C) along its posterior surface, and ascend through the vas deferens (D) to join the seminal vesicle duct at the ejaculatory duct."
+    },
+    {
+      "id": "hrimg-9",
+      "subject": "Zoology",
+      "topic": "Female Reproductive System",
+      "difficulty": "medium",
+      "question": "Study the anterior sectional view of the human female reproductive system. Identify A, B, C, and D, and select the option that correctly states the usual site of fertilisation.",
+      "image": "./images/human-reproduction/q09.png",
+      "imageAlt": "Human Female Reproductive System",
+      "options": [
+        "A: Fimbriae, B: Infundibulum, C: Ampulla, D: Endometrium — fertilisation typically occurs at C",
+        "A: Cilia, B: Ampulla, C: Infundibulum, D: Myometrium — fertilisation typically occurs at B",
+        "A: Fimbriae, B: Isthmus, C: Ampulla, D: Perimetrium — fertilisation typically occurs at D",
+        "A: Villi, B: Infundibulum, C: Isthmus, D: Endometrium — fertilisation typically occurs at C"
+      ],
+      "answer": "A",
+      "explanation": "The finger-like projections collecting the ovum are fimbriae (A), attached to the funnel-shaped infundibulum (B). This leads into the wider curved ampulla (C), the usual site of fertilisation in the fallopian tube. D marks the innermost glandular lining of the uterus, the endometrium."
+    },
+    {
+      "id": "hrimg-10",
+      "subject": "Zoology",
+      "topic": "Gametogenesis",
+      "difficulty": "hard",
+      "question": "The diagram depicts a mature Graafian follicle just prior to ovulation. Which option correctly identifies labels A, B, C, and D along with the meiotic arrest stage of cell D?",
+      "image": "./images/human-reproduction/q10.png",
+      "imageAlt": "Sectional View of a Mature Graafian Follicle",
+      "options": [
+        "A: Theca interna, B: Theca externa, C: Blastocoel, D: Primary oocyte (Prophase I)",
+        "A: Theca externa, B: Theca interna, C: Antrum, D: Secondary oocyte (Metaphase II)",
+        "A: Perimetrium, B: Granulosa layer, C: Antrum, D: Secondary oocyte (Anaphase II)",
+        "A: Theca externa, B: Zona pellucida, C: Antrum, D: Ovum (completed Meiosis II)"
+      ],
+      "answer": "B",
+      "explanation": "A mature follicle is enclosed by outer fibrous theca externa (A) and inner vascular theca interna (B). Its large fluid-filled cavity is the antrum (C). Inside the cumulus oophorus sits the haploid secondary oocyte (D), which is arrested at Metaphase II until sperm entry completes meiosis II."
+    },
+    {
+      "id": "hrimg-11",
+      "subject": "Zoology",
+      "topic": "Fertilisation & Implantation",
+      "difficulty": "medium",
+      "question": "During fertilisation, spermatozoa approach the ovum as depicted. Identify A, B, and C, and select the layer primarily responsible for inducing the block to polyspermy.",
+      "image": "./images/human-reproduction/q11.png",
+      "imageAlt": "Ovum Surrounded by Spermatozoa During Fertilisation",
+      "options": [
+        "A: Corona radiata, B: Zona pellucida, C: Antrum; polyspermy blocked by B",
+        "A: Vitelline membrane, B: Trophoblast, C: Blastocoel; polyspermy blocked by C",
+        "A: Zona pellucida, B: Corona radiata, C: Perivitelline space; polyspermy blocked by changes in A",
+        "A: Zona pellucida, B: Cumulus oophorus, C: Cytoplasm; polyspermy blocked by tail detachment"
+      ],
+      "answer": "C",
+      "explanation": "The thick acellular glycoprotein layer around the oocyte is the zona pellucida (A), encircled by follicular cells of the corona radiata (B), with the perivitelline space (C) separating A from the plasma membrane. Sperm contact with A triggers changes that block entry of additional sperms."
+    },
+    {
+      "id": "hrimg-12",
+      "subject": "Zoology",
+      "topic": "Fertilisation & Implantation",
+      "difficulty": "medium",
+      "question": "The schematic traces human embryonic development from fertilisation toward the uterine wall. Which option correctly identifies stages C and D along with the site of D's implantation?",
+      "image": "./images/human-reproduction/q12.png",
+      "imageAlt": "Early Human Embryonic Cleavage Stages",
+      "options": [
+        "C: Blastocyst (8–16 cells) | D: Morula (implants ~day 3 in endometrium)",
+        "C: Gastrula (16–32 cells) | D: Morula (implants in myometrium)",
+        "C: Morula (2–4 blastomeres) | D: Zygote (implants in cervix)",
+        "C: Morula (8–16 blastomeres) | D: Blastocyst (undergoes implantation in endometrium)"
+      ],
+      "answer": "D",
+      "explanation": "Mitotic cleavage of the zygote produces 2-cell (A), 4-cell (B), and the solid 8–16 blastomere sphere called the morula (C). As cleavage continues along the oviduct, the embryo develops into a hollow blastocyst (D), which embeds itself into the uterine endometrium (implantation)."
+    },
+    {
+      "id": "hrimg-13",
+      "subject": "Zoology",
+      "topic": "Fertilisation & Implantation",
+      "difficulty": "easy",
+      "question": "Identify labels A, B, and C in the cross-section of a human blastocyst, and select the option that accurately describes their developmental fates.",
+      "image": "./images/human-reproduction/q13.png",
+      "imageAlt": "Cross-Section of a Human Blastocyst",
+      "options": [
+        "A: Trophoblast (attaches to endometrium) | B: Inner cell mass (differentiates into embryo) | C: Blastocoel",
+        "A: Inner cell mass (forms embryo) | B: Trophoblast (attaches to endometrium) | C: Blastocoel",
+        "A: Zona pellucida (forms placenta) | B: Blastomere (forms chorionic villi) | C: Amniotic cavity",
+        "A: Trophoblast (forms embryo proper) | B: Inner cell mass (sheds before implantation) | C: Antrum"
+      ],
+      "answer": "A",
+      "explanation": "In a blastocyst, the outer flattened epithelial layer is the trophoblast (A), which attaches to the uterine endometrium and forms extraembryonic structures including chorionic villi. The polar cluster is the inner cell mass (B), which differentiates into the embryo proper. The central cavity is the blastocoel (C)."
+    },
+    {
+      "id": "hrimg-14",
+      "subject": "Zoology",
+      "topic": "Female Reproductive System",
+      "difficulty": "easy",
+      "question": "The diagram shows the three layers of the human uterine wall from the outer abdominal surface to the lumen. Which option correctly identifies A, B, and C with their primary features?",
+      "image": "./images/human-reproduction/q14.png",
+      "imageAlt": "Layers of the Human Uterine Wall",
+      "options": [
+        "A: Endometrium (thin external membrane) | B: Myometrium (sheds cyclically) | C: Perimetrium (contracts at delivery)",
+        "A: Perimetrium (thin external membrane) | B: Myometrium (strong contractions during delivery) | C: Endometrium (cyclical changes during menstrual cycle)",
+        "A: Perimetrium (smooth muscle layer) | B: Endometrium (glandular middle layer) | C: Myometrium (lines uterine cavity)",
+        "A: Myometrium (thick outer covering) | B: Perimetrium (elastic middle wall) | C: Endometrium (secretes oxytocin)"
+      ],
+      "answer": "B",
+      "explanation": "From outside inward, the uterine wall comprises the thin external membranous perimetrium (A), the thick middle smooth-muscle myometrium (B) generating strong contractions during parturition, and the innermost glandular endometrium (C) that undergoes cyclical changes during the menstrual cycle."
+    },
+    {
+      "id": "hrimg-15",
+      "subject": "Zoology",
+      "topic": "Parturition & Lactation",
+      "difficulty": "hard",
+      "question": "Complete the neuroendocrine flowchart of human parturition by correctly identifying maternal gland B, hormone C, and the type of feedback loop indicated by the return arrow `?`.",
+      "image": "./images/human-reproduction/q15.png",
+      "imageAlt": "Neuroendocrine Control of Parturition",
+      "options": [
+        "B: Anterior pituitary | C: Prolactin | Feedback `?`: Negative feedback",
+        "B: Hypothalamus | C: Relaxin | Feedback `?`: Negative feedback",
+        "B: Posterior pituitary | C: Oxytocin | Feedback `?`: Positive feedback",
+        "B: Corpus luteum | C: Progesterone | Feedback `?`: Positive feedback"
+      ],
+      "answer": "C",
+      "explanation": "Signals from the fully developed foetus and placenta trigger the foetal ejection reflex (A), stimulating oxytocin (C) release from the maternal posterior pituitary (B; note oxytocin is synthesised in the hypothalamus). Oxytocin drives stronger myometrial contractions, which stimulate further oxytocin release via a positive feedback loop (`?`) until expulsion."
+    }
+  ]
+}
