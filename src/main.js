@@ -1,5 +1,5 @@
 import './styles.css';
-import { formatIstDateTime, normalizeQuestionsPayload } from '../lib/exam-utils.js';
+import { formatIstDateTime, normalizeQuestionsPayload, sanitizeImageUrl } from '../lib/exam-utils.js';
 import { buildSyllabusIndex } from './neet-syllabus.js';
 import {
   createLocalProfile,
@@ -109,8 +109,9 @@ const state = {
   reviewStatusFilter: 'all',
   reviewSubjectFilter: 'All',
 
-  // Modals: 'preflight' | 'palette' | 'submit-confirm' | 'admin' | 'notifications' | null
+  // Modals: 'preflight' | 'palette' | 'submit-confirm' | 'admin' | 'notifications' | 'image-zoom' | null
   activeModal: null,
+  zoomImage: null, // { src, alt }
   toast: null,
   toastTimer: null,
 
@@ -158,6 +159,51 @@ function esc(value) {
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#39;');
+}
+
+function renderQuestionImage(rawUrl, rawAlt = '', fallbackLabel = 'Question diagram', compact = false) {
+  const safeUrl = sanitizeImageUrl(rawUrl);
+  if (!safeUrl) return '';
+  const alt = String(rawAlt || '').trim();
+  return `
+    <figure class="q-image-figure ${compact ? 'compact' : ''}">
+      <button
+        type="button"
+        class="q-image-zoom-btn"
+        data-zoom-img="${esc(safeUrl)}"
+        data-zoom-alt="${esc(alt || fallbackLabel)}"
+        aria-label="Zoom ${esc(alt || fallbackLabel)}"
+      >
+        <img src="${esc(safeUrl)}" alt="${esc(alt || fallbackLabel)}" loading="lazy" decoding="async" data-img-src="${esc(safeUrl)}" />
+        <span class="q-image-zoom-hint">${ICONS.search} Tap to zoom</span>
+      </button>
+      ${alt ? `<figcaption class="q-image-caption">${esc(alt)}</figcaption>` : ''}
+    </figure>
+  `;
+}
+
+function renderOptionContent(optText, optionImages, idx, optKey) {
+  const safeImg = Array.isArray(optionImages) ? sanitizeImageUrl(optionImages[idx]) : '';
+  if (!safeImg) {
+    return `<span class="option-text">${esc(optText)}</span>`;
+  }
+  const alt = `Option ${optKey}${optText ? `: ${optText}` : ''}`;
+  return `
+    <span class="option-text option-with-media">
+      <span>${esc(optText)}</span>
+      <span class="opt-media-wrap">
+        <img src="${esc(safeImg)}" alt="${esc(alt)}" class="opt-image" loading="lazy" decoding="async" data-img-src="${esc(safeImg)}" />
+        <span
+          role="button"
+          tabindex="0"
+          class="opt-zoom-pill"
+          data-zoom-img="${esc(safeImg)}"
+          data-zoom-alt="${esc(alt)}"
+          aria-label="Zoom ${esc(alt)}"
+        >Zoom</span>
+      </span>
+    </span>
+  `;
 }
 
 function firstName(user) {
@@ -2137,16 +2183,18 @@ function renderReportsView() {
                         </span>
                       </div>
                       <p class="question-stem" style="font-size:15px;">${esc(item.question)}</p>
+                      ${renderQuestionImage(item.image, item.imageAlt, `Question ${item.number} figure`)}
                       <div class="options-list">
                         ${item.options
                           .map((opt, idx) => {
                             const isC = idx === item.correctIndex;
                             const isP = idx === item.selectedIndex;
                             const cls = isC ? 'correct-review' : isP ? 'wrong-review' : '';
+                            const optKey = OPTION_KEYS[idx] || String(idx + 1);
                             return `
                               <div class="option-item ${cls}" style="cursor:default;">
-                                <span class="option-key">${OPTION_KEYS[idx] || idx + 1}</span>
-                                <span class="option-text">${esc(opt)}</span>
+                                <span class="option-key">${optKey}</span>
+                                ${renderOptionContent(opt, item.optionImages, idx, optKey)}
                                 ${isC ? `<span class="option-tag correct">${isP ? 'Your Pick · Correct' : 'Correct'}</span>` : isP ? `<span class="option-tag pick">Your Pick</span>` : ''}
                               </div>
                             `;
@@ -2156,6 +2204,7 @@ function renderReportsView() {
                       <div class="explanation-box">
                         <strong>Explanation</strong>
                         ${esc(item.explanation)}
+                        ${renderQuestionImage(item.explanationImage, item.explanationImageAlt, `Question ${item.number} solution diagram`, true)}
                       </div>
                     </article>
                   `;
@@ -2225,12 +2274,18 @@ function renderSavedBankView() {
                          <span class="status-badge violation">−1</span>
                        </div>
                        <p class="question-stem" style="font-size:14.5px;">${esc(item.question)}</p>
+                       ${renderQuestionImage(item.image, item.imageAlt, `Question ${item.number} figure`, true)}
                        <div style="font-size:13px;">
                          <span style="color:var(--crimson);font-weight:700;">Your pick:</span> ${esc(item.options[item.selectedIndex] ?? '—')}
+                         ${Array.isArray(item.optionImages) && sanitizeImageUrl(item.optionImages[item.selectedIndex]) ? renderQuestionImage(item.optionImages[item.selectedIndex], 'Your picked option diagram', 'Your picked option diagram', true) : ''}
                          <br/>
                          <span style="color:var(--teal);font-weight:700;">Correct:</span> ${esc(item.options[item.correctIndex] ?? '—')}
+                         ${Array.isArray(item.optionImages) && sanitizeImageUrl(item.optionImages[item.correctIndex]) ? renderQuestionImage(item.optionImages[item.correctIndex], 'Correct option diagram', 'Correct option diagram', true) : ''}
                        </div>
-                       <div class="explanation-box"><strong>Explanation</strong>${esc(item.explanation)}</div>
+                       <div class="explanation-box">
+                         <strong>Explanation</strong>${esc(item.explanation)}
+                         ${renderQuestionImage(item.explanationImage, item.explanationImageAlt, `Question ${item.number} solution diagram`, true)}
+                       </div>
                      </article>
                    `
                    )
@@ -2508,17 +2563,19 @@ function renderProctoredExamView() {
         </div>
 
         <h1 class="question-stem">${esc(q.question)}</h1>
+        ${renderQuestionImage(q.image, q.imageAlt, `Question ${q.number} figure`)}
 
         <div class="options-list" role="radiogroup">
           ${q.options
-            .map(
-              (opt, idx) => `
+            .map((opt, idx) => {
+              const optKey = OPTION_KEYS[idx] || String(idx + 1);
+              return `
               <button type="button" class="option-item ${selectedIdx === idx ? 'selected' : ''}" data-select-opt="${idx}" data-qid="${esc(q.id)}" role="radio" aria-checked="${selectedIdx === idx}">
-                <span class="option-key">${OPTION_KEYS[idx] || idx + 1}</span>
-                <span class="option-text">${esc(opt)}</span>
+                <span class="option-key">${optKey}</span>
+                ${renderOptionContent(opt, q.optionImages, idx, optKey)}
               </button>
-            `
-            )
+            `;
+            })
             .join('')}
         </div>
 
@@ -2704,7 +2761,7 @@ function renderModals() {
             <label class="dropzone" id="admin-dropzone" for="admin-file-input">
               <input type="file" id="admin-file-input" accept=".json,application/json" class="sr-only" />
               <strong style="color:var(--primary);">Choose or drag &amp; drop questions.json</strong>
-              <span style="font-size:12px;color:var(--ink-muted);">Up to 300 questions (180 Qs = 720 marks) • 1 MB max</span>
+              <span style="font-size:12px;color:var(--ink-muted);">Up to 300 questions (180 Qs = 720 marks) • Optional image / explanationImage • 1 MB max</span>
             </label>
             ${draft?.error ? `<div class="notice-banner error"><div class="notice-body"><strong>${esc(draft.fileName)}</strong><span>${esc(draft.error)}</span></div></div>` : ''}
             ${
@@ -2730,6 +2787,24 @@ function renderModals() {
                 ${state.adminUploading ? 'Publishing...' : 'Publish Paper'}
               </button>
             </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  if (state.activeModal === 'image-zoom' && state.zoomImage?.src) {
+    const safeZoom = sanitizeImageUrl(state.zoomImage.src);
+    if (!safeZoom) return '';
+    return `
+      <div class="overlay-backdrop lightbox-backdrop" id="lightbox-backdrop">
+        <div class="lightbox-card" role="dialog" aria-modal="true" aria-label="${esc(state.zoomImage.alt || 'Diagram preview')}">
+          <div class="lightbox-header">
+            <span class="lightbox-title">${esc(state.zoomImage.alt || 'Diagram Preview')}</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-close-lightbox">Close</button>
+          </div>
+          <div class="lightbox-stage">
+            <img src="${esc(safeZoom)}" alt="${esc(state.zoomImage.alt || 'Diagram preview')}" />
           </div>
         </div>
       </div>
@@ -3156,6 +3231,46 @@ function bindEvents() {
     }
   });
 
+  // Diagram zoom lightbox & graceful broken-image fallback
+  document.querySelectorAll('[data-zoom-img]').forEach((el) => {
+    const openZoom = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const src = el.dataset.zoomImg || '';
+      if (!src) return;
+      state.zoomImage = { src, alt: el.dataset.zoomAlt || 'Diagram Preview' };
+      state.activeModal = 'image-zoom';
+      render();
+    };
+    el.addEventListener('click', openZoom);
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') openZoom(e);
+    });
+  });
+  const closeLightbox = () => {
+    state.zoomImage = null;
+    if (state.activeModal === 'image-zoom') state.activeModal = null;
+    render();
+  };
+  document.getElementById('btn-close-lightbox')?.addEventListener('click', closeLightbox);
+  document.getElementById('lightbox-backdrop')?.addEventListener('click', (e) => {
+    if (e.target.id === 'lightbox-backdrop') closeLightbox();
+  });
+  document.querySelectorAll('.q-image-figure img, .opt-image').forEach((img) => {
+    img.addEventListener(
+      'error',
+      () => {
+        const src = img.dataset.imgSrc || img.getAttribute('src') || '';
+        const err = document.createElement('div');
+        err.className = 'q-image-error';
+        err.textContent = `Diagram unavailable (${src.length > 48 ? `${src.slice(0, 45)}...` : src})`;
+        const wrap = img.closest('.q-image-zoom-btn') || img.parentElement;
+        wrap?.replaceWith(err);
+      },
+      { once: true }
+    );
+  });
+
   // Admin file upload
   document.getElementById('admin-file-input')?.addEventListener('change', (e) => handleAdminFile(e.target.files?.[0]));
   const dropzone = document.getElementById('admin-dropzone');
@@ -3195,6 +3310,14 @@ function bindEvents() {
     }
   });
 }
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && state.activeModal === 'image-zoom') {
+    state.zoomImage = null;
+    state.activeModal = null;
+    render();
+  }
+});
 
 // Boot
 (async () => {
