@@ -1,0 +1,758 @@
+{
+  "title": "Quick Test — Human Reproduction (50 Qs)",
+  "description": "50-question anytime practice drill (200 marks, 50 mins) covering all 7 Human Reproduction NCERT topics · +4 correct, −1 wrong, 0 skipped.",
+  "durationMinutes": 50,
+  "testType": "quick",
+  "questions": [
+    {
+      "id": "hr50-1",
+      "subject": "Zoology",
+      "topic": "Male Reproductive System",
+      "difficulty": "easy",
+      "question": "Why are the human testes located outside the abdominal cavity within a pouch called the scrotum?",
+      "options": {
+        "A": "To maintain a temperature 2 to 2.5 °C lower than normal internal body temperature for spermatogenesis",
+        "B": "To raise testicular temperature above 39 °C to accelerate sperm motility",
+        "C": "To keep the testes isolated from blood vessels and hormones",
+        "D": "To shorten the pathway between the testes and the urinary bladder"
+      },
+      "answer": "A",
+      "explanation": "The scrotum keeps the testes 2 to 2.5 °C lower than normal internal body temperature, which is necessary for normal spermatogenesis."
+    },
+    {
+      "id": "hr50-2",
+      "subject": "Zoology",
+      "topic": "Male Reproductive System",
+      "difficulty": "easy",
+      "question": "Which cells located in the interstitial spaces outside the seminiferous tubules synthesize and secrete androgens such as testosterone?",
+      "options": {
+        "A": "Sertoli cells",
+        "B": "Spermatogonia",
+        "C": "Leydig cells",
+        "D": "Follicular cells"
+      },
+      "answer": "C",
+      "explanation": "Interstitial (Leydig) cells lie in the spaces outside the seminiferous tubules and secrete androgens, mainly testosterone, under LH stimulation. Sertoli cells lie inside the tubules and nourish germ cells."
+    },
+    {
+      "id": "hr50-3",
+      "subject": "Zoology",
+      "topic": "Female Reproductive System",
+      "difficulty": "easy",
+      "question": "What are the finger-like projections at the edges of the ovarian end of the fallopian tube (infundibulum) that help collect the ovum after ovulation?",
+      "options": {
+        "A": "Cilia of the endometrium",
+        "B": "Fimbriae",
+        "C": "Microvilli of the cervix",
+        "D": "Rete testis"
+      },
+      "answer": "B",
+      "explanation": "The funnel-shaped infundibulum near the ovary bears finger-like projections called fimbriae, which help sweep up the released secondary oocyte after ovulation."
+    },
+    {
+      "id": "hr50-4",
+      "subject": "Zoology",
+      "topic": "Female Reproductive System",
+      "difficulty": "easy",
+      "question": "Which layer of the uterine wall undergoes cyclical changes during the menstrual cycle?",
+      "options": {
+        "A": "Perimetrium",
+        "B": "Myometrium",
+        "C": "Epicardium",
+        "D": "Endometrium"
+      },
+      "answer": "D",
+      "explanation": "The inner glandular lining of the uterus, called the endometrium, thickens and sheds cyclically during the menstrual cycle. The middle myometrium is smooth muscle responsible for delivery contractions, and the outer perimetrium is a thin membranous layer."
+    },
+    {
+      "id": "hr50-5",
+      "subject": "Zoology",
+      "topic": "Gametogenesis",
+      "difficulty": "easy",
+      "question": "Which organelle gives rise to the enzyme-filled acrosome located at the anterior tip of a human sperm head?",
+      "options": {
+        "A": "Mitochondria",
+        "B": "Golgi apparatus",
+        "C": "Smooth endoplasmic reticulum",
+        "D": "Centrosome"
+      },
+      "answer": "B",
+      "explanation": "The acrosome is a cap-like structure derived from the Golgi apparatus that contains hydrolytic enzymes required to help penetrate the egg coverings during fertilization."
+    },
+    {
+      "id": "hr50-6",
+      "subject": "Zoology",
+      "topic": "Gametogenesis",
+      "difficulty": "easy",
+      "question": "Which part of a mature human spermatozoon contains numerous mitochondria arranged to supply energy for tail movement?",
+      "options": {
+        "A": "Head",
+        "B": "Neck",
+        "C": "Middle piece",
+        "D": "Acrosome"
+      },
+      "answer": "C",
+      "explanation": "The middle piece of a human sperm houses densely packed mitochondria that generate ATP to power flagellar movement of the tail, enabling sperm motility."
+    },
+    {
+      "id": "hr50-7",
+      "subject": "Zoology",
+      "topic": "Menstrual Cycle",
+      "difficulty": "easy",
+      "question": "What is the term for the first menstruation that begins at puberty in human females?",
+      "options": {
+        "A": "Menarche",
+        "B": "Menopause",
+        "C": "Ovulation",
+        "D": "Insemination"
+      },
+      "answer": "A",
+      "explanation": "Menarche marks the onset of the first menstrual cycle at puberty, whereas menopause refers to the permanent cessation of menstruation around age 50."
+    },
+    {
+      "id": "hr50-8",
+      "subject": "Zoology",
+      "topic": "Menstrual Cycle",
+      "difficulty": "easy",
+      "question": "Which hormone is secreted in large amounts by the corpus luteum during the luteal phase to maintain the endometrium?",
+      "options": {
+        "A": "Testosterone",
+        "B": "Oxytocin",
+        "C": "Prolactin",
+        "D": "Progesterone"
+      },
+      "answer": "D",
+      "explanation": "After ovulation, the ruptured Graafian follicle forms the corpus luteum, which secretes large amounts of progesterone necessary to maintain the thickened endometrium for potential implantation."
+    },
+    {
+      "id": "hr50-9",
+      "subject": "Zoology",
+      "topic": "Fertilisation & Implantation",
+      "difficulty": "easy",
+      "question": "In which region of the human female reproductive tract does fertilization normally occur?",
+      "options": {
+        "A": "Vagina",
+        "B": "Cervical canal",
+        "C": "Uterine fundus",
+        "D": "Ampullary region of the fallopian tube"
+      },
+      "answer": "D",
+      "explanation": "Fertilization occurs when a motile sperm meets the secondary oocyte in the ampullary region of the fallopian tube (oviduct), provided both reach that site simultaneously."
+    },
+    {
+      "id": "hr50-10",
+      "subject": "Zoology",
+      "topic": "Fertilisation & Implantation",
+      "difficulty": "easy",
+      "question": "Which embryonic stage embeds itself into the uterine endometrium during implantation?",
+      "options": {
+        "A": "Zygote",
+        "B": "Blastocyst",
+        "C": "2-cell embryo",
+        "D": "Secondary oocyte"
+      },
+      "answer": "B",
+      "explanation": "Following cleavage and morula formation, the embryo develops into a blastocyst whose outer trophoblast layer attaches to and embeds within the endometrium during implantation."
+    },
+    {
+      "id": "hr50-11",
+      "subject": "Zoology",
+      "topic": "Pregnancy & Embryonic Development",
+      "difficulty": "easy",
+      "question": "Which organ system is the first sign of a growing human fetus detected by stethoscope around the end of the first month of pregnancy?",
+      "options": {
+        "A": "Respiratory lungs",
+        "B": "External genitalia",
+        "C": "Heart",
+        "D": "Eyelashes and separated eyelids"
+      },
+      "answer": "C",
+      "explanation": "In human pregnancy, the embryo's heart is formed after one month, making the fetal heartbeat the first audible sign of development."
+    },
+    {
+      "id": "hr50-12",
+      "subject": "Zoology",
+      "topic": "Parturition & Lactation",
+      "difficulty": "easy",
+      "question": "What is colostrum, the yellowish milk produced during the initial few days of lactation?",
+      "options": {
+        "A": "First milk rich in antibodies (especially IgA) that provides passive immunity to the newborn",
+        "B": "Hormone-rich plasma secreted by the corpus luteum",
+        "C": "Protein-free fluid that replaces placental blood flow",
+        "D": "Sterile amniotic fluid expelled during labor"
+      },
+      "answer": "A",
+      "explanation": "Colostrum is the early milk produced immediately after childbirth. It contains several antibodies, particularly IgA, which help build immune resistance in the newborn."
+    },
+    {
+      "id": "hr50-13",
+      "subject": "Zoology",
+      "topic": "Male Reproductive System",
+      "difficulty": "medium",
+      "question": "Which sequence accurately traces the pathway of sperm from the site of production to the exterior through the male accessory ducts?",
+      "options": {
+        "A": "Seminiferous tubules -> Vasa efferentia -> Rete testis -> Epididymis -> Vas deferens -> Urethra",
+        "B": "Seminiferous tubules -> Rete testis -> Vasa efferentia -> Epididymis -> Vas deferens -> Ejaculatory duct -> Urethra",
+        "C": "Epididymis -> Rete testis -> Seminiferous tubules -> Vasa efferentia -> Vas deferens -> Urethra",
+        "D": "Seminiferous tubules -> Vas deferens -> Rete testis -> Vasa efferentia -> Epididymis -> Urethra"
+      },
+      "answer": "B",
+      "explanation": "Sperm formed in the seminiferous tubules enter the rete testis, pass through the vasa efferentia into the epididymis, ascend via the vas deferens, enter the ejaculatory duct (joining the seminal vesicle duct), and exit through the urethra."
+    },
+    {
+      "id": "hr50-14",
+      "subject": "Zoology",
+      "topic": "Male Reproductive System",
+      "difficulty": "medium",
+      "question": "Which of the following accurately describes the male accessory glands and the primary biochemical contribution of seminal plasma?",
+      "options": {
+        "A": "Paired prostate glands and a single seminal vesicle; seminal plasma is rich in glycogen and iron",
+        "B": "Paired bulbourethral glands and a single epididymis; secretions are rich in glucose and hydrochloric acid",
+        "C": "A single seminal vesicle, paired prostates, and paired Cowper's glands; seminal plasma consists only of testosterone",
+        "D": "Paired seminal vesicles, a single prostate, and paired bulbourethral glands; seminal plasma is rich in fructose, calcium, and certain enzymes"
+      },
+      "answer": "D",
+      "explanation": "Humans have paired seminal vesicles, a single prostate gland, and paired bulbourethral (Cowper's) glands. Their combined secretions form seminal plasma, which is rich in fructose, calcium, and certain enzymes; bulbourethral fluid also helps lubricate the penis."
+    },
+    {
+      "id": "hr50-15",
+      "subject": "Zoology",
+      "topic": "Male Reproductive System",
+      "difficulty": "medium",
+      "question": "Approximately how many testicular lobules are found in each human testis, and how many seminiferous tubules does each lobule normally contain?",
+      "options": {
+        "A": "About 50 lobules, each with 10 to 15 seminiferous tubules",
+        "B": "About 100 lobules, each with 5 to 8 seminiferous tubules",
+        "C": "About 250 lobules, each with 1 to 3 highly coiled seminiferous tubules",
+        "D": "About 500 lobules, each with a single straight seminiferous tubule"
+      },
+      "answer": "C",
+      "explanation": "Each adult human testis contains approximately 250 compartments called testicular lobules, and each lobule houses 1 to 3 highly coiled seminiferous tubules where sperm are produced."
+    },
+    {
+      "id": "hr50-16",
+      "subject": "Zoology",
+      "topic": "Female Reproductive System",
+      "difficulty": "medium",
+      "question": "Which sequence correctly traces the flow of milk from its site of synthesis inside the mammary gland to the nipple?",
+      "options": {
+        "A": "Mammary alveoli -> Mammary tubules -> Mammary duct -> Mammary ampulla -> Lactiferous duct",
+        "B": "Mammary alveoli -> Mammary ampulla -> Mammary tubules -> Mammary duct -> Lactiferous duct",
+        "C": "Mammary duct -> Mammary alveoli -> Mammary tubules -> Lactiferous duct -> Mammary ampulla",
+        "D": "Lactiferous duct -> Mammary ampulla -> Mammary duct -> Mammary tubules -> Mammary alveoli"
+      },
+      "answer": "A",
+      "explanation": "Milk secreted by the cells of the mammary alveoli collects in alveolar lumens, moves into mammary tubules, joins to form a mammary duct, widens into a mammary ampulla, and finally exits via the lactiferous duct."
+    },
+    {
+      "id": "hr50-17",
+      "subject": "Zoology",
+      "topic": "Female Reproductive System",
+      "difficulty": "medium",
+      "question": "What anatomical parts collectively constitute the birth canal through which a baby passes during normal vaginal delivery?",
+      "options": {
+        "A": "Ampulla and isthmus of the fallopian tube",
+        "B": "Ovarian stroma and uterine fundus",
+        "C": "Cervical canal and vagina",
+        "D": "Labia majora and mons pubis"
+      },
+      "answer": "C",
+      "explanation": "The cavity of the cervix (cervical canal) together with the vagina forms the birth canal during parturition."
+    },
+    {
+      "id": "hr50-18",
+      "subject": "Zoology",
+      "topic": "Female Reproductive System",
+      "difficulty": "medium",
+      "question": "Which description correctly distinguishes the clitoris and the hymen in human female external genitalia?",
+      "options": {
+        "A": "The clitoris surrounds the vaginal opening, while the hymen sits above the urethral opening",
+        "B": "The clitoris is a tiny finger-like structure at the upper junction of the two labia minora above the urethral opening, while the hymen partially covers the vaginal opening and can tear from sports or activities besides intercourse",
+        "C": "The clitoris is a fleshy fatty fold covered by pubic hair, while the hymen secretes oxytocin",
+        "D": "Both the clitoris and hymen are internal structures located inside the uterine cavity"
+      },
+      "answer": "B",
+      "explanation": "The clitoris lies at the upper junction of the labia minora above the urethral opening, whereas the hymen is a thin membrane that often partially covers the vaginal opening and can break from non-sexual activities (such as cycling or horseback riding), so it is not a reliable indicator of virginity."
+    },
+    {
+      "id": "hr50-19",
+      "subject": "Zoology",
+      "topic": "Gametogenesis",
+      "difficulty": "medium",
+      "question": "What is the key difference between spermiogenesis and spermiation?",
+      "options": {
+        "A": "Spermiogenesis is mitotic proliferation of spermatogonia, while spermiation is meiosis I",
+        "B": "Spermiogenesis releases sperm during ejaculation, while spermiation produces polar bodies",
+        "C": "Spermiogenesis occurs in the epididymis, while spermiation occurs in the vas deferens",
+        "D": "Spermiogenesis transforms spermatids into spermatozoa, while spermiation releases mature sperm from Sertoli cells into the seminiferous tubule lumen"
+      },
+      "answer": "D",
+      "explanation": "During spermiogenesis, haploid spermatids differentiate structurally into motile spermatozoa without dividing. Spermiation is the subsequent release of mature sperm heads embedded in Sertoli cells into the lumen of the seminiferous tubules."
+    },
+    {
+      "id": "hr50-20",
+      "subject": "Zoology",
+      "topic": "Gametogenesis",
+      "difficulty": "medium",
+      "question": "How many functional spermatozoa and secondary spermatocytes are produced from 25 primary spermatocytes undergoing complete spermatogenesis?",
+      "options": {
+        "A": "50 secondary spermatocytes and 100 spermatozoa",
+        "B": "25 secondary spermatocytes and 50 spermatozoa",
+        "C": "100 secondary spermatocytes and 100 spermatozoa",
+        "D": "50 secondary spermatocytes and 200 spermatozoa"
+      },
+      "answer": "A",
+      "explanation": "Each primary spermatocyte (2n) completes meiosis I to form 2 secondary spermatocytes (n), and each secondary spermatocyte completes meiosis II to form 2 spermatids (4 per primary spermatocyte). Thus, 25 primary spermatocytes yield 50 secondary spermatocytes and 100 spermatozoa."
+    },
+    {
+      "id": "hr50-21",
+      "subject": "Zoology",
+      "topic": "Gametogenesis",
+      "difficulty": "medium",
+      "question": "How do the pituitary gonadotropins LH and FSH specifically coordinate spermatogenesis in the male?",
+      "options": {
+        "A": "LH acts on Sertoli cells to stimulate spermiogenesis; FSH acts on Leydig cells to secrete estrogen",
+        "B": "FSH acts on Leydig cells to make testosterone; LH acts on the epididymis to store sperm",
+        "C": "LH acts on Leydig cells to stimulate androgen synthesis; FSH acts on Sertoli cells to stimulate secretion of factors that aid spermiogenesis",
+        "D": "Both LH and FSH act directly on spermatids to trigger mitotic division"
+      },
+      "answer": "C",
+      "explanation": "GnRH from the hypothalamus stimulates the anterior pituitary to release LH and FSH. LH stimulates Leydig cells to synthesize androgens (which drive spermatogenesis), while FSH stimulates Sertoli cells to secrete factors facilitating spermiogenesis."
+    },
+    {
+      "id": "hr50-22",
+      "subject": "Zoology",
+      "topic": "Gametogenesis",
+      "difficulty": "medium",
+      "question": "Which structural feature defines the transition from a secondary ovarian follicle to a tertiary ovarian follicle?",
+      "options": {
+        "A": "Complete disappearance of the zona pellucida",
+        "B": "Accumulation of lipid droplets forming the corpus albicans",
+        "C": "Transformation of the primary oocyte into an ovum by completing meiosis II",
+        "D": "Appearance of a fluid-filled cavity called the antrum and differentiation of the theca into interna and externa"
+      },
+      "answer": "D",
+      "explanation": "A tertiary follicle is characterized by a fluid-filled cavity called the antrum and a theca layer organized into an inner theca interna and an outer theca externa. Inside the tertiary follicle, the primary oocyte grows and completes meiosis I."
+    },
+    {
+      "id": "hr50-23",
+      "subject": "Zoology",
+      "topic": "Gametogenesis",
+      "difficulty": "medium",
+      "question": "At puberty in a human female, roughly how many primary follicles remain in each ovary after follicular degeneration since fetal life?",
+      "options": {
+        "A": "60,000 to 80,000",
+        "B": "1,000 to 5,000",
+        "C": "400,000 to 500,000",
+        "D": "2 million to 4 million"
+      },
+      "answer": "A",
+      "explanation": "Although a couple of million gamete mother cells (oogonia) are formed in each fetal ovary, most primary follicles degenerate between birth and puberty, leaving only about 60,000 to 80,000 primary follicles in each ovary at puberty."
+    },
+    {
+      "id": "hr50-24",
+      "subject": "Zoology",
+      "topic": "Menstrual Cycle",
+      "difficulty": "medium",
+      "question": "In a standard 28-day menstrual cycle, what is the primary direct hormonal trigger for ovulation around day 14?",
+      "options": {
+        "A": "Sharp drop in both estrogen and FSH",
+        "B": "Rapid peak surge in luteinizing hormone (LH surge)",
+        "C": "Sustained peak in progesterone from the corpus luteum",
+        "D": "Spike in oxytocin released by the posterior pituitary"
+      },
+      "answer": "B",
+      "explanation": "Both LH and FSH peak in the middle of the cycle (~day 14), and the rapid maximum secretion of LH (the LH surge) induces rupture of the mature Graafian follicle to release the secondary oocyte (ovulation)."
+    },
+    {
+      "id": "hr50-25",
+      "subject": "Zoology",
+      "topic": "Menstrual Cycle",
+      "difficulty": "medium",
+      "question": "Which pairing correctly matches the ovarian phase with its corresponding uterine endometrial event during a 28-day cycle?",
+      "options": {
+        "A": "Follicular phase -> shedding of endometrium; Luteal phase -> thinning of endometrium",
+        "B": "Menstrual phase -> Graafian follicle rupture; Ovulatory phase -> corpus luteum degeneration",
+        "C": "Luteal phase -> rapid estrogen drop with immediate menstruation on day 15",
+        "D": "Follicular phase -> regeneration and proliferation of endometrium; Luteal phase -> maintenance of thick, vascular secretory endometrium"
+      },
+      "answer": "D",
+      "explanation": "During the follicular phase, estrogen from growing follicles drives endometrial regeneration (proliferative phase). During the luteal phase, progesterone from the corpus luteum maintains the thick, secretory endometrium ready for implantation."
+    },
+    {
+      "id": "hr50-26",
+      "subject": "Zoology",
+      "topic": "Menstrual Cycle",
+      "difficulty": "medium",
+      "question": "What happens to the corpus luteum and hormone levels if fertilization does not occur after ovulation?",
+      "options": {
+        "A": "The corpus luteum degenerates, progesterone falls sharply, and the endometrium disintegrates causing menstruation",
+        "B": "The corpus luteum enlarges and secretes hCG to prolong the luteal phase",
+        "C": "The corpus luteum converts directly into a new Graafian follicle for the next ovulation",
+        "D": "Progesterone stays elevated indefinitely while LH spikes daily"
+      },
+      "answer": "A",
+      "explanation": "Without fertilization (and embryonic hCG support), the corpus luteum degenerates. The resulting withdrawal of progesterone causes breakdown of the endometrial lining, triggering menstruation and the start of a new cycle."
+    },
+    {
+      "id": "hr50-27",
+      "subject": "Zoology",
+      "topic": "Menstrual Cycle",
+      "difficulty": "medium",
+      "question": "Which factor from the list below can cause temporary absence of menstruation in a healthy reproductive-age woman besides pregnancy?",
+      "options": {
+        "A": "Elevated progesterone from a functional corpus albicans",
+        "B": "High stress and poor general health disrupting hypothalamic-pituitary signaling",
+        "C": "Excess secretion of relaxin by the thyroid gland",
+        "D": "Overproduction of fructose by mammary alveoli"
+      },
+      "answer": "B",
+      "explanation": "Although missed menstruation often indicates pregnancy, it can also result from underlying causes such as physiological stress, poor health, or nutritional deficits that suppress cyclic gonadotropin release."
+    },
+    {
+      "id": "hr50-28",
+      "subject": "Zoology",
+      "topic": "Fertilisation & Implantation",
+      "difficulty": "medium",
+      "question": "How does a human secondary oocyte normally prevent polyspermy (fertilization by more than one sperm)?",
+      "options": {
+        "A": "The first sperm degrades the fallopian tube fimbriae immediately",
+        "B": "The ovum instantly begins mitosis to seal off its nucleus inside the ovary",
+        "C": "Contact of one sperm with the zona pellucida induces membrane changes that block entry of additional sperm",
+        "D": "Progesterone secreted by the sperm tail dissolves neighboring sperm"
+      },
+      "answer": "C",
+      "explanation": "During fertilization, when a single sperm contacts the zona pellucida of the ovum, it triggers changes in the membrane that alter the zona pellucida and block additional sperm from entering."
+    },
+    {
+      "id": "hr50-29",
+      "subject": "Zoology",
+      "topic": "Fertilisation & Implantation",
+      "difficulty": "medium",
+      "question": "What are the two main cell populations distinguishable in a blastocyst, and what does each primarily give rise to?",
+      "options": {
+        "A": "Zona pellucida forms the placenta; polar body forms the embryo",
+        "B": "Trophoblast forms the embryo proper; inner cell mass forms only the umbilical cord",
+        "C": "Epiblast forms sperm; hypoblast forms the uterine myometrium",
+        "D": "Trophoblast attaches to the endometrium and contributes to extraembryonic structures/placenta; inner cell mass differentiates into the embryo"
+      },
+      "answer": "D",
+      "explanation": "In the blastocyst, outer blastomeres flatten into the trophoblast (which implants in the endometrium and participates in placenta formation), while the inner cell mass forms the embryo proper."
+    },
+    {
+      "id": "hr50-30",
+      "subject": "Zoology",
+      "topic": "Fertilisation & Implantation",
+      "difficulty": "medium",
+      "question": "At what stage of cleavage is the human embryo specifically called a morula?",
+      "options": {
+        "A": "2 to 4 blastomeres",
+        "B": "8 to 16 blastomeres",
+        "C": "64 to 128 blastomeres",
+        "D": "Immediately after gastrulation forms three germ layers"
+      },
+      "answer": "B",
+      "explanation": "As the zygote travels through the isthmus toward the uterus, rapid mitotic cleavage yields a solid ball of 8 to 16 blastomeres called the morula, which subsequently transforms into the blastocyst."
+    },
+    {
+      "id": "hr50-31",
+      "subject": "Zoology",
+      "topic": "Pregnancy & Embryonic Development",
+      "difficulty": "medium",
+      "question": "Which group of hormones is secreted by the human placenta itself during pregnancy?",
+      "options": {
+        "A": "hCG, hPL, estrogens, and progestogens",
+        "B": "FSH, LH, oxytocin, and prolactin",
+        "C": "hCG, testosterone, calcitonin, and melatonin",
+        "D": "Relaxin, oxytocin, aldosterone, and insulin"
+      },
+      "answer": "A",
+      "explanation": "The placenta acts as an endocrine tissue producing hCG, hPL, estrogens, and progestogens. Relaxin is secreted primarily by the ovary in the later phase of pregnancy, while oxytocin and prolactin come from the maternal pituitary."
+    },
+    {
+      "id": "hr50-32",
+      "subject": "Zoology",
+      "topic": "Pregnancy & Embryonic Development",
+      "difficulty": "medium",
+      "question": "Which cells inside the blastocyst act as pluripotent stem cells with the potency to give rise to all tissues and organs of the adult body?",
+      "options": {
+        "A": "Trophoblast cells",
+        "B": "Endometrial stromal cells",
+        "C": "Cells of the inner cell mass",
+        "D": "Cells of the second polar body"
+      },
+      "answer": "C",
+      "explanation": "The inner cell mass of the blastocyst contains stem cells capable of differentiating into the three germ layers (ectoderm, mesoderm, endoderm) and thereby generating all tissues and organs."
+    },
+    {
+      "id": "hr50-33",
+      "subject": "Zoology",
+      "topic": "Pregnancy & Embryonic Development",
+      "difficulty": "medium",
+      "question": "Which embryonic development milestone accurately corresponds to the end of the 5th month versus the end of the 24th week (second trimester)?",
+      "options": {
+        "A": "5th month: heart forms; 24th week: limbs and digits first bud",
+        "B": "5th month: first fetal movements and hair on the head; 24th week: fine body hair, separated eyelids, and eyelashes formed",
+        "C": "5th month: full lung maturation and delivery readiness; 24th week: implantation in uterus",
+        "D": "5th month: eyelashes formed; 24th week: major organ systems begin gastrulation"
+      },
+      "answer": "B",
+      "explanation": "During the 5th month, first fetal movements and hair on the head are observed. By the end of about 24 weeks (second trimester), the body is covered with fine hair, eyelids separate, and eyelashes are formed."
+    },
+    {
+      "id": "hr50-34",
+      "subject": "Zoology",
+      "topic": "Pregnancy & Embryonic Development",
+      "difficulty": "medium",
+      "question": "What are the primary developmental milestones completed by the end of 12 weeks (first trimester) of human pregnancy?",
+      "options": {
+        "A": "Only the morula has reached the uterine cavity",
+        "B": "Only the cardiac tube exists with no limb buds",
+        "C": "Eyelids separate and fine lanugo hair covers the entire body",
+        "D": "Most major organ systems are formed, including well-developed limbs and external genital organs"
+      },
+      "answer": "D",
+      "explanation": "By the end of the first trimester (12 weeks), most major organ systems are established; limbs and external genital organs are well-developed."
+    },
+    {
+      "id": "hr50-35",
+      "subject": "Zoology",
+      "topic": "Parturition & Lactation",
+      "difficulty": "medium",
+      "question": "Where do the initial signals that trigger parturition (the fetal ejection reflex) originate?",
+      "options": {
+        "A": "The maternal hypothalamus and adrenal cortex only",
+        "B": "The maternal mammary glands",
+        "C": "The fully developed fetus and the placenta",
+        "D": "The ovarian corpus albicans"
+      },
+      "answer": "C",
+      "explanation": "Parturition signals originate from the fully developed fetus and the placenta, inducing mild uterine contractions known as the fetal ejection reflex, which triggers maternal pituitary oxytocin release."
+    },
+    {
+      "id": "hr50-36",
+      "subject": "Zoology",
+      "topic": "Parturition & Lactation",
+      "difficulty": "medium",
+      "question": "How do the roles of prolactin and oxytocin differ during lactation after childbirth?",
+      "options": {
+        "A": "Prolactin stimulates milk synthesis by mammary alveoli; oxytocin triggers smooth muscle contraction for milk ejection (let-down)",
+        "B": "Prolactin causes uterine contractions; oxytocin promotes fetal lung development",
+        "C": "Oxytocin inhibits prolactin during breastfeeding; prolactin triggers ovulation immediately",
+        "D": "Both hormones are secreted exclusively by the placenta during breastfeeding"
+      },
+      "answer": "A",
+      "explanation": "Prolactin from the anterior pituitary stimulates milk synthesis in the mammary alveoli, while oxytocin from the posterior pituitary stimulates contraction of myoepithelial cells to eject milk (the let-down reflex)."
+    },
+    {
+      "id": "hr50-37",
+      "subject": "Zoology",
+      "topic": "Parturition & Lactation",
+      "difficulty": "medium",
+      "question": "Which type of biological feedback loop drives progressively stronger uterine contractions during active labor?",
+      "options": {
+        "A": "Negative feedback between progesterone and FSH",
+        "B": "Negative feedback between relaxin and prolactin",
+        "C": "Positive feedback between uterine myometrial contractions and maternal oxytocin release",
+        "D": "Positive feedback between hCG and estrogen suppressing oxytocin"
+      },
+      "answer": "C",
+      "explanation": "Oxytocin stimulates stronger uterine contractions, which in turn stimulate further oxytocin secretion from the posterior pituitary. This positive feedback loop escalates contractions until the baby is expelled from the birth canal."
+    },
+    {
+      "id": "hr50-38",
+      "subject": "Zoology",
+      "topic": "Male Reproductive System",
+      "difficulty": "hard",
+      "question": "A patient has bilateral obstruction of the vasa efferentia while Leydig cells and seminiferous tubules remain fully intact. Which clinical outcome would be expected?",
+      "options": {
+        "A": "Testosterone levels drop to zero and secondary sexual characteristics disappear",
+        "B": "Spermatogenesis halts completely because LH cannot reach Leydig cells via the ducts",
+        "C": "Normal serum testosterone and normal volume of seminal plasma (from accessory glands), but azoospermia (no sperm in ejaculate)",
+        "D": "Complete inability to secrete fluid from the prostate and seminal vesicles"
+      },
+      "answer": "C",
+      "explanation": "Leydig cells secrete testosterone into the bloodstream independently of the duct system, and accessory glands (seminal vesicles, prostate, bulbourethral) enter distal to the vasa efferentia. Therefore, testosterone and seminal fluid volume stay normal, while sperm cannot pass from the rete testis to the epididymis, causing azoospermia."
+    },
+    {
+      "id": "hr50-39",
+      "subject": "Zoology",
+      "topic": "Male Reproductive System",
+      "difficulty": "hard",
+      "question": "Which statement correctly links a specific male reproductive structure to its embryonic/functional requirement for normal fertility according to human semen criteria?",
+      "options": {
+        "A": "Normal fertility requires at least 40% of 200 to 300 million ejaculated sperm to have normal morphology and 60% of them to show vigorous motility",
+        "B": "Normal fertility requires at least 60% of 200 to 300 million ejaculated sperm to have normal shape and size, and at least 40% of them to show vigorous motility",
+        "C": "Sperm acquire full motility exclusively inside the rete testis before entering the epididymis",
+        "D": "Prostatic secretions supply the sole source of haploid DNA in semen"
+      },
+      "answer": "B",
+      "explanation": "A human male ejaculates roughly 200 to 300 million sperm per coitus. For normal fertility, at least 60% must have normal shape and size, and at least 40% of them must exhibit vigorous motility."
+    },
+    {
+      "id": "hr50-40",
+      "subject": "Zoology",
+      "topic": "Female Reproductive System",
+      "difficulty": "hard",
+      "question": "Consider the following statements about the human ovary and uterus:\n\nI. Ovarian stroma is divided into a peripheral cortex and an inner medulla.\n\nII. The narrowest part of the oviduct closest to the uterus is the isthmus, while the wide funnel closest to the ovary is the infundibulum.\n\nIII. During delivery, strong contractions are generated by the outer perimetrium.\n\nWhich of the statements given above are correct?",
+      "options": {
+        "A": "I and II only",
+        "B": "II and III only",
+        "C": "I and III only",
+        "D": "I, II, and III"
+      },
+      "answer": "A",
+      "explanation": "Statements I and II are accurate descriptions of ovarian histology and oviduct anatomy. Statement III is incorrect because strong labor contractions come from the thick smooth-muscle middle layer (myometrium), not the thin outer perimetrium."
+    },
+    {
+      "id": "hr50-41",
+      "subject": "Zoology",
+      "topic": "Female Reproductive System",
+      "difficulty": "hard",
+      "question": "If both fallopian tubes are surgically ligated at the isthmus (tubal ligation), what happens to ovarian folliculogenesis, menstruation, and fertilization?",
+      "options": {
+        "A": "Ovulation and menstruation stop immediately because estrogen cannot enter the uterus",
+        "B": "Implantation still occurs normally in the endometrium after natural intercourse",
+        "C": "The ovaries degenerate into fibrous tissue within one cycle",
+        "D": "Follicle maturation, ovulation, and menstrual cycles continue normally, but sperm and secondary oocyte cannot meet for fertilization"
+      },
+      "answer": "D",
+      "explanation": "Hormones travel via the bloodstream, not the oviducts, so the hypothalamic-pituitary-ovarian axis, folliculogenesis, ovulation, and menstrual bleeding continue normally; the surgical block simply prevents physical gamete meeting in the ampullary region."
+    },
+    {
+      "id": "hr50-42",
+      "subject": "Zoology",
+      "topic": "Gametogenesis",
+      "difficulty": "hard",
+      "question": "Which combination accurately lists the chromosomal count (number of chromosomes, n/2n) and DNA ploidy state of a human primary oocyte at diplotene arrest, a freshly ovulated secondary oocyte, and a mature spermatid?",
+      "options": {
+        "A": "Primary oocyte: 46 (2n); Secondary oocyte: 46 (2n); Spermatid: 23 (n)",
+        "B": "Primary oocyte: 46 (2n, duplicated chromatids); Secondary oocyte: 23 (n, duplicated chromatids); Spermatid: 23 (n, single chromatids)",
+        "C": "Primary oocyte: 23 (n); Secondary oocyte: 23 (n); Spermatid: 46 (2n)",
+        "D": "Primary oocyte: 46 (2n); Secondary oocyte: 23 (n, single chromatids); Spermatid: 23 (n, duplicated chromatids)"
+      },
+      "answer": "B",
+      "explanation": "A primary oocyte arrested in prophase I (diplotene) is 2n = 46 chromosomes with sister chromatids (4C DNA). After unequal meiosis I, the secondary oocyte is haploid (n = 23 chromosomes) but still contains duplicated sister chromatids (2C DNA) until meiosis II finishes at fertilization. A spermatid has already finished meiosis II, so it has n = 23 single-chromatid chromosomes (1C DNA)."
+    },
+    {
+      "id": "hr50-43",
+      "subject": "Zoology",
+      "topic": "Gametogenesis",
+      "difficulty": "hard",
+      "question": "How does the timing of completion of meiosis I and meiosis II in human oogenesis compare to that in spermatogenesis?",
+      "options": {
+        "A": "Both divisions complete before birth in oogenesis, and both arrest until fertilization in spermatogenesis",
+        "B": "In oogenesis, meiosis I completes after fertilization; in spermatogenesis, meiosis II completes during fetal development",
+        "C": "In oogenesis, meiosis I finishes inside the tertiary follicle before ovulation and meiosis II finishes only upon sperm entry; in spermatogenesis, both meiotic divisions proceed continuously after puberty without long arrest phases",
+        "D": "Both oogenesis and spermatogenesis pause at metaphase II until hormone exposure in the oviduct"
+      },
+      "answer": "C",
+      "explanation": "Female gametogenesis begins in the fetus, arrests in prophase I, resumes inside the tertiary follicle to complete meiosis I prior to ovulation, and arrests again in metaphase II until sperm entry triggers completion of meiosis II. Male spermatogenesis starts at puberty and runs continuously through meiosis I and II."
+    },
+    {
+      "id": "hr50-44",
+      "subject": "Zoology",
+      "topic": "Menstrual Cycle",
+      "difficulty": "hard",
+      "question": "Why does estrogen switch from exerting negative feedback on LH secretion during the early follicular phase to exerting positive feedback right before ovulation?",
+      "options": {
+        "A": "Low-to-moderate estrogen levels in the early follicular phase suppress GnRH/LH release, whereas sustained high estrogen from the mature Graafian follicle triggers the pre-ovulatory LH surge",
+        "B": "Low estrogen blocks the ovary from sensing LH, whereas progesterone triggers the LH surge directly",
+        "C": "Estrogen switches into testosterone inside the hypothalamus on day 13",
+        "D": "Oxytocin replaces estrogen as the feedback regulator during days 11 to 14"
+      },
+      "answer": "A",
+      "explanation": "In the early follicular phase, modest rising estrogen exerts negative feedback on the anterior pituitary/hypothalamus to keep LH low. Once the dominant Graafian follicle produces sustained high estrogen levels around days 12 to 13, feedback switches to positive, producing the LH surge that triggers ovulation."
+    },
+    {
+      "id": "hr50-45",
+      "subject": "Zoology",
+      "topic": "Menstrual Cycle",
+      "difficulty": "hard",
+      "question": "A woman has a regular 35-day menstrual cycle instead of a 28-day cycle. Assuming a normal constant luteal phase of ~14 days, on which cycle day is ovulation most likely to occur, and which phase accounts for the extra 7 days?",
+      "options": {
+        "A": "Ovulation on day 14; luteal phase extended to 21 days",
+        "B": "Ovulation on day 17.5; both phases extended equally",
+        "C": "Ovulation on day 28; menstrual phase extended by 7 days",
+        "D": "Ovulation on day 21; follicular phase extended by 7 days"
+      },
+      "answer": "D",
+      "explanation": "The luteal phase is relatively fixed at about 14 days because of the lifespan of an unsupported corpus luteum. Variations in total cycle length mainly reflect variation in the follicular phase: 35 - 14 = day 21 for ovulation."
+    },
+    {
+      "id": "hr50-46",
+      "subject": "Zoology",
+      "topic": "Fertilisation & Implantation",
+      "difficulty": "hard",
+      "question": "A couple has two daughters and wants to know the biological probability that their third child will be a son, and which parent determines the sex of the zygote. What is the exact scientific explanation?",
+      "options": {
+        "A": "50% probability of a son; determined by the paternal sperm because the egg always carries an X chromosome whereas 50% of sperm carry X and 50% carry Y",
+        "B": "Higher than 50% probability of a son to balance prior daughters; determined equally by maternal and paternal eggs",
+        "C": "25% probability of a son; determined by the maternal secondary oocyte during meiosis I",
+        "D": "50% probability of a son; determined by the mitochondrial DNA of the sperm middle piece"
+      },
+      "answer": "A",
+      "explanation": "Every human ovum carries a single X chromosome, while male gametes are 50% X-bearing and 50% Y-bearing. Because each fertilization is an independent event, the probability of an XY (male) zygote remains 50%, determined solely by the sperm's sex chromosome."
+    },
+    {
+      "id": "hr50-47",
+      "subject": "Zoology",
+      "topic": "Fertilisation & Implantation",
+      "difficulty": "hard",
+      "question": "Which event strictly separates the completion of syngamy (fusion of pronuclei) from the moment the zona pellucida prevents polyspermy?",
+      "options": {
+        "A": "Cleavage to the morula stage occurs inside the zona pellucida before the male nucleus enters the egg",
+        "B": "Sperm entry into the oocyte cytoplasm induces completion of meiosis II, yielding the haploid ovum/ootid and second polar body before the haploid male and female pronuclei fuse",
+        "C": "Implantation in the endometrium must occur before meiosis II can finish",
+        "D": "The trophoblast sheds the zona pellucida prior to any sperm contact"
+      },
+      "answer": "B",
+      "explanation": "Sperm contact with the zona pellucida blocks polyspermy first. Entry of the sperm into the secondary oocyte's cytoplasm then induces completion of meiosis II (producing the haploid ootid and second polar body), after which the haploid sperm and egg nuclei fuse to form the diploid zygote."
+    },
+    {
+      "id": "hr50-48",
+      "subject": "Zoology",
+      "topic": "Pregnancy & Embryonic Development",
+      "difficulty": "hard",
+      "question": "If the corpus luteum is surgically removed at week 4 of human pregnancy versus week 20 of human pregnancy, what are the most likely outcomes and why?",
+      "options": {
+        "A": "Pregnancy fails at both weeks 4 and 20 because the placenta never secretes progesterone",
+        "B": "Pregnancy is unaffected at week 4 but terminates at week 20 because the placenta stops working after week 12",
+        "C": "Removal at week 4 causes miscarriage due to progesterone withdrawal before the placenta takes over, whereas removal at week 20 usually allows pregnancy to continue because the placenta now produces sufficient progesterone",
+        "D": "Removal at week 4 triggers immediate parturition via relaxin, while removal at week 20 delays labor"
+      },
+      "answer": "C",
+      "explanation": "Early pregnancy depends on hCG-rescued corpus luteum progesterone to maintain the endometrium. Later in pregnancy (after the luteal-placental shift), the fully functional placenta synthesizes enough progesterone and estrogen on its own to sustain pregnancy without the corpus luteum."
+    },
+    {
+      "id": "hr50-49",
+      "subject": "Zoology",
+      "topic": "Pregnancy & Embryonic Development",
+      "difficulty": "hard",
+      "question": "Which combination correctly identifies hormones produced in women exclusively during pregnancy and notes their correct endocrine source?",
+      "options": {
+        "A": "Estrogen, progesterone, and oxytocin — all from the placenta",
+        "B": "hPL from the ovary, relaxin from the mammary gland, and prolactin from the trophoblast",
+        "C": "FSH, LH, and hCG — all from the anterior pituitary",
+        "D": "hCG and hPL from the placenta, plus relaxin from the ovary in the later phase of pregnancy"
+      },
+      "answer": "D",
+      "explanation": "Human chorionic gonadotropin (hCG), human placental lactogen (hPL), and relaxin are produced in women only during pregnancy. The placenta produces hCG and hPL (plus estrogens and progestogens), while the ovary secretes relaxin during the later phase of pregnancy. (Estrogen, progesterone, prolactin, cortisol, and thyroxine rise several-fold during pregnancy but are also produced outside pregnancy.)"
+    },
+    {
+      "id": "hr50-50",
+      "subject": "Zoology",
+      "topic": "Parturition & Lactation",
+      "difficulty": "hard",
+      "question": "Consider the following statements about parturition and lactation:\n\nI. Parturition is a complex neuroendocrine mechanism initiated by signals from the fully developed fetus and the placenta.\n\nII. Elevated maternal oxytocin targets the uterine endometrium to cause expulsion of the fetus.\n\nIII. Antibodies transferred in colostrum represent naturally acquired passive immunity for the infant.\n\nWhich of the statements given above are correct?",
+      "options": {
+        "A": "I and III only",
+        "B": "I and II only",
+        "C": "II and III only",
+        "D": "I, II, and III"
+      },
+      "answer": "A",
+      "explanation": "Statements I and III are correct. Statement II is incorrect because oxytocin acts specifically on the smooth muscle of the uterine myometrium (not the inner glandular endometrium) to generate forceful contractions for delivery."
+    }
+  ]
+}

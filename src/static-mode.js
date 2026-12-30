@@ -8,6 +8,9 @@ import {
 
 const STORAGE_CUSTOM_PAPER_KEY = 'sunday_neet_custom_paper_v1';
 const STORAGE_ATTEMPTS_KEY = 'sunday_neet_attempts_v1';
+const STORAGE_DEVICE_ID_KEY = 'sunday_neet_device_id_v1';
+const STORAGE_PROFILES_KEY = 'sunday_neet_profiles_v1';
+const STORAGE_ACTIVE_PROFILE_KEY = 'sunday_neet_active_profile_v1';
 
 // Optional build-time verification override (never set in production GitHub Actions builds)
 const buildOverrideIso = String(import.meta.env.VITE_TEST_TIME_OVERRIDE_ISO || '').trim();
@@ -23,6 +26,115 @@ let staticTimeState = {
 };
 let staticSyncInFlight = null;
 let loadedPaperCache = null;
+
+function randomShortHex(len = 8) {
+  try {
+    if (typeof crypto !== 'undefined' && crypto.randomUUID) {
+      return crypto.randomUUID().replace(/-/g, '').slice(0, len);
+    }
+  } catch {
+    // Fallback below
+  }
+  return Math.random().toString(16).slice(2, 2 + len).padEnd(len, '0');
+}
+
+export function getOrCreateDeviceId() {
+  try {
+    let id = localStorage.getItem(STORAGE_DEVICE_ID_KEY);
+    if (!id || !/^dev-[a-z0-9]{6,20}$/i.test(id)) {
+      id = `dev-${randomShortHex(10)}`;
+      localStorage.setItem(STORAGE_DEVICE_ID_KEY, id);
+    }
+    return id;
+  } catch {
+    return 'dev-ephemeral';
+  }
+}
+
+export function getLocalProfiles() {
+  try {
+    const raw = localStorage.getItem(STORAGE_PROFILES_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    const list = Array.isArray(parsed)
+      ? parsed.filter((p) => p && typeof p.id === 'string' && typeof p.name === 'string')
+      : [];
+    if (!list.some((p) => p.id === 'default')) {
+      list.unshift({ id: 'default', name: 'Student 1', createdAt: new Date().toISOString() });
+      localStorage.setItem(STORAGE_PROFILES_KEY, JSON.stringify(list));
+    }
+    return list;
+  } catch {
+    return [{ id: 'default', name: 'Student 1', createdAt: new Date().toISOString() }];
+  }
+}
+
+export function getActiveLocalProfile() {
+  const profiles = getLocalProfiles();
+  try {
+    const activeId = localStorage.getItem(STORAGE_ACTIVE_PROFILE_KEY) || 'default';
+    return profiles.find((p) => p.id === activeId) || profiles[0];
+  } catch {
+    return profiles[0];
+  }
+}
+
+function getAttemptsStorageKey(profileId = '') {
+  const pid = profileId || getActiveLocalProfile().id;
+  // Preserve legacy storage key for default profile so no existing attempts are lost
+  if (!pid || pid === 'default') return STORAGE_ATTEMPTS_KEY;
+  const safeId = String(pid).replace(/[^a-zA-Z0-9_-]/g, '');
+  return `${STORAGE_ATTEMPTS_KEY}__${safeId}`;
+}
+
+export function createLocalProfile(rawName) {
+  const name = String(rawName || '').trim().slice(0, 40);
+  if (!name) throw new Error('Enter a student name (1–40 characters).');
+  const profiles = getLocalProfiles();
+  if (profiles.length >= 20) {
+    throw new Error('Maximum 20 local profiles reached on this device.');
+  }
+  const profile = {
+    id: `stu_${randomShortHex(8)}`,
+    name,
+    createdAt: new Date().toISOString(),
+  };
+  profiles.push(profile);
+  localStorage.setItem(STORAGE_PROFILES_KEY, JSON.stringify(profiles));
+  localStorage.setItem(STORAGE_ACTIVE_PROFILE_KEY, profile.id);
+  return { profile, profiles, savedAttempts: [] };
+}
+
+export function switchLocalProfile(profileId) {
+  const profiles = getLocalProfiles();
+  const target = profiles.find((p) => p.id === profileId);
+  if (!target) throw new Error('Profile not found.');
+  localStorage.setItem(STORAGE_ACTIVE_PROFILE_KEY, target.id);
+  return { profile: target, profiles, savedAttempts: getStaticSavedAttempts(target.id) };
+}
+
+export function renameLocalProfile(profileId, rawName) {
+  const name = String(rawName || '').trim().slice(0, 40);
+  if (!name) throw new Error('Enter a valid profile name.');
+  const profiles = getLocalProfiles();
+  const target = profiles.find((p) => p.id === profileId);
+  if (!target) throw new Error('Profile not found.');
+  target.name = name;
+  localStorage.setItem(STORAGE_PROFILES_KEY, JSON.stringify(profiles));
+  return { profile: target, profiles };
+}
+
+export function deleteLocalProfile(profileId) {
+  if (!profileId || profileId === 'default') {
+    throw new Error('The default profile cannot be removed.');
+  }
+  const profiles = getLocalProfiles().filter((p) => p.id !== profileId);
+  localStorage.setItem(STORAGE_PROFILES_KEY, JSON.stringify(profiles));
+  localStorage.removeItem(getAttemptsStorageKey(profileId));
+  const currentActive = getActiveLocalProfile();
+  const nextActive = currentActive.id === profileId ? profiles[0] : currentActive;
+  localStorage.setItem(STORAGE_ACTIVE_PROFILE_KEY, nextActive.id);
+  return { profile: nextActive, profiles, savedAttempts: getStaticSavedAttempts(nextActive.id) };
+}
 
 async function fetchWithTimeout(url, timeoutMs = 4500) {
   const controller = new AbortController();
@@ -166,9 +278,9 @@ export async function loadStaticPaper(forceReload = false) {
   return loadedPaperCache;
 }
 
-export function getStaticSavedAttempts() {
+export function getStaticSavedAttempts(profileId = '') {
   try {
-    const raw = localStorage.getItem(STORAGE_ATTEMPTS_KEY);
+    const raw = localStorage.getItem(getAttemptsStorageKey(profileId));
     const arr = raw ? JSON.parse(raw) : [];
     return Array.isArray(arr) ? arr : [];
   } catch {
@@ -177,12 +289,13 @@ export function getStaticSavedAttempts() {
 }
 
 function saveStaticAttempt(attempt) {
+  const key = getAttemptsStorageKey();
   const existing = getStaticSavedAttempts().filter((a) => {
     if (attempt.testType === 'quick') return a.id !== attempt.id;
     return !(a.examVersion === attempt.examVersion && a.windowKey === attempt.windowKey);
   });
   existing.unshift(attempt);
-  localStorage.setItem(STORAGE_ATTEMPTS_KEY, JSON.stringify(existing.slice(0, 40)));
+  localStorage.setItem(key, JSON.stringify(existing.slice(0, 40)));
   return existing;
 }
 
@@ -298,7 +411,10 @@ export async function getStaticExamResponse() {
   }
 
   const time = await getStaticTimePayload(paper.scheduledDate || '');
-  const savedAttempts = getStaticSavedAttempts();
+  const deviceId = getOrCreateDeviceId();
+  const localProfiles = getLocalProfiles();
+  const activeProfile = getActiveLocalProfile();
+  const savedAttempts = getStaticSavedAttempts(activeProfile.id);
   const existingAttempt =
     savedAttempts.find(
       (a) => a.testType !== 'quick' && a.examVersion === paper.examVersion && a.windowKey === time.windowKey
@@ -320,6 +436,9 @@ export async function getStaticExamResponse() {
     existingAttempt,
     quickTests,
     quickTest: quickTests[0] || null,
+    deviceId,
+    localProfiles,
+    activeProfile,
     isAdmin: false,
     persistenceAvailable: true,
     staticMode: true,

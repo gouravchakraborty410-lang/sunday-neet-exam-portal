@@ -8,6 +8,14 @@
     "difficulty": "mixed"
   },
   {
+    "id": "human-reproduction-50",
+    "file": "quick-test-human-reproduction-50.json",
+    "subject": "Zoology",
+    "chapterId": "zoo-human-reproduction",
+    "chapter": "Human Reproduction",
+    "difficulty": "mixed"
+  },
+  {
     "id": "photosynthesis",
     "file": "quick-test-photosynthesis.json",
     "subject": "Botany",

@@ -2,10 +2,14 @@ import './styles.css';
 import { formatIstDateTime, normalizeQuestionsPayload } from '../lib/exam-utils.js';
 import { buildSyllabusIndex } from './neet-syllabus.js';
 import {
+  createLocalProfile,
+  deleteLocalProfile,
   getStaticExamResponse,
+  getStaticSavedAttempts,
   getStaticTimePayload,
   submitQuickTestAttempt,
   submitStaticAttempt,
+  switchLocalProfile,
 } from './static-mode.js';
 
 const STATIC_MODE = import.meta.env.VITE_STATIC_MODE === 'true';
@@ -52,6 +56,11 @@ const state = {
   pastAttempts: [],
   unsubAttempts: null,
 
+  // Local device isolation & multi-student profiles (static GitHub Pages mode)
+  deviceId: '',
+  localProfiles: [],
+  activeProfile: null,
+
   // Navigation tab ('home' | 'quick' | 'attempts' | 'reports' | 'saved' | 'account')
   activeTab: 'home',
   homeFilter: 'all',
@@ -72,6 +81,7 @@ const state = {
   quickSubject: 'All', // 'All' | 'Physics' | 'Chemistry' | 'Botany' | 'Zoology'
   quickFilter: 'all', // 'all' | 'ready' | '11' | '12'
   quickBranch: 'All', // 'All' | 'Physical' | 'Inorganic' | 'Organic'
+  topicSort: 'syllabus', // 'syllabus' | 'count' | 'az'
   quickSearch: '',
   expandedChapters: new Set(),
   expandedChaptersInit: false,
@@ -151,6 +161,9 @@ function esc(value) {
 }
 
 function firstName(user) {
+  if (STATIC_MODE && state.activeProfile?.name) {
+    return String(state.activeProfile.name).trim().split(/\s+/)[0] || 'Student';
+  }
   if (!user) return 'Student';
   const raw = String(user.displayName || user.email || 'Student').trim();
   return raw.split(/[\s@]/)[0] || 'Student';
@@ -339,6 +352,9 @@ async function fetchExamPortalData() {
     if (STATIC_MODE) {
       data = await getStaticExamResponse();
       state.pastAttempts = data.savedAttempts || [];
+      state.deviceId = data.deviceId || '';
+      state.localProfiles = Array.isArray(data.localProfiles) ? data.localProfiles : [];
+      state.activeProfile = data.activeProfile || null;
     } else {
       const headers = await getAuthHeaders();
       const res = await fetch('/api/exam', { headers, cache: 'no-store' });
@@ -970,7 +986,13 @@ function renderSidebar() {
                  </div>
                </div>`
             : STATIC_MODE
-                ? `<div style="font-size:12px;color:var(--ink-muted);text-align:center;">Local Attempt History Enabled</div>`
+                ? `<button type="button" class="sidebar-user" data-nav-tab="account" style="width:100%;border:0;background:transparent;padding:0;text-align:left;cursor:pointer;">
+                     <div class="avatar-circle sm">${esc(initials(null))}</div>
+                     <div style="min-width:0;flex:1;">
+                       <div style="font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(state.activeProfile?.name || 'Student 1')}</div>
+                       <div class="mono" style="font-size:10.5px;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(state.deviceId || 'This device')} · Switch</div>
+                     </div>
+                   </button>`
                 : `<button type="button" class="btn btn-primary btn-sm" style="width:100%;" data-nav-tab="account">
                      Sign in with Google
                    </button>`
@@ -1599,7 +1621,16 @@ function renderQuickTestsView() {
                                   s.label.toLowerCase().includes(qLower)
                               )
                             : ch.topics;
-                          const topicsToShow = matchedTopics.length ? matchedTopics : ch.topics;
+                          const baseTopics = matchedTopics.length ? matchedTopics : ch.topics;
+                          const topicsToShow = [...baseTopics].sort((a, b) => {
+                            if (state.topicSort === 'count') {
+                              return (b.questionCount - a.questionCount) || ((a.syllabusOrder ?? 0) - (b.syllabusOrder ?? 0));
+                            }
+                            if (state.topicSort === 'az') {
+                              return a.name.localeCompare(b.name);
+                            }
+                            return (a.syllabusOrder ?? 0) - (b.syllabusOrder ?? 0);
+                          });
 
                           return `
                             <div class="syllabus-chapter ${ch.hasTests ? 'has-tests' : ''} ${isExpanded ? 'expanded' : ''}">
@@ -1648,7 +1679,24 @@ function renderQuickTestsView() {
                                        <div class="chapter-sub-section">
                                          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
                                            <div class="chapter-sub-label">Topics (${topicsToShow.length})</div>
-                                           ${ch.hasTests && ch.readyTopicCount === 0 ? `<span style="font-size:11.5px;color:var(--ink-muted);">Chapter test covers mixed topics (sub-topics untagged in file)</span>` : ''}
+                                           ${
+                                             ch.readyTopicCount > 0
+                                               ? `<div class="topic-sort-group" role="group" aria-label="Sort topics">
+                                                    ${[
+                                                      ['syllabus', 'NCERT'],
+                                                      ['count', 'Most Qs'],
+                                                      ['az', 'A–Z'],
+                                                    ]
+                                                      .map(
+                                                        ([k, lbl]) =>
+                                                          `<button type="button" class="topic-sort-btn ${state.topicSort === k ? 'active' : ''}" data-topic-sort="${k}">${lbl}</button>`
+                                                      )
+                                                      .join('')}
+                                                  </div>`
+                                               : ch.hasTests
+                                                 ? `<span style="font-size:11.5px;color:var(--ink-muted);">Chapter test covers mixed topics (sub-topics untagged in file)</span>`
+                                                 : ''
+                                           }
                                          </div>
                                          <div class="topic-grid">
                                            ${topicsToShow
@@ -2197,17 +2245,24 @@ function renderSavedBankView() {
 function renderAccountView() {
   const stats = computeUserStats();
   if (STATIC_MODE) {
+    const activeName = state.activeProfile?.name || 'Student 1';
+    const profiles = state.localProfiles.length ? state.localProfiles : [{ id: 'default', name: activeName }];
     return `
       ${renderTopGreeting()}
-      <div class="dashboard-stack" style="max-width:640px;margin:0 auto;">
-        <section class="card" style="text-align:center;padding:32px 22px;background:linear-gradient(180deg,#f3f0fd 0%,#fff 45%);border-color:var(--border-lavender);">
-          <div class="brand-row" style="justify-content:center;font-size:22px;margin-bottom:8px;">
-            <span class="brand-check" style="width:28px;height:28px;">${ICONS.checkCircle}</span>
+      <div class="dashboard-stack" style="max-width:660px;margin:0 auto;">
+        <section class="card" style="text-align:center;padding:28px 22px;background:linear-gradient(180deg,#f3f0fd 0%,#fff 45%);border-color:var(--border-lavender);">
+          <div class="brand-row" style="justify-content:center;font-size:21px;margin-bottom:8px;">
+            <span class="brand-check" style="width:26px;height:26px;">${ICONS.checkCircle}</span>
             <span>NEETFlow</span>
           </div>
-          <h1 style="margin:6px 0 8px;font-size:22px;font-weight:800;">Student Exam Profile</h1>
-          <p style="margin:0 0 18px;color:var(--ink-secondary);font-size:14px;">
-            Your completed tests, scores, and proctoring reports are saved locally in this browser.
+          <div class="avatar-circle lg" style="margin:6px auto 10px;">${esc(initials(null))}</div>
+          <h1 style="margin:0 0 6px;font-size:22px;font-weight:800;">${esc(activeName)}</h1>
+          <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            <span class="status-badge completed">Private to this device</span>
+            ${state.deviceId ? `<span class="status-badge locked mono">${esc(state.deviceId)}</span>` : ''}
+          </div>
+          <p style="margin:0 0 18px;color:var(--ink-secondary);font-size:13.5px;">
+            Anyone opening this site on their own phone, laptop, or browser automatically gets a separate Device ID and sees <strong>only their own progress</strong>.
           </p>
           <div class="stat-cards-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));text-align:left;">
             <div class="card metric-card">
@@ -2219,7 +2274,67 @@ function renderAccountView() {
               <div class="metric-value mono">${stats.count ? `${stats.avgPercent}%` : '—'}</div>
             </div>
           </div>
-          <p style="margin:18px 0 0;font-size:12.5px;color:var(--ink-muted);">
+        </section>
+
+        <section class="card" style="display:flex;flex-direction:column;gap:14px;">
+          <div>
+            <h2 style="margin:0 0 3px;font-size:17px;font-weight:800;">Profiles on This Device (${profiles.length})</h2>
+            <p style="margin:0;font-size:12.5px;color:var(--ink-secondary);">
+              Sharing this phone or laptop with someone else? Add a separate profile so your attempts, reports, and Review Bank never mix.
+            </p>
+          </div>
+
+          <div class="profile-list">
+            ${profiles
+              .map((p) => {
+                const isActive = p.id === (state.activeProfile?.id || 'default');
+                const pCount = getStaticSavedAttempts(p.id).length;
+                return `
+                  <div class="profile-row ${isActive ? 'active' : ''}">
+                    <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
+                      <div class="avatar-circle sm">${esc(String(p.name || 'S').trim().charAt(0).toUpperCase() || 'S')}</div>
+                      <div style="min-width:0;">
+                        <div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(p.name)}</div>
+                        <div style="font-size:12px;color:var(--ink-muted);">${pCount} ${pCount === 1 ? 'attempt' : 'attempts'} saved</div>
+                      </div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+                      ${
+                        isActive
+                          ? `<span class="status-badge completed">Active</span>`
+                          : `<button type="button" class="btn btn-secondary btn-sm" data-switch-profile="${esc(p.id)}">Switch</button>`
+                      }
+                      ${
+                        p.id !== 'default'
+                          ? `<button type="button" class="btn btn-ghost btn-sm" style="color:var(--crimson);" data-delete-profile="${esc(p.id)}" aria-label="Remove ${esc(p.name)}">Remove</button>`
+                          : ''
+                      }
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+
+          <form id="new-profile-form" class="new-profile-form">
+            <input
+              type="text"
+              id="new-profile-input"
+              maxlength="40"
+              placeholder="New student name (e.g. Riya, Brother)..."
+              aria-label="New student profile name"
+              required
+            />
+            <button type="submit" class="btn btn-primary btn-sm">Add &amp; Switch</button>
+          </form>
+
+          <div class="notice-banner info" style="padding:11px 13px;font-size:12.5px;">
+            <div class="notice-body">
+              <strong>Why Device Storage instead of IP address?</strong>
+              <span>Two students on the same Wi-Fi/hotspot share one public IP, and mobile 4G/5G IPs change constantly. Keeping progress isolated per browser Device ID ensures your scores stay private and never clash with others.</span>
+            </div>
+          </div>
+          <p style="margin:0;font-size:12px;color:var(--ink-muted);text-align:center;">
             Exam papers are managed exclusively by the site owner.
           </p>
         </section>
@@ -2829,6 +2944,74 @@ function bindEvents() {
   document.getElementById('btn-exit-quick')?.addEventListener('click', handleExitQuickTest);
   document.querySelectorAll('[data-saved-filter]').forEach((btn) => {
     btn.addEventListener('click', () => { state.savedMistakeFilter = btn.dataset.savedFilter; render(); });
+  });
+  document.querySelectorAll('[data-topic-sort]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.topicSort = btn.dataset.topicSort || 'syllabus';
+      render();
+    });
+  });
+
+  // Local device student profiles (static GitHub Pages mode)
+  document.getElementById('new-profile-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = document.getElementById('new-profile-input');
+    const name = input?.value || '';
+    try {
+      const res = createLocalProfile(name);
+      state.activeProfile = res.profile;
+      state.localProfiles = res.profiles;
+      state.pastAttempts = res.savedAttempts;
+      state.activeAttempt = null;
+      state.selectedReportId = 'latest';
+      state.reviewStatusFilter = 'all';
+      state.reviewSubjectFilter = 'All';
+      showToast(`Switched to new profile: ${res.profile.name}`);
+      render();
+    } catch (err) {
+      showToast(err.message || 'Could not create profile.');
+    }
+  });
+  document.querySelectorAll('[data-switch-profile]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      try {
+        const res = switchLocalProfile(btn.dataset.switchProfile);
+        state.activeProfile = res.profile;
+        state.localProfiles = res.profiles;
+        state.pastAttempts = res.savedAttempts;
+        const currentAttempt = state.pastAttempts.find(
+          (a) => a.testType !== 'quick' && a.examVersion === state.exam?.examVersion && a.windowKey === state.time?.windowKey
+        );
+        state.activeAttempt = currentAttempt || null;
+        state.selectedReportId = state.pastAttempts[0]?.id || 'latest';
+        state.reviewStatusFilter = 'all';
+        state.reviewSubjectFilter = 'All';
+        showToast(`Switched to ${res.profile.name}`);
+        render();
+      } catch (err) {
+        showToast(err.message || 'Could not switch profile.');
+      }
+    });
+  });
+  document.querySelectorAll('[data-delete-profile]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.deleteProfile;
+      const target = state.localProfiles.find((p) => p.id === id);
+      if (!target) return;
+      if (!window.confirm(`Remove profile "${target.name}" and its saved attempts on this device?`)) return;
+      try {
+        const res = deleteLocalProfile(id);
+        state.activeProfile = res.profile;
+        state.localProfiles = res.profiles;
+        state.pastAttempts = res.savedAttempts;
+        state.activeAttempt = null;
+        state.selectedReportId = state.pastAttempts[0]?.id || 'latest';
+        showToast(`Removed profile: ${target.name}`);
+        render();
+      } catch (err) {
+        showToast(err.message || 'Could not remove profile.');
+      }
+    });
   });
 
   // Home filters

@@ -1047,7 +1047,7 @@ export const NEET_SYLLABUS = [
         topics: [
           'Male Reproductive System',
           'Female Reproductive System',
-          'Gametogenesis (Spermatogenesis & Oogenesis)',
+          'Gametogenesis',
           'Menstrual Cycle',
           'Fertilisation & Implantation',
           'Pregnancy & Embryonic Development',
@@ -1129,6 +1129,11 @@ export function normalizeKey(val) {
     .trim();
 }
 
+export function normalizeTopicKey(val) {
+  return normalizeKey(String(val || '').replace(/\([^)]*\)/g, ' '))
+    .replace(/\b([a-z]+)iz(ation|ations|ed|ing|e|es)\b/g, '$1is$2');
+}
+
 export function slugifyTopic(val) {
   return normalizeKey(val).replace(/\s+/g, '-').slice(0, 48) || 'topic';
 }
@@ -1172,13 +1177,13 @@ function findChapterByNameOrId(subjectHint, chapterHint, titleHint, topicsHint =
 
   // 3. Match from question topics
   for (const t of topicsHint) {
-    const tKey = normalizeKey(t);
+    const tKey = normalizeTopicKey(t);
     if (!tKey) continue;
     for (const s of searchPool) {
       const match = s.chapters.find(
         (c) =>
           normalizeKey(c.name) === tKey ||
-          c.topics.some((ct) => normalizeKey(ct) === tKey || normalizeKey(ct).includes(tKey))
+          c.topics.some((ct) => normalizeTopicKey(ct) === tKey || normalizeTopicKey(ct).includes(tKey))
       );
       if (match) return { subject: s.id, chapter: match };
     }
@@ -1231,9 +1236,9 @@ export function buildSyllabusIndex(quickTests = []) {
     for (const q of qt.questions || []) {
       const rawTopic = String(q?.topic || '').trim();
       if (!rawTopic) continue;
-      const tKey = normalizeKey(rawTopic);
+      const tKey = normalizeTopicKey(rawTopic);
       // Skip topics that just repeat the whole chapter name
-      if (tKey === normalizeKey(placement.chapterName)) continue;
+      if (tKey === normalizeTopicKey(placement.chapterName)) continue;
       if (!topicMap.has(tKey)) {
         topicMap.set(tKey, {
           name: rawTopic,
@@ -1274,13 +1279,14 @@ export function buildSyllabusIndex(quickTests = []) {
       if (tests.length > 0) subjCoveredChapters += 1;
 
       const usedTopicKeys = new Set();
-      const topics = ch.topics.map((topicName) => {
-        const tKey = normalizeKey(topicName);
+      const topics = ch.topics.map((topicName, orderIdx) => {
+        const tKey = normalizeTopicKey(topicName);
         usedTopicKeys.add(tKey);
         const pool = topicMap.get(tKey);
         return {
           name: topicName,
           slug: slugifyTopic(topicName),
+          syllabusOrder: orderIdx,
           questionCount: pool ? pool.questionIds.length : 0,
           questionIds: pool ? pool.questionIds : [],
           questions: pool ? pool.questions : [],
@@ -1291,11 +1297,13 @@ export function buildSyllabusIndex(quickTests = []) {
       });
 
       // Include any extra topic tags present in uploaded JSONs that aren't in the static list
+      let extraIdx = ch.topics.length;
       for (const [tKey, pool] of topicMap.entries()) {
         if (usedTopicKeys.has(tKey)) continue;
         topics.push({
           name: pool.name,
           slug: slugifyTopic(pool.name),
+          syllabusOrder: extraIdx++,
           questionCount: pool.questionIds.length,
           questionIds: pool.questionIds,
           questions: pool.questions,
