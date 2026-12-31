@@ -128,9 +128,12 @@ export const NEET_SYLLABUS = [
         classLevel: '11',
         unit: 'Unit 7',
         topics: [
-          'Elastic Behaviour & Stress–Strain Curve',
-          'Hooke’s Law',
-          'Young’s, Bulk & Rigidity Moduli',
+          'Young’s Modulus',
+          'Work Done in Stretching a Wire',
+          'Bulk Modulus',
+          'Rigidity Modulus',
+          'Experimental Skill',
+          'NEET Previous Year Questions (PYQ)',
         ],
       },
       {

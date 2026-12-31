@@ -1,0 +1,192 @@
+{
+  "title": "Quick Test — Mechanical Properties of Solids: NEET PYQs",
+  "description": "13-question NEET Previous Year set (52 marks, 13 mins, 2013–2024) on Mechanical Properties of Solids with step-by-step explanations · +4 correct, −1 wrong, 0 skipped.",
+  "durationMinutes": 13,
+  "testType": "quick",
+  "questions": [
+    {
+      "id": "sm-neet-q01",
+      "subject": "Physics",
+      "topic": "NEET Previous Year Questions (PYQ)",
+      "question": "[NEET 2013] The following four wires are made of the same material. Which of these will have the largest extension when the same tension is applied ?",
+      "options": [
+        "Length = 200 cm, diameter = 2 mm",
+        "Length = 300 cm, diameter = 3 mm",
+        "Length = 50 cm, diameter = 0.5 mm",
+        "Length = 100 cm, diameter = 1 mm"
+      ],
+      "answer": "C",
+      "explanation": "Extension $\\Delta l = \\frac{4FL}{\\pi D^2 Y} \\propto \\frac{L}{D^2}$ for the same tension and material. Comparing $L/D^2$ (in $\\text{cm/mm}^2$): (1) $200/4 = 50$; (2) $300/9 \\approx 33.3$; (3) $50/0.25 = 200$; (4) $100/1 = 100$. Option (3) has the largest extension."
+    },
+    {
+      "id": "sm-neet-q02",
+      "subject": "Physics",
+      "topic": "NEET Previous Year Questions (PYQ)",
+      "question": "[NEET 2013] If the ratio of diameters, lengths and Young's modulus of steel and copper wires shown in the figure are $p$, $q$ and $s$ respectively, then the corresponding ratio of increase in their lengths would be",
+      "options": [
+        "$\\frac{5q}{(7sp^2)}$",
+        "$\\frac{7q}{(5sp^2)}$",
+        "$\\frac{2q}{(5sp)}$",
+        "$\\frac{7q}{(5sp)}$"
+      ],
+      "answer": "B",
+      "explanation": "From the figure, the steel wire supports total mass $2m + 5m = 7m$ ($F_s = 7mg$), while the copper wire supports mass $5m$ ($F_c = 5mg$). Using $\\Delta l = \\frac{4FL}{\\pi D^2 Y}$, the ratio is $\\frac{\\Delta l_s}{\\Delta l_c} = \\left(\\frac{F_s}{F_c}\\right)\\left(\\frac{L_s}{L_c}\\right)\\left(\\frac{D_c}{D_s}\\right)^2\\left(\\frac{Y_c}{Y_s}\\right) = \\frac{7}{5} \\cdot q \\cdot \\frac{1}{p^2} \\cdot \\frac{1}{s} = \\frac{7q}{5sp^2}$.",
+      "image": "./images/solid-mechanics/02_NEET_Gallery/Q02/neet_q02_img_1.png",
+      "imageAlt": "Steel wire supporting mass 2m connected to copper wire supporting mass 5m"
+    },
+    {
+      "id": "sm-neet-q03",
+      "subject": "Physics",
+      "topic": "NEET Previous Year Questions (PYQ)",
+      "question": "[NEET 2019] When a block of mass $M$ is suspended by a long wire of length $L$, the length of the wire becomes $(L + l)$. The elastic potential energy stored in the extended wire is",
+      "options": [
+        "$\\frac{1}{2}MgL$",
+        "$Mgl$",
+        "$MgL$",
+        "$\\frac{1}{2}Mgl$"
+      ],
+      "answer": "D",
+      "explanation": "The elastic potential energy stored in a stretched wire is $U = \\frac{1}{2} \\times \\text{Stress} \\times \\text{Strain} \\times \\text{Volume} = \\frac{1}{2} \\times \\text{Force} \\times \\text{Extension} = \\frac{1}{2}Mgl$."
+    },
+    {
+      "id": "sm-neet-q04",
+      "subject": "Physics",
+      "topic": "NEET Previous Year Questions (PYQ)",
+      "question": "[NEET 2019] The stress-strain curves are drawn for two different materials X and Y. It is observed that the ultimate strength point and the fracture point are close to each other for material X but are far apart for material Y. Materials X and Y are likely to be (respectively)",
+      "options": [
+        "ductile and brittle",
+        "brittle and ductile",
+        "brittle and plastic",
+        "plastic and ductile"
+      ],
+      "answer": "B",
+      "explanation": "If the ultimate strength point and fracture point are close together, the material breaks with very little plastic deformation and is brittle (material X). If they are far apart, the material undergoes large plastic deformation before breaking and is ductile (material Y)."
+    },
+    {
+      "id": "sm-neet-q05",
+      "subject": "Physics",
+      "topic": "NEET Previous Year Questions (PYQ)",
+      "question": "[NEET 2018] Two wires are made of the same material and have the same volume. The first wire has cross-sectional area $A$ and the second wire has cross-sectional area $3A$. If the length of the first wire is increased by $\\Delta l$ on applying a force $F$, how much force is needed to stretch the second wire by the same amount ?",
+      "options": [
+        "9 F",
+        "6 F",
+        "4 F",
+        "F"
+      ],
+      "answer": "A",
+      "explanation": "Since both wires have the same volume $V = AL$, the lengths are $L_1 = \\frac{V}{A}$ and $L_2 = \\frac{V}{3A}$. Force $F = \\frac{YA\\Delta l}{L} = \\frac{YA^2\\Delta l}{V} \\propto A^2$ for equal $\\Delta l$, $Y$, and $V$. Hence $\\frac{F_2}{F_1} = \\left(\\frac{3A}{A}\\right)^2 = 9 \\implies F_2 = 9F$."
+    },
+    {
+      "id": "sm-neet-q06",
+      "subject": "Physics",
+      "topic": "NEET Previous Year Questions (PYQ)",
+      "question": "[NEET 2013] The bulk modulus of a spherical object is '$B$'. If it is subjected to uniform pressure '$p$', the fractional decrease in radius is",
+      "options": [
+        "$\\frac{B}{3p}$",
+        "$\\frac{3p}{B}$",
+        "$\\frac{p}{3B}$",
+        "$\\frac{p}{B}$"
+      ],
+      "answer": "C",
+      "explanation": "Bulk modulus $B = \\frac{p}{\\Delta V / V} \\implies \\frac{\\Delta V}{V} = \\frac{p}{B}$. For a sphere, $V = \\frac{4}{3}\\pi R^3 \\implies \\frac{\\Delta V}{V} = 3\\frac{\\Delta R}{R}$. Therefore, $\\frac{\\Delta R}{R} = \\frac{p}{3B}$."
+    },
+    {
+      "id": "sm-neet-q07",
+      "subject": "Physics",
+      "topic": "NEET Previous Year Questions (PYQ)",
+      "question": "[NEET 2016] A wire of length $L$ is hanging from a fixed support. The length changes to $L_1$ and $L_2$ when masses $M_1$ and $M_2$ are suspended respectively from its free end. Then $L$ is equal to",
+      "options": [
+        "$\\frac{L_1 + L_2}{2}$",
+        "$\\sqrt{L_1 L_2}$",
+        "$\\frac{L_1 M_2 + L_2 M_1}{M_1 + M_2}$",
+        "$\\frac{L_1 M_2 - L_2 M_1}{M_2 - M_1}$"
+      ],
+      "answer": "D",
+      "explanation": "Extension is proportional to the suspended weight: $L_1 - L = k M_1$ and $L_2 - L = k M_2$. Dividing gives $\\frac{L_1 - L}{L_2 - L} = \\frac{M_1}{M_2} \\implies M_2(L_1 - L) = M_1(L_2 - L) \\implies L(M_2 - M_1) = L_1 M_2 - L_2 M_1 \\implies L = \\frac{L_1 M_2 - L_2 M_1}{M_2 - M_1}$."
+    },
+    {
+      "id": "sm-neet-q08",
+      "subject": "Physics",
+      "topic": "NEET Previous Year Questions (PYQ)",
+      "question": "[NEET 2015] The Young's modulus of steel is twice that of brass. Two wires of same length and of same area of cross-section, one of steel and another of brass are suspended from the same roof. If we want the lower ends of the wires to be at the same level, then the weights added to the steel and brass wires must be in the ratio of",
+      "options": [
+        "4 : 1",
+        "1 : 1",
+        "1 : 2",
+        "2 : 1"
+      ],
+      "answer": "D",
+      "explanation": "For the lower ends to stay at the same level, both wires must have equal elongation: $\\Delta l_s = \\Delta l_b \\implies \\frac{W_s L}{A Y_s} = \\frac{W_b L}{A Y_b}$. Hence $\\frac{W_s}{W_b} = \\frac{Y_s}{Y_b} = 2 : 1$."
+    },
+    {
+      "id": "sm-neet-q09",
+      "subject": "Physics",
+      "topic": "NEET Previous Year Questions (PYQ)",
+      "question": "[NEET 2015] The approximate depth of an ocean is 2700 m. The compressibility of water is $45.4 \\times 10^{-11}\\ \\text{Pa}^{-1}$ and density of water $10^3\\ \\text{kg/m}^3$. What fractional compression of water will be obtained at the bottom of the ocean ?",
+      "options": [
+        "$1.2 \\times 10^{-2}$",
+        "$1.4 \\times 10^{-2}$",
+        "$0.8 \\times 10^{-2}$",
+        "$1.0 \\times 10^{-2}$"
+      ],
+      "answer": "A",
+      "explanation": "Excess pressure at the bottom is $\\Delta P = \\rho gh = 10^3 \\times 10 \\times 2700 = 2.7 \\times 10^7\\ \\text{Pa}$. Fractional compression $\\frac{\\Delta V}{V} = K \\Delta P = (45.4 \\times 10^{-11}) \\times (2.7 \\times 10^7) = 1.2258 \\times 10^{-2} \\approx 1.2 \\times 10^{-2}$."
+    },
+    {
+      "id": "sm-neet-q10",
+      "subject": "Physics",
+      "topic": "NEET Previous Year Questions (PYQ)",
+      "question": "[NEET 2014] Copper of fixed volume $V$ is drawn into wire of length $l$. When this wire is subjected to a constant force $F$, the extension produced in the wire is $\\Delta l$. Which of the following graphs is a straight line ?",
+      "options": [
+        "$\\Delta l$ versus $1/l$",
+        "$\\Delta l$ versus $l^2$",
+        "$\\Delta l$ versus $1/l^2$",
+        "$\\Delta l$ versus $l$"
+      ],
+      "answer": "B",
+      "explanation": "Since volume $V = Al \\implies A = \\frac{V}{l}$, the extension is $\\Delta l = \\frac{Fl}{AY} = \\frac{Fl^2}{VY}$. For fixed $F$, $V$, and $Y$, $\\Delta l \\propto l^2$, so the graph of $\\Delta l$ versus $l^2$ is a straight line."
+    },
+    {
+      "id": "sm-neet-q11",
+      "subject": "Physics",
+      "topic": "NEET Previous Year Questions (PYQ)",
+      "question": "[NEET 2022] Given below are two statements: One is labelled as Assertion (A) and the other is labelled as Reason (R).\n\nAssertion (A) : The stretching of a spring is determined by the shear modulus of the material of the spring.\nReason (R) : A coil spring of copper has more tensile strength than a steel spring of same dimensions.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
+      "options": [
+        "(A) is true but (R) is false",
+        "(A) is false but (R) is true",
+        "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+        "Both (A) and (R) are true and (R) is not the correct explanation of (A)"
+      ],
+      "answer": "A",
+      "explanation": "Assertion (A) is true: stretching a helical coil spring primarily twists the wire, producing shear deformation governed by the shear modulus (modulus of rigidity) of its material. Reason (R) is false: steel has a significantly higher tensile strength and Young's modulus than copper of the same dimensions."
+    },
+    {
+      "id": "sm-neet-q12",
+      "subject": "Physics",
+      "topic": "NEET Previous Year Questions (PYQ)",
+      "question": "[NEET 2023] Let a wire be suspended from the ceiling (rigid support) and stretched by a weight $W$ attached at its free end. The longitudinal stress at any point of cross-sectional area $A$ of the wire is",
+      "options": [
+        "Zero",
+        "$2W/A$",
+        "$W/A$",
+        "$W/2A$"
+      ],
+      "answer": "C",
+      "explanation": "For a light wire in static equilibrium under a suspended weight $W$, the internal restoring tension at every cross-section equals $W$. Therefore, longitudinal stress at any cross-section of area $A$ is $\\frac{W}{A}$."
+    },
+    {
+      "id": "sm-neet-q13",
+      "subject": "Physics",
+      "topic": "NEET Previous Year Questions (PYQ)",
+      "question": "[NEET 2024] The maximum elongation of a steel wire of 1 m length if the elastic limit of steel and its Young's modulus, respectively, are $8 \\times 10^8\\ \\text{N m}^{-2}$ and $2 \\times 10^{11}\\ \\text{N m}^{-2}$ is",
+      "options": [
+        "40 mm",
+        "8 mm",
+        "4 mm",
+        "0.4 mm"
+      ],
+      "answer": "C",
+      "explanation": "At the elastic limit, maximum strain is $\\frac{\\Delta L_{\\max}}{L} = \\frac{\\sigma_{\\text{limit}}}{Y} = \\frac{8 \\times 10^8}{2 \\times 10^{11}} = 4 \\times 10^{-3}$. For $L = 1\\ \\text{m}$, $\\Delta L_{\\max} = 4 \\times 10^{-3}\\ \\text{m} = 4\\ \\text{mm}$."
+    }
+  ]
+}

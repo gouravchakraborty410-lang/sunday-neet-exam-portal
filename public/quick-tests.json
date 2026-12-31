@@ -16,6 +16,22 @@
     "difficulty": "mixed"
   },
   {
+    "id": "solid-mechanics-ex1",
+    "file": "quick-test-solid-mechanics-ex1.json",
+    "subject": "Physics",
+    "chapterId": "phy-mechanical-solids",
+    "chapter": "Mechanical Properties of Solids",
+    "difficulty": "mixed"
+  },
+  {
+    "id": "solid-mechanics-pyq",
+    "file": "quick-test-solid-mechanics-pyq.json",
+    "subject": "Physics",
+    "chapterId": "phy-mechanical-solids",
+    "chapter": "Mechanical Properties of Solids",
+    "difficulty": "mixed"
+  },
+  {
     "id": "human-reproduction",
     "file": "quick-test.json",
     "subject": "Zoology",

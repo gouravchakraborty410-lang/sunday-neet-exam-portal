@@ -1,0 +1,988 @@
+{
+  "title": "Quick Test — Mechanical Properties of Solids: Exercise 1",
+  "description": "69-question chapter sheet (276 marks, 69 mins) covering Young’s Modulus, Work Done, Bulk & Rigidity Moduli, and Experimental Skills with step-by-step explanations · +4 correct, −1 wrong, 0 skipped.",
+  "durationMinutes": 69,
+  "testType": "quick",
+  "questions": [
+    {
+      "id": "sm-ex1-q01",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "The increase in length is $l$ of a wire of length $L$ by the longitudinal stress. Then the stress is proportional to",
+      "options": [
+        "$L/l$",
+        "$l/L$",
+        "$l \\times L$",
+        "$l^2 \\times L$"
+      ],
+      "answer": "B",
+      "explanation": "By Hooke's law within the elastic limit, longitudinal stress is directly proportional to longitudinal strain: $\\text{Stress} = Y \\times \\text{Strain} = Y \\frac{l}{L}$. Hence, stress is proportional to $l/L$."
+    },
+    {
+      "id": "sm-ex1-q02",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "The dimensions of four wires of the same material are given below. In which wire the increase in length will be maximum when the same tension is applied",
+      "options": [
+        "Length 100 cm, Diameter 1 mm",
+        "Length 200 cm, Diameter 2 mm",
+        "Length 300 cm, Diameter 3 mm",
+        "Length 50 cm, Diameter 0.5 mm"
+      ],
+      "answer": "D",
+      "explanation": "Elongation $\\Delta l = \\frac{FL}{AY} = \\frac{4FL}{\\pi D^2 Y}$. For the same material ($Y$) and tension ($F$), $\\Delta l \\propto \\frac{L}{D^2}$. Computing $L/D^2$ (in $\\text{cm/mm}^2$): (1) $100/1^2 = 100$; (2) $200/2^2 = 50$; (3) $300/3^2 \\approx 33.3$; (4) $50/0.5^2 = 200$. Thus, option (4) gives the maximum extension."
+    },
+    {
+      "id": "sm-ex1-q03",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "Young's modulus depends upon",
+      "options": [
+        "Stress applied on material",
+        "Strain produced in material",
+        "Temperature of material",
+        "All of these"
+      ],
+      "answer": "C",
+      "explanation": "Young's modulus $Y$ is an intrinsic property of the material and is independent of the applied stress, strain, or dimensions within the elastic limit. However, it depends on the nature of the material and its temperature (generally decreasing as temperature rises)."
+    },
+    {
+      "id": "sm-ex1-q04",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "The Young's modulus of a wire of length $L$ and radius $r$ is $Y$. If the length and radius are reduced to $L/2$ and $r/2$, then its Young's modulus will be",
+      "options": [
+        "$Y/2$",
+        "$Y$",
+        "$2Y$",
+        "$4Y$"
+      ],
+      "answer": "B",
+      "explanation": "Young's modulus is a characteristic property of the material and does not depend on the length or radius of the wire. Therefore, reducing $L$ and $r$ leaves Young's modulus unchanged at $Y$."
+    },
+    {
+      "id": "sm-ex1-q05",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "A beam of metal supported at the two ends is loaded at the centre. The depression at the centre is proportional to",
+      "options": [
+        "$Y^2$",
+        "$Y$",
+        "$1/Y$",
+        "$1/Y^2$"
+      ],
+      "answer": "C",
+      "explanation": "For a beam of length $L$, breadth $b$, and depth $d$ supported at its ends and loaded at the centre by weight $W$, the central depression is $\\delta = \\frac{WL^3}{4Ybd^3}$. Hence $\\delta \\propto \\frac{1}{Y}$."
+    },
+    {
+      "id": "sm-ex1-q06",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "A uniform rod of mass $m$, length $L$, area of cross-section $A$ and Young's modulus $Y$ hangs from the ceiling. Its elongation under its own weight will be",
+      "options": [
+        "zero",
+        "$\\frac{mgL}{2AY}$",
+        "$\\frac{mgL}{AY}$",
+        "$\\frac{2mgL}{AY}$"
+      ],
+      "answer": "B",
+      "explanation": "At distance $x$ from the free lower end, the tension due to the hanging segment below is $T(x) = \\frac{mg}{L}x$. Integrating elongation over the rod: $\\Delta L = \\int_0^L \\frac{T(x)\\,dx}{AY} = \\frac{mg}{LAY}\\int_0^L x\\,dx = \\frac{mgL}{2AY}$."
+    },
+    {
+      "id": "sm-ex1-q07",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "A wire is loaded by 6 kg at its one end, the increase in length is 12 mm. If the radius of the wire is doubled and all other magnitudes are unchanged, then increase in length will be",
+      "options": [
+        "6 mm",
+        "3 mm",
+        "24 mm",
+        "48 mm"
+      ],
+      "answer": "B",
+      "explanation": "Elongation $\\Delta l = \\frac{FL}{\\pi r^2 Y} \\propto \\frac{1}{r^2}$ when $F$, $L$, and $Y$ are unchanged. Doubling the radius ($r' = 2r$) reduces elongation by a factor of $2^2 = 4$, giving $\\Delta l' = \\frac{12}{4} = 3\\ \\text{mm}$."
+    },
+    {
+      "id": "sm-ex1-q08",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "On increasing the length by 0.5 mm in a steel wire of length 2 m and area of cross-section $2\\ \\text{mm}^2$, the force required is ($Y$ for steel $= 2.2 \\times 10^{11}\\ \\text{N/m}^2$)",
+      "options": [
+        "$1.1 \\times 10^5\\ \\text{N}$",
+        "$1.1 \\times 10^4\\ \\text{N}$",
+        "$1.1 \\times 10^3\\ \\text{N}$",
+        "$1.1 \\times 10^2\\ \\text{N}$"
+      ],
+      "answer": "D",
+      "explanation": "Given $\\Delta l = 0.5\\ \\text{mm} = 5 \\times 10^{-4}\\ \\text{m}$, $L = 2\\ \\text{m}$, $A = 2\\ \\text{mm}^2 = 2 \\times 10^{-6}\\ \\text{m}^2$, and $Y = 2.2 \\times 10^{11}\\ \\text{N/m}^2$. Force $F = \\frac{YA\\Delta l}{L} = \\frac{2.2 \\times 10^{11} \\times 2 \\times 10^{-6} \\times 5 \\times 10^{-4}}{2} = 110\\ \\text{N} = 1.1 \\times 10^2\\ \\text{N}$."
+    },
+    {
+      "id": "sm-ex1-q09",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "A stress of $3.18 \\times 10^8\\ \\text{N m}^{-2}$ is applied to a steel rod of length 1 m along its length. Its Young's modulus is $2 \\times 10^{11}\\ \\text{N m}^{-2}$. Then the elongation produced in the rod in mm is",
+      "options": [
+        "3.18",
+        "6.36",
+        "5.18",
+        "1.59"
+      ],
+      "answer": "D",
+      "explanation": "Strain $\\frac{\\Delta L}{L} = \\frac{\\text{Stress}}{Y} = \\frac{3.18 \\times 10^8}{2 \\times 10^{11}} = 1.59 \\times 10^{-3}$. For $L = 1\\ \\text{m}$, elongation $\\Delta L = 1.59 \\times 10^{-3}\\ \\text{m} = 1.59\\ \\text{mm}$."
+    },
+    {
+      "id": "sm-ex1-q10",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "The Young's modulus of a wire is numerically equal to the stress which will",
+      "options": [
+        "not change the length of the wire",
+        "double the length of the wire",
+        "increase the length by 50%",
+        "change the radius of the wire to half"
+      ],
+      "answer": "B",
+      "explanation": "From $Y = \\frac{\\text{Stress}}{\\Delta L / L}$, we get $Y = \\text{Stress}$ when $\\frac{\\Delta L}{L} = 1$, i.e., $\\Delta L = L$, which means the final length becomes $L + L = 2L$ (double the original length)."
+    },
+    {
+      "id": "sm-ex1-q11",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "The temperature of a wire is doubled. The Young's modulus of elasticity",
+      "options": [
+        "will also double",
+        "will become four times",
+        "will remain same",
+        "will decrease"
+      ],
+      "answer": "D",
+      "explanation": "As temperature increases, interatomic spacing increases and interatomic binding forces weaken, making the material easier to deform. Hence, Young's modulus of elasticity decreases with increasing temperature."
+    },
+    {
+      "id": "sm-ex1-q12",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "A steel wire of cross-sectional area $3 \\times 10^{-6}\\ \\text{m}^2$ can withstand a maximum strain of $10^{-3}$. Young's modulus of steel is $2 \\times 10^{11}\\ \\text{N/m}^2$. The maximum mass the wire can hold is (Take $g = 10\\ \\text{m/s}^2$)",
+      "options": [
+        "40 kg",
+        "60 kg",
+        "80 kg",
+        "100 kg"
+      ],
+      "answer": "B",
+      "explanation": "Maximum tension $F_{\\max} = Y \\times \\text{Strain}_{\\max} \\times A = 2 \\times 10^{11} \\times 10^{-3} \\times 3 \\times 10^{-6} = 600\\ \\text{N}$. Maximum mass $m = \\frac{F_{\\max}}{g} = \\frac{600}{10} = 60\\ \\text{kg}$."
+    },
+    {
+      "id": "sm-ex1-q13",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "There are two wires of same material and same length while the diameter of second wire is 2 times the diameter of first wire, then ratio of extension produced in the wires by applying same load will be",
+      "options": [
+        "1 : 1",
+        "2 : 2",
+        "1 : 2",
+        "4 : 1"
+      ],
+      "answer": "D",
+      "explanation": "For same material ($Y$), length ($L$), and load ($F$), extension $\\Delta l = \\frac{4FL}{\\pi D^2 Y} \\propto \\frac{1}{D^2}$. Given $D_2 = 2D_1$, $\\frac{\\Delta l_1}{\\Delta l_2} = \\left(\\frac{D_2}{D_1}\\right)^2 = \\left(\\frac{2}{1}\\right)^2 = 4 : 1$."
+    },
+    {
+      "id": "sm-ex1-q14",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "When the length of a wire having cross-section area $10^{-6}\\ \\text{m}^2$ is stretched by 0.1%, then tension in it is 100 N. Young's modulus of material of the wire is",
+      "options": [
+        "$10^{12}\\ \\text{N/m}^2$",
+        "$10^2\\ \\text{N/m}^2$",
+        "$10^{10}\\ \\text{N/m}^2$",
+        "$10^{11}\\ \\text{N/m}^2$"
+      ],
+      "answer": "D",
+      "explanation": "Strain $= 0.1\\% = \\frac{0.1}{100} = 10^{-3}$, stress $= \\frac{F}{A} = \\frac{100}{10^{-6}} = 10^8\\ \\text{N/m}^2$. Young's modulus $Y = \\frac{\\text{Stress}}{\\text{Strain}} = \\frac{10^8}{10^{-3}} = 10^{11}\\ \\text{N/m}^2$."
+    },
+    {
+      "id": "sm-ex1-q15",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "Steel and copper wire of same length and diameter are stretched by the same weight one after the other. Young's modulus of steel and copper are $2 \\times 10^{11}\\ \\text{N/m}^2$ and $1.2 \\times 10^{11}\\ \\text{N/m}^2$. The ratio of increase in length",
+      "options": [
+        "$\\frac{2}{5}$",
+        "$\\frac{3}{5}$",
+        "$\\frac{5}{4}$",
+        "$\\frac{5}{2}$"
+      ],
+      "answer": "B",
+      "explanation": "Since $F$, $L$, and $A$ are identical for both wires, $\\Delta l = \\frac{FL}{AY} \\propto \\frac{1}{Y}$. Thus $\\frac{\\Delta l_{\\text{steel}}}{\\Delta l_{\\text{copper}}} = \\frac{Y_{\\text{copper}}}{Y_{\\text{steel}}} = \\frac{1.2 \\times 10^{11}}{2 \\times 10^{11}} = \\frac{3}{5}$."
+    },
+    {
+      "id": "sm-ex1-q16",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "In steel, the Young's modulus and the strain at the breaking point are $2 \\times 10^{11}\\ \\text{N/m}^2$ and 0.15 respectively. The stress at the breaking point for steel is therefore",
+      "options": [
+        "$1.33 \\times 10^{11}\\ \\text{N/m}^2$",
+        "$1.33 \\times 10^{12}\\ \\text{N/m}^2$",
+        "$7.5 \\times 10^{-13}\\ \\text{N/m}^2$",
+        "$3 \\times 10^{10}\\ \\text{N/m}^2$"
+      ],
+      "answer": "D",
+      "explanation": "Stress $= Y \\times \\text{Strain} = (2 \\times 10^{11}) \\times 0.15 = 3 \\times 10^{10}\\ \\text{N/m}^2$."
+    },
+    {
+      "id": "sm-ex1-q17",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "A force $F$ is applied on the wire of radius $r$ and length $L$ and change in the length of the wire is $l$. If the same force $F$ is applied on the wire of the same material and radius $2r$ and length $2L$, then the change in length of the wire is",
+      "options": [
+        "$l$",
+        "$2l$",
+        "$\\frac{l}{2}$",
+        "$4l$"
+      ],
+      "answer": "C",
+      "explanation": "Elongation $\\Delta L = \\frac{FL}{\\pi r^2 Y} \\propto \\frac{L}{r^2}$. With $L' = 2L$ and $r' = 2r$: $l' = l \\cdot \\frac{2L}{L} \\cdot \\left(\\frac{r}{2r}\\right)^2 = l \\cdot \\frac{2}{4} = \\frac{l}{2}$."
+    },
+    {
+      "id": "sm-ex1-q18",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "A bar is subjected to axial forces as shown. If the modulus of elasticity of the bar is $E$ and $A$ is its cross-section area. Its elongation will be",
+      "options": [
+        "$\\frac{Fl}{AE}$",
+        "$\\frac{2Fl}{AE}$",
+        "$\\frac{3Fl}{AE}$",
+        "$\\frac{4Fl}{AE}$"
+      ],
+      "answer": "D",
+      "explanation": "The bar is in equilibrium ($3F$ left $= 2F + F$ right). Splitting it into two segments of length $l$: the left segment carries tensile force $T_1 = 3F$ (giving $\\Delta l_1 = \\frac{3Fl}{AE}$) and the right segment carries tensile force $T_2 = F$ (giving $\\Delta l_2 = \\frac{Fl}{AE}$). Total elongation $= \\Delta l_1 + \\Delta l_2 = \\frac{3Fl}{AE} + \\frac{Fl}{AE} = \\frac{4Fl}{AE}$.",
+      "image": "./images/solid-mechanics/01_Exercise_1/Q18/q18_img_1.png",
+      "imageAlt": "Bar of two segments of length l subjected to axial forces 3F left, 2F right, and F right"
+    },
+    {
+      "id": "sm-ex1-q19",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "A vertical hanging bar of length $l$ and mass $m$ per unit length carries a load of mass $M$ at lower end, its upper end is clamped to a rigid support. The tensile stress at distance $x$ from support is ($A \\to$ area of cross-section of bar)",
+      "options": [
+        "$\\frac{Mg + mg(l - x)}{A}$",
+        "$\\frac{Mg}{A}$",
+        "$\\frac{Mg + mgl}{A}$",
+        "$\\frac{(M + m)gx}{Al}$"
+      ],
+      "answer": "A",
+      "explanation": "The portion of the bar below a point at distance $x$ from the top support has length $(l - x)$ and mass $m(l - x)$. The total weight supported at that cross-section is $T = Mg + mg(l - x)$, so tensile stress is $\\frac{T}{A} = \\frac{Mg + mg(l - x)}{A}$."
+    },
+    {
+      "id": "sm-ex1-q20",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "Two wires of copper having the length in the ratio 4 : 1 and their radii ratio as 1 : 4 are stretched by the same force. The ratio of longitudinal strain in the two will be",
+      "options": [
+        "1 : 16",
+        "16 : 1",
+        "1 : 64",
+        "64 : 1"
+      ],
+      "answer": "B",
+      "explanation": "Longitudinal strain $= \\frac{\\text{Stress}}{Y} = \\frac{F}{\\pi r^2 Y}$. For the same force $F$ and same material $Y$, strain is independent of length and varies as $\\frac{1}{r^2}$. Given $r_1 : r_2 = 1 : 4$, $\\frac{\\text{Strain}_1}{\\text{Strain}_2} = \\left(\\frac{r_2}{r_1}\\right)^2 = \\left(\\frac{4}{1}\\right)^2 = 16 : 1$."
+    },
+    {
+      "id": "sm-ex1-q21",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "A stress of $10^6\\ \\text{N m}^{-2}$ is required for breaking a material. If the density of the material is $3 \\times 10^3\\ \\text{kg m}^{-3}$, then what should be the length of the wire made of this material so that it breaks under its own weight ?",
+      "options": [
+        "10 m",
+        "33.3 m",
+        "5 m",
+        "66.6 m"
+      ],
+      "answer": "B",
+      "explanation": "The maximum stress due to a hanging wire's own weight occurs at the top support: $\\sigma = \\frac{mg}{A} = \\frac{(\\rho A L)g}{A} = \\rho g L$. Setting $\\sigma = 10^6\\ \\text{N m}^{-2}$ with $\\rho = 3 \\times 10^3\\ \\text{kg m}^{-3}$ and $g = 10\\ \\text{m/s}^2$: $L = \\frac{10^6}{3 \\times 10^3 \\times 10} = \\frac{100}{3} \\approx 33.3\\ \\text{m}$."
+    },
+    {
+      "id": "sm-ex1-q22",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "The stress versus strain graphs for wires of two materials A and B are as shown in the figure. If $Y_A$ and $Y_B$ are the Young's moduli of the material, then",
+      "options": [
+        "$Y_B = 2Y_A$",
+        "$Y_A = 2Y_A$",
+        "$Y_B = 3Y_A$",
+        "$Y_A = 3Y_B$"
+      ],
+      "answer": "D",
+      "explanation": "The slope of a stress-versus-strain graph equals Young's modulus: $Y = \\tan\\theta$. From the graph, $Y_A = \\tan 60^\\circ = \\sqrt{3}$ and $Y_B = \\tan 30^\\circ = \\frac{1}{\\sqrt{3}}$. Thus $\\frac{Y_A}{Y_B} = \\frac{\\sqrt{3}}{1/\\sqrt{3}} = 3 \\implies Y_A = 3Y_B$.",
+      "image": "./images/solid-mechanics/01_Exercise_1/Q22/q22_img_1.png",
+      "imageAlt": "Stress versus strain graphs for wires A (60 degrees) and B (30 degrees)"
+    },
+    {
+      "id": "sm-ex1-q23",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "If longitudinal strain for a wire is 0.03 and its Poisson's ratio is 0.5, then its lateral strain is",
+      "options": [
+        "0.003",
+        "0.0075",
+        "0.015",
+        "0.4"
+      ],
+      "answer": "C",
+      "explanation": "Poisson's ratio $\\sigma = \\frac{\\text{Lateral strain}}{\\text{Longitudinal strain}}$. Therefore, $\\text{Lateral strain} = \\sigma \\times \\text{Longitudinal strain} = 0.5 \\times 0.03 = 0.015$."
+    },
+    {
+      "id": "sm-ex1-q24",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "An aluminum rod (Young's modulus $= 7 \\times 10^9\\ \\text{N/m}^2$) has a breaking strain of 0.2%. The minimum cross-sectional area of the rod in order to support a load of $10^4$ Newton's is",
+      "options": [
+        "$1 \\times 10^{-2}\\ \\text{m}^2$",
+        "$1.4 \\times 10^{-3}\\ \\text{m}^2$",
+        "$3.5 \\times 10^{-3}\\ \\text{m}^2$",
+        "$7.1 \\times 10^{-4}\\ \\text{m}^2$"
+      ],
+      "answer": "D",
+      "explanation": "Breaking stress $\\sigma_{\\max} = Y \\times \\text{Breaking strain} = (7 \\times 10^9) \\times \\frac{0.2}{100} = 1.4 \\times 10^7\\ \\text{N/m}^2$. Minimum area $A_{\\min} = \\frac{F}{\\sigma_{\\max}} = \\frac{10^4}{1.4 \\times 10^7} \\approx 7.14 \\times 10^{-4}\\ \\text{m}^2 \\approx 7.1 \\times 10^{-4}\\ \\text{m}^2$."
+    },
+    {
+      "id": "sm-ex1-q25",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "A weight of 200 kg is suspended by vertical wire of length 600.5 cm. The area of cross-section of wire is $1\\ \\text{mm}^2$. When the load is removed, the wire contracts by 0.5 cm. The Young's modulus of the material of wire will be",
+      "options": [
+        "$2.35 \\times 10^{12}\\ \\text{N/m}^2$",
+        "$1.4 \\times 10^{-3}\\ \\text{m}^2$",
+        "$3.5 \\times 10^{-3}\\ \\text{m}^2$",
+        "$7.1 \\times 10^{-4}\\ \\text{m}^2$"
+      ],
+      "answer": "A",
+      "explanation": "Original (unstretched) length $L = 600.5 - 0.5 = 600\\ \\text{cm} = 6\\ \\text{m}$, elongation $\\Delta L = 0.5\\ \\text{cm} = 5 \\times 10^{-3}\\ \\text{m}$, area $A = 1\\ \\text{mm}^2 = 10^{-6}\\ \\text{m}^2$, and force $F = mg = 200 \\times 9.8 = 1960\\ \\text{N}$. Hence $Y = \\frac{FL}{A\\Delta L} = \\frac{1960 \\times 6}{10^{-6} \\times 5 \\times 10^{-3}} = 2.352 \\times 10^{12}\\ \\text{N/m}^2 \\approx 2.35 \\times 10^{12}\\ \\text{N/m}^2$."
+    },
+    {
+      "id": "sm-ex1-q26",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "A wire elongates by $l$ mm when a load $W$ is hanged from it. If the wire goes over a pulley and two weights $W$ each are hung at the two ends, the elongation of the wire will be (in mm)",
+      "options": [
+        "$2l$",
+        "zero",
+        "$l/2$",
+        "$l$"
+      ],
+      "answer": "D",
+      "explanation": "When one end is fixed to a ceiling and load $W$ hangs from the other end, the tension throughout the wire is $T = W$, producing elongation $l$. When the same wire passes over a pulley with weights $W$ at both ends, the tension throughout the wire is still $T = W$ (each end acts as a reaction of $W$ for the other), so the total elongation remains $l$."
+    },
+    {
+      "id": "sm-ex1-q27",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "The ratio of diameters of two wires of same material is $n : 1$. The length of wires are 4 m each. On applying the same load, the increase in length of thin wire will be",
+      "options": [
+        "$n^2$ times",
+        "$n$ times",
+        "$2n$ times",
+        "None of these"
+      ],
+      "answer": "A",
+      "explanation": "For the same load, length, and material, $\\Delta l \\propto \\frac{1}{D^2}$. With $D_{\\text{thick}} / D_{\\text{thin}} = n / 1$, we get $\\frac{\\Delta l_{\\text{thin}}}{\\Delta l_{\\text{thick}}} = \\left(\\frac{D_{\\text{thick}}}{D_{\\text{thin}}}\\right)^2 = n^2$. Thus the thin wire elongates $n^2$ times as much."
+    },
+    {
+      "id": "sm-ex1-q28",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "Two wires A and B of same materials. Their lengths in the ratio 1 : 2 and diameters are in the ratio 2 : 1 when stretched by force $F_A$ & $F_B$ respectively they get equal increase in their lengths. Then the ratio $F_A / F_B$ should be",
+      "options": [
+        "1 : 2",
+        "1 : 1",
+        "2 : 1",
+        "8 : 1"
+      ],
+      "answer": "D",
+      "explanation": "From $\\Delta l = \\frac{4FL}{\\pi D^2 Y}$, equal $\\Delta l$ and same $Y$ imply $F \\propto \\frac{D^2}{L}$. Hence $\\frac{F_A}{F_B} = \\left(\\frac{D_A}{D_B}\\right)^2 \\left(\\frac{L_B}{L_A}\\right) = \\left(\\frac{2}{1}\\right)^2 \\left(\\frac{2}{1}\\right) = 8 : 1$."
+    },
+    {
+      "id": "sm-ex1-q29",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "A wire of cross section $4\\ \\text{mm}^2$ is stretched by 0.1 mm by a certain weight. How far (length) will be wire of same material and length but the area of $8\\ \\text{mm}^2$ stretch under the action of same force",
+      "options": [
+        "0.05 mm",
+        "0.10 mm",
+        "0.15 mm",
+        "0.20 mm"
+      ],
+      "answer": "A",
+      "explanation": "For the same force, length, and material, $\\Delta l = \\frac{FL}{AY} \\propto \\frac{1}{A}$. Doubling the cross-sectional area from $4\\ \\text{mm}^2$ to $8\\ \\text{mm}^2$ halves the extension: $\\Delta l_2 = 0.1 \\times \\frac{4}{8} = 0.05\\ \\text{mm}$."
+    },
+    {
+      "id": "sm-ex1-q30",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "Figure shows graph between stress and strain for a uniform wire at two different temperatures. Then",
+      "options": [
+        "$T_1 > T_2$",
+        "$T_2 > T_1$",
+        "$T_1 = T_2$",
+        "None of these"
+      ],
+      "answer": "A",
+      "explanation": "The slope of the stress-strain graph gives Young's modulus $Y$. From the graph, the line for $T_2$ has a steeper slope than that for $T_1$, so $Y(T_2) > Y(T_1)$. Since Young's modulus decreases as temperature increases, $T_1 > T_2$.",
+      "image": "./images/solid-mechanics/01_Exercise_1/Q30/q30_img_1.png",
+      "imageAlt": "Stress versus strain graph for a uniform wire at temperatures T1 and T2"
+    },
+    {
+      "id": "sm-ex1-q31",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "A copper wire of length 4.0 m and area of cross-section $1.2\\ \\text{cm}^2$ is stretched with force of $4.8 \\times 10^3\\ \\text{N}$. If Young's modulus for copper is $1.2 \\times 10^{11}\\ \\text{N/m}^2$, the increase in the length of the wire will be",
+      "options": [
+        "1.33 mm",
+        "1.33 cm",
+        "2.66 mm",
+        "2.66 cm"
+      ],
+      "answer": "A",
+      "explanation": "Given $L = 4.0\\ \\text{m}$, $A = 1.2\\ \\text{cm}^2 = 1.2 \\times 10^{-4}\\ \\text{m}^2$, $F = 4.8 \\times 10^3\\ \\text{N}$, and $Y = 1.2 \\times 10^{11}\\ \\text{N/m}^2$. Increase in length $\\Delta L = \\frac{FL}{AY} = \\frac{4.8 \\times 10^3 \\times 4.0}{1.2 \\times 10^{-4} \\times 1.2 \\times 10^{11}} = \\frac{19.2 \\times 10^3}{1.44 \\times 10^7} = 1.33 \\times 10^{-3}\\ \\text{m} = 1.33\\ \\text{mm}$."
+    },
+    {
+      "id": "sm-ex1-q32",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "A wire of length $L$ and radius $r$ is rigidly fixed at one end. On stretching the other end of the wire with a force $F$, the increase in its length is $l$. If another wire of same material but of length $2L$ and radius $2r$ is stretched with a force of $2F$, the increase in its length will be",
+      "options": [
+        "$l$",
+        "$2l$",
+        "$\\frac{l}{2}$",
+        "$\\frac{l}{4}$"
+      ],
+      "answer": "A",
+      "explanation": "Using $\\Delta l = \\frac{FL}{\\pi r^2 Y}$: for the second wire, $F' = 2F$, $L' = 2L$, and $r' = 2r$, so $l' = \\frac{(2F)(2L)}{\\pi (2r)^2 Y} = \\frac{4}{4}\\frac{FL}{\\pi r^2 Y} = l$."
+    },
+    {
+      "id": "sm-ex1-q33",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "A steel ring of radius $r$ and cross-section area '$A$' is fitted on to a wooden disc of radius $R$ ($R > r$). If Young's modulus be $E$, then the force with which the steel ring is expanded is",
+      "options": [
+        "$AE\\frac{R}{r}$",
+        "$AE\\left(\\frac{R - r}{r}\\right)$",
+        "$\\frac{E}{A}\\left(\\frac{R - r}{A}\\right)$",
+        "$\\frac{Er}{Ar}$"
+      ],
+      "answer": "B",
+      "explanation": "The circumference of the ring increases from $2\\pi r$ to $2\\pi R$, so longitudinal strain is $\\frac{\\Delta L}{L} = \\frac{2\\pi(R - r)}{2\\pi r} = \\frac{R - r}{r}$. Tensile force in the ring is $F = A \\times \\text{Stress} = AE\\left(\\frac{R - r}{r}\\right)$."
+    },
+    {
+      "id": "sm-ex1-q34",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "A force of $10^3$ newton stretches the length of a hanging wire by 1 millimetre. The force required to stretch a wire of same material and length but having four times the diameter by 1 millimetre is",
+      "options": [
+        "$4 \\times 10^3\\ \\text{N}$",
+        "$16 \\times 10^3\\ \\text{N}$",
+        "$\\frac{1}{4} \\times 10^3\\ \\text{N}$",
+        "$\\frac{1}{16} \\times 10^3\\ \\text{N}$"
+      ],
+      "answer": "B",
+      "explanation": "From $F = \\frac{Y A \\Delta l}{L} = \\frac{Y (\\pi D^2/4) \\Delta l}{L}$, for the same material, length, and extension $\\Delta l$, $F \\propto D^2$. When diameter is quadrupled ($D' = 4D$), $F' = 4^2 F = 16 \\times 10^3\\ \\text{N}$."
+    },
+    {
+      "id": "sm-ex1-q35",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "The length of an elastic string is $a$ metre when the longitudinal tension is 4 N and $b$ metre when the longitudinal tension is 5 N. The length of the string in metre when the longitudinal tension is 9 N is",
+      "options": [
+        "$a - b$",
+        "$5b - 4a$",
+        "$2b - \\frac{1}{4}a$",
+        "$(4a - 3b)$"
+      ],
+      "answer": "B",
+      "explanation": "Let natural length be $l_0$ and stiffness constant be $k = \\frac{YA}{l_0}$, so $T = k(l - l_0)$. Then $4 = k(a - l_0)$ and $5 = k(b - l_0)$. Subtracting gives $1 = k(b - a)$, so each $1\\ \\text{N}$ increases length by $(b - a)$. At $T = 9\\ \\text{N}$ (which is $4\\ \\text{N}$ above $5\\ \\text{N}$), the length is $l = b + 4(b - a) = 5b - 4a$."
+    },
+    {
+      "id": "sm-ex1-q36",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "A 5 m long aluminium wire ($Y = 7 \\times 10^{10}\\ \\text{N/m}^2$) of diameter 3 mm supports 40 kg. In order to have the same elongation in a copper wire ($Y = 12 \\times 10^{10}\\ \\text{N/m}^2$) of the same length under the same weight, the diameter should now be, in mm.",
+      "options": [
+        "1.75",
+        "1.5",
+        "2.3",
+        "5.0"
+      ],
+      "answer": "C",
+      "explanation": "For equal elongation $\\Delta l = \\frac{4FL}{\\pi D^2 Y}$ with the same $F$ and $L$, $D^2 Y = \\text{constant}$. Thus $D_{\\text{Cu}} = D_{\\text{Al}}\\sqrt{\\frac{Y_{\\text{Al}}}{Y_{\\text{Cu}}}} = 3\\sqrt{\\frac{7}{12}} \\approx 3 \\times 0.764 \\approx 2.29\\ \\text{mm} \\approx 2.3\\ \\text{mm}$."
+    },
+    {
+      "id": "sm-ex1-q37",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "The Poisson's ratio cannot have the value",
+      "options": [
+        "0.7",
+        "0.2",
+        "0.1",
+        "0.5"
+      ],
+      "answer": "A",
+      "explanation": "The theoretical bounds for Poisson's ratio of an isotropic elastic material are $-1 \\le \\sigma \\le 0.5$. Therefore, a value of $0.7$ (exceeding $0.5$) is impossible."
+    },
+    {
+      "id": "sm-ex1-q38",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "The value of Poisson's ratio lies between",
+      "options": [
+        "$-1$ to $\\frac{1}{2}$",
+        "$-\\frac{3}{4}$ to $-\\frac{1}{2}$",
+        "$-\\frac{1}{2}$ to $1$",
+        "1 to 2"
+      ],
+      "answer": "A",
+      "explanation": "From elasticity relations $Y = 3B(1 - 2\\sigma) = 2G(1 + \\sigma)$, positivity of $Y$, $B$, and $G$ requires $1 - 2\\sigma \\ge 0 \\implies \\sigma \\le \\frac{1}{2}$ and $1 + \\sigma \\ge 0 \\implies \\sigma \\ge -1$. Thus $-1 \\le \\sigma \\le \\frac{1}{2}$."
+    },
+    {
+      "id": "sm-ex1-q39",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "A material has Poisson's ratio 0.50. If a uniform rod of it suffers a longitudinal strain of $2 \\times 10^{-3}$, then the percentage change in volume is",
+      "options": [
+        "0.6",
+        "0.4",
+        "0.2",
+        "Zero"
+      ],
+      "answer": "D",
+      "explanation": "For small strains, volumetric strain is $\\frac{\\Delta V}{V} = (1 - 2\\sigma)\\frac{\\Delta L}{L}$. Substituting $\\sigma = 0.50$ gives $\\frac{\\Delta V}{V} = (1 - 2 \\times 0.50)(2 \\times 10^{-3}) = 0$, so the percentage change in volume is zero."
+    },
+    {
+      "id": "sm-ex1-q40",
+      "subject": "Physics",
+      "topic": "Young’s Modulus",
+      "question": "There is no change in the volume of a wire due to change in its length on stretching. The Poisson's ratio of the material of the wire is",
+      "options": [
+        "+0.50",
+        "-0.50",
+        "0.35",
+        "-0.25"
+      ],
+      "answer": "A",
+      "explanation": "Volume of a cylindrical wire is $V = \\pi r^2 L$, so $\\frac{\\Delta V}{V} = \\frac{\\Delta L}{L} + 2\\frac{\\Delta r}{r} = (1 - 2\\sigma)\\frac{\\Delta L}{L}$. For $\\Delta V = 0$ with $\\Delta L \\neq 0$, we must have $1 - 2\\sigma = 0 \\implies \\sigma = +0.50$."
+    },
+    {
+      "id": "sm-ex1-q41",
+      "subject": "Physics",
+      "topic": "Work Done in Stretching a Wire",
+      "question": "A metallic rod of length $l$ and cross-sectional area $A$ is made of a material of Young's modulus $Y$. If the rod is elongated by an amount $y$, then the work done is proportional to",
+      "options": [
+        "$y$",
+        "$\\frac{1}{y}$",
+        "$y^2$",
+        "$\\frac{1}{y^2}$"
+      ],
+      "answer": "C",
+      "explanation": "Work done in stretching the rod by $y$ is $W = \\frac{1}{2}ky^2 = \\frac{YA}{2l}y^2$. For a given rod ($Y$, $A$, $l$ constant), $W \\propto y^2$."
+    },
+    {
+      "id": "sm-ex1-q42",
+      "subject": "Physics",
+      "topic": "Work Done in Stretching a Wire",
+      "question": "Two wires of same diameter of the same material having the length $l$ and $2l$. If the force $F$ is applied on each, the ratio of the work done in the two wires will be",
+      "options": [
+        "1 : 2",
+        "1 : 4",
+        "2 : 1",
+        "1 : 1"
+      ],
+      "answer": "A",
+      "explanation": "Work done under a given force $F$ is $W = \\frac{1}{2}F\\Delta l = \\frac{F^2 L}{2AY}$. For the same $F$, $A$, and $Y$, $W \\propto L$. Hence $\\frac{W_1}{W_2} = \\frac{l}{2l} = 1 : 2$."
+    },
+    {
+      "id": "sm-ex1-q43",
+      "subject": "Physics",
+      "topic": "Work Done in Stretching a Wire",
+      "question": "Wire A and B are made from the same material. A has twice the diameter and thrice the length of B. If the elastic limits are not reached, when each is stretched by the same tension, the ratio of energy stored in A to that in B is",
+      "options": [
+        "2 : 3",
+        "3 : 4",
+        "3 : 2",
+        "6 : 1"
+      ],
+      "answer": "B",
+      "explanation": "Elastic energy stored under tension $F$ is $U = \\frac{F^2 L}{2AY} = \\frac{2F^2 L}{\\pi D^2 Y} \\propto \\frac{L}{D^2}$. Given $L_A = 3L_B$ and $D_A = 2D_B$, $\\frac{U_A}{U_B} = \\frac{L_A}{L_B}\\left(\\frac{D_B}{D_A}\\right)^2 = 3 \\times \\left(\\frac{1}{2}\\right)^2 = \\frac{3}{4}$."
+    },
+    {
+      "id": "sm-ex1-q44",
+      "subject": "Physics",
+      "topic": "Work Done in Stretching a Wire",
+      "question": "A brass rod of cross-sectional area $1\\ \\text{cm}^2$ and length 0.2 m is compressed lengthwise by a weight of 5 kg. If Young's modulus of elasticity of brass is $1 \\times 10^{11}\\ \\text{N/m}^2$ and $g = 10\\ \\text{m/sec}^2$, then increase in the energy of the rod will be",
+      "options": [
+        "$10^{-5}\\ \\text{J}$",
+        "$2.5 \\times 10^{-5}\\ \\text{J}$",
+        "$5 \\times 10^{-5}\\ \\text{J}$",
+        "$2.5 \\times 10^{-4}\\ \\text{J}$"
+      ],
+      "answer": "B",
+      "explanation": "Force $F = mg = 5 \\times 10 = 50\\ \\text{N}$, area $A = 1\\ \\text{cm}^2 = 10^{-4}\\ \\text{m}^2$, $L = 0.2\\ \\text{m}$, $Y = 10^{11}\\ \\text{N/m}^2$. Elastic potential energy $U = \\frac{F^2 L}{2AY} = \\frac{50^2 \\times 0.2}{2 \\times 10^{-4} \\times 10^{11}} = \\frac{500}{2 \\times 10^7} = 2.5 \\times 10^{-5}\\ \\text{J}$."
+    },
+    {
+      "id": "sm-ex1-q45",
+      "subject": "Physics",
+      "topic": "Work Done in Stretching a Wire",
+      "question": "The length of a wire is 1.0 m and the area of cross-section is $1.0 \\times 10^{-2}\\ \\text{cm}^2$. If the work done for increase in length by 0.2 cm is 0.4 joule, then Young's modulus of the material of the wire is",
+      "options": [
+        "$2.0 \\times 10^{10}\\ \\text{N/m}^2$",
+        "$4.0 \\times 10^{10}\\ \\text{N/m}^2$",
+        "$2.0 \\times 10^{11}\\ \\text{N/m}^2$",
+        "$4.0 \\times 10^{11}\\ \\text{N/m}^2$"
+      ],
+      "answer": "C",
+      "explanation": "Given $L = 1.0\\ \\text{m}$, $A = 1.0 \\times 10^{-2}\\ \\text{cm}^2 = 10^{-6}\\ \\text{m}^2$, $\\Delta l = 0.2\\ \\text{cm} = 2 \\times 10^{-3}\\ \\text{m}$, and $W = 0.4\\ \\text{J}$. From $W = \\frac{YA(\\Delta l)^2}{2L}$, we get $Y = \\frac{2WL}{A(\\Delta l)^2} = \\frac{2 \\times 0.4 \\times 1.0}{10^{-6} \\times (2 \\times 10^{-3})^2} = \\frac{0.8}{4 \\times 10^{-12}} = 2.0 \\times 10^{11}\\ \\text{N/m}^2$."
+    },
+    {
+      "id": "sm-ex1-q46",
+      "subject": "Physics",
+      "topic": "Work Done in Stretching a Wire",
+      "question": "A wire of length $L$ and cross-sectional area $A$ is made of material of Young's modulus $Y$. It is stretched by amount $x$. The work done (or energy stored) is",
+      "options": [
+        "$\\frac{YxA}{2L}$",
+        "$\\frac{Yx^2 A}{L}$",
+        "$\\frac{Yx^2 A}{2L}$",
+        "$\\frac{2Yx^2 A}{L}$"
+      ],
+      "answer": "C",
+      "explanation": "Restoring force at extension $y$ is $F(y) = \\frac{YA}{L}y$. Work done in stretching from $0$ to $x$ is $W = \\int_0^x \\frac{YA}{L}y\\,dy = \\frac{Yx^2 A}{2L}$."
+    },
+    {
+      "id": "sm-ex1-q47",
+      "subject": "Physics",
+      "topic": "Work Done in Stretching a Wire",
+      "question": "The load versus elongation graph for four wires of the same material and same length is shown in the figure. The thinnest wire is represented by the line.",
+      "options": [
+        "OA",
+        "OB",
+        "OC",
+        "OD"
+      ],
+      "answer": "A",
+      "explanation": "Since $F = \\left(\\frac{YA}{L}\\right)\\Delta l$, the slope of the Load ($F$) vs. Elongation ($\\Delta l$) graph is $\\frac{YA}{L}$. For wires of the same material ($Y$) and length ($L$), slope $\\propto A$ (cross-sectional area). Line OA has the smallest slope, so it represents the thinnest wire.",
+      "image": "./images/solid-mechanics/01_Exercise_1/Q47/q47_img_1.png",
+      "imageAlt": "Load versus elongation graph for four wires OA, OB, OC, and OD"
+    },
+    {
+      "id": "sm-ex1-q48",
+      "subject": "Physics",
+      "topic": "Work Done in Stretching a Wire",
+      "question": "Select the correct alternative(s)",
+      "options": [
+        "Elastic forces are always nonconservative",
+        "Elastic forces are always conservative",
+        "Elastic forces are conservative and nonconservative both",
+        "Elastic forces are not conservative"
+      ],
+      "answer": "C",
+      "explanation": "Ideal elastic forces within the elastic limit (without hysteresis) are conservative because all work done is stored as recoverable elastic potential energy. However, in real materials exhibiting elastic hysteresis or internal damping during loading-unloading cycles, part of the work is dissipated as heat, making the elastic force non-conservative. Hence, elastic forces can be both conservative and non-conservative."
+    },
+    {
+      "id": "sm-ex1-q49",
+      "subject": "Physics",
+      "topic": "Work Done in Stretching a Wire",
+      "question": "When a metal wire elongates by hanging a load $Mg$ on it, the gravitational potential energy of mass $M$ decreases by $Mgl$. This energy appears",
+      "options": [
+        "as elastic potential energy completely",
+        "as thermal energy completely",
+        "half as elastic potential energy and half as thermal energy",
+        "as kinetic energy of the load completely"
+      ],
+      "answer": "C",
+      "explanation": "When the load $Mg$ stretches the wire by $l$ and comes to rest, the decrease in gravitational potential energy is $\\Delta U_g = Mgl$, whereas the elastic potential energy stored in the wire is $U_e = \\frac{1}{2}Fl = \\frac{1}{2}Mgl$. The remaining $\\frac{1}{2}Mgl$ is dissipated as thermal energy (heat) in the wire."
+    },
+    {
+      "id": "sm-ex1-q50",
+      "subject": "Physics",
+      "topic": "Bulk Modulus",
+      "question": "The isothermal bulk modulus of a gas is equal to",
+      "options": [
+        "Density",
+        "Volume",
+        "Pressure",
+        "Specific heat"
+      ],
+      "answer": "C",
+      "explanation": "For an isothermal process of an ideal gas, $PV = \\text{constant}$. Differentiating gives $P\\,dV + V\\,dP = 0 \\implies -V\\frac{dP}{dV} = P$. Since bulk modulus $B = -V\\frac{dP}{dV}$, the isothermal bulk modulus equals the pressure $P$."
+    },
+    {
+      "id": "sm-ex1-q51",
+      "subject": "Physics",
+      "topic": "Bulk Modulus",
+      "question": "To what depth below the surface of sea should a rubber ball be taken as to decrease its volume by 0.1%? (Take : density of sea water $= 1000\\ \\text{kg m}^{-3}$, Bulk modulus of rubber $= 9 \\times 10^8\\ \\text{N m}^{-2}$; acceleration due to gravity $= 10\\ \\text{m s}^{-2}$)",
+      "options": [
+        "9 m",
+        "18 m",
+        "180 m",
+        "90 m"
+      ],
+      "answer": "D",
+      "explanation": "Given $\\frac{\\Delta V}{V} = 0.1\\% = 10^{-3}$, $B = 9 \\times 10^8\\ \\text{N m}^{-2}$, $\\rho = 1000\\ \\text{kg m}^{-3}$, $g = 10\\ \\text{m s}^{-2}$. Excess hydrostatic pressure $\\Delta P = \\rho gh = B\\frac{\\Delta V}{V}$, so $h = \\frac{B(\\Delta V/V)}{\\rho g} = \\frac{9 \\times 10^8 \\times 10^{-3}}{1000 \\times 10} = 90\\ \\text{m}$."
+    },
+    {
+      "id": "sm-ex1-q52",
+      "subject": "Physics",
+      "topic": "Bulk Modulus",
+      "question": "The compressibility of water is $4 \\times 10^{-5}$ per unit atmospheric pressure. The decrease in volume of 100 cubic centimeter of water under a pressure 100 atmosphere will be",
+      "options": [
+        "0.4 cc",
+        "$4 \\times 10^{-5}\\ \\text{cc}$",
+        "0.025 cc",
+        "0.004 cc"
+      ],
+      "answer": "A",
+      "explanation": "Compressibility $K = \\frac{1}{B} = \\frac{\\Delta V}{V \\Delta P}$. Therefore, $\\Delta V = K V \\Delta P = (4 \\times 10^{-5}\\ \\text{atm}^{-1}) \\times 100\\ \\text{cc} \\times 100\\ \\text{atm} = 0.4\\ \\text{cc}$."
+    },
+    {
+      "id": "sm-ex1-q53",
+      "subject": "Physics",
+      "topic": "Bulk Modulus",
+      "question": "If rubber ball is taken at the depth of 2 m in a pool, its volume decreases by 0.1%. If the density of the water is $1 \\times 10^3\\ \\text{kg/m}^3$ and $g = 10\\ \\text{m/s}^2$, then the volume elasticity in $\\text{N/m}^2$ will be",
+      "options": [
+        "$10^8$",
+        "$2 \\times 10^8$",
+        "$10^9$",
+        "$2 \\times 10^7$"
+      ],
+      "answer": "D",
+      "explanation": "Hydrostatic pressure increase $\\Delta P = \\rho gh = 10^3 \\times 10 \\times 2 = 2 \\times 10^4\\ \\text{N/m}^2$, and fractional decrease $\\frac{\\Delta V}{V} = 0.1\\% = 10^{-3}$. Volume elasticity (bulk modulus) $B = \\frac{\\Delta P}{\\Delta V/V} = \\frac{2 \\times 10^4}{10^{-3}} = 2 \\times 10^7\\ \\text{N/m}^2$."
+    },
+    {
+      "id": "sm-ex1-q54",
+      "subject": "Physics",
+      "topic": "Bulk Modulus",
+      "question": "When a pressure of 100 atmosphere is applied on a spherical ball, then its volume reduces by 0.01%. The bulk modulus of the material of the rubber in $\\text{dyne/cm}^2$ is",
+      "options": [
+        "$10 \\times 10^{12}$",
+        "$100 \\times 10^{12}$",
+        "$1 \\times 10^{12}$",
+        "$20 \\times 10^{12}$"
+      ],
+      "answer": "C",
+      "explanation": "Taking $1\\ \\text{atm} \\approx 10^5\\ \\text{N/m}^2 = 10^6\\ \\text{dyne/cm}^2$, pressure $\\Delta P = 100\\ \\text{atm} = 10^8\\ \\text{dyne/cm}^2$. Volumetric strain $\\frac{\\Delta V}{V} = 0.01\\% = 10^{-4}$. Bulk modulus $B = \\frac{\\Delta P}{\\Delta V/V} = \\frac{10^8}{10^{-4}} = 1 \\times 10^{12}\\ \\text{dyne/cm}^2$."
+    },
+    {
+      "id": "sm-ex1-q55",
+      "subject": "Physics",
+      "topic": "Bulk Modulus",
+      "question": "The average depth of Indian ocean is about 3000 m. The fractional compression, $\\frac{\\Delta V}{V}$ of water at the bottom of the ocean (given that the bulk modulus of the water $= 2.2 \\times 10^9\\ \\text{N m}^{-2}$ and $g = 10\\ \\text{m s}^{-2}$) is",
+      "options": [
+        "0.82%",
+        "0.91%",
+        "1.36%",
+        "1.24%"
+      ],
+      "answer": "C",
+      "explanation": "Pressure at depth $h = 3000\\ \\text{m}$ is $\\Delta P = \\rho gh = 1000 \\times 10 \\times 3000 = 3 \\times 10^7\\ \\text{N m}^{-2}$. Fractional compression $\\frac{\\Delta V}{V} = \\frac{\\Delta P}{B} = \\frac{3 \\times 10^7}{2.2 \\times 10^9} \\approx 0.01364 = 1.36\\%$."
+    },
+    {
+      "id": "sm-ex1-q56",
+      "subject": "Physics",
+      "topic": "Bulk Modulus",
+      "question": "The density of a metal at normal pressure is $\\rho$. Its density when it is subjected to an excess pressure $p$ is $\\rho'$. If $B$ is the bulk modulus of the metal, the ratio $\\frac{\\rho'}{\\rho}$ is",
+      "options": [
+        "$\\frac{1}{1 - \\frac{p}{B}}$",
+        "$1 + \\frac{B}{p}$",
+        "$\\frac{1}{1 - \\frac{B}{p}}$",
+        "$1 + \\frac{p}{B}$"
+      ],
+      "answer": "A",
+      "explanation": "From $B = -\\frac{p}{\\Delta V / V}$, the new volume is $V' = V + \\Delta V = V\\left(1 - \\frac{p}{B}\\right)$. Since mass is conserved ($\\rho' V' = \\rho V$), $\\frac{\\rho'}{\\rho} = \\frac{V}{V'} = \\frac{1}{1 - \\frac{p}{B}}$."
+    },
+    {
+      "id": "sm-ex1-q57",
+      "subject": "Physics",
+      "topic": "Bulk Modulus",
+      "question": "For a constant hydraulic stress on an object the fractional change in the object's volume ($\\Delta V/V$) and its bulk modulus ($B$) are related as",
+      "options": [
+        "$\\frac{\\Delta V}{V} \\propto B$",
+        "$\\frac{\\Delta V}{V} \\propto \\frac{1}{B}$",
+        "$\\frac{\\Delta V}{V} \\propto B^2$",
+        "$\\frac{\\Delta V}{V} \\propto \\frac{1}{B^2}$"
+      ],
+      "answer": "B",
+      "explanation": "By definition, bulk modulus $B = \\frac{\\Delta P}{\\Delta V / V} \\implies \\frac{\\Delta V}{V} = \\frac{\\Delta P}{B}$. For constant hydraulic stress $\\Delta P$, $\\frac{\\Delta V}{V} \\propto \\frac{1}{B}$."
+    },
+    {
+      "id": "sm-ex1-q58",
+      "subject": "Physics",
+      "topic": "Bulk Modulus",
+      "question": "A solid sphere of radius $R$ made of material of bulk modulus $B$ is surrounded by a liquid in a cylindrical container. A massless piston of area $A$ floats on the surface of the liquid. Find the fractional decrease in the radius of the sphere $\\left(\\frac{\\Delta R}{R}\\right)$ when a mass $M$ is placed on the piston to compress the liquid",
+      "options": [
+        "$\\frac{Mg}{AB}$",
+        "$\\frac{Mg}{4AB}$",
+        "$\\frac{Mg}{3AB}$",
+        "$\\frac{Mg}{2AB}$"
+      ],
+      "answer": "C",
+      "explanation": "Excess pressure transmitted equally through the liquid (Pascal's law) is $\\Delta P = \\frac{Mg}{A}$, so fractional volume decrease is $\\frac{\\Delta V}{V} = \\frac{\\Delta P}{B} = \\frac{Mg}{AB}$. Since $V = \\frac{4}{3}\\pi R^3$, $\\frac{\\Delta V}{V} = 3\\frac{\\Delta R}{R}$, which yields $\\frac{\\Delta R}{R} = \\frac{Mg}{3AB}$."
+    },
+    {
+      "id": "sm-ex1-q59",
+      "subject": "Physics",
+      "topic": "Rigidity Modulus",
+      "question": "The lower surface of a cube is fixed. On its upper surface, force is applied at an angle of $30^\\circ$ from its surface. The change will be in its",
+      "options": [
+        "shape",
+        "size",
+        "volume",
+        "both shape & size"
+      ],
+      "answer": "D",
+      "explanation": "A force applied at $30^\\circ$ to the upper surface has both a tangential component ($F\\cos 30^\\circ$, causing shear strain and changing the shape) and a normal component ($F\\sin 30^\\circ$, causing longitudinal/volumetric strain and changing the size). Hence, both shape and size change."
+    },
+    {
+      "id": "sm-ex1-q60",
+      "subject": "Physics",
+      "topic": "Rigidity Modulus",
+      "question": "For most of the material, Young's modulus ($Y$) and rigidity modulus ($G$) are related as",
+      "options": [
+        "$G = 3Y$",
+        "$G = \\frac{Y}{3}$",
+        "$G = \\frac{3}{2}Y$",
+        "$G = \\frac{Y}{8}$"
+      ],
+      "answer": "B",
+      "explanation": "Young's modulus and rigidity modulus satisfy $Y = 2G(1 + \\sigma)$. For most common engineering materials, $G \\approx \\frac{Y}{3}$ (as noted in NCERT, where $\\sigma$ is typically around $0.3$–$0.5$, giving $Y \\approx 2.6G$ to $3G$)."
+    },
+    {
+      "id": "sm-ex1-q61",
+      "subject": "Physics",
+      "topic": "Rigidity Modulus",
+      "question": "A steel plate of face area $1\\ \\text{cm}^2$ and thickness 4 cm is fixed rigidly at the lower surface. A tangential force $F = 10\\ \\text{kN}$ is applied on the upper surface as shown in the figure. The lateral displacement $x$ of upper surface w.r.t. the lower surface is (Modulus of rigidity for steel is $8 \\times 10^{11}\\ \\text{N/m}^2$)",
+      "options": [
+        "$5 \\times 10^{-5}\\ \\text{m}$",
+        "$5 \\times 10^{-6}\\ \\text{m}$",
+        "$2.5 \\times 10^{-3}\\ \\text{m}$",
+        "$2.5 \\times 10^{-4}\\ \\text{m}$"
+      ],
+      "answer": "B",
+      "explanation": "Given $A = 1\\ \\text{cm}^2 = 10^{-4}\\ \\text{m}^2$, $L = 4\\ \\text{cm} = 0.04\\ \\text{m}$, $F = 10\\ \\text{kN} = 10^4\\ \\text{N}$, and $\\eta = 8 \\times 10^{11}\\ \\text{N/m}^2$. From $\\eta = \\frac{F/A}{x/L}$, lateral displacement is $x = \\frac{FL}{A\\eta} = \\frac{10^4 \\times 0.04}{10^{-4} \\times 8 \\times 10^{11}} = \\frac{400}{8 \\times 10^7} = 5 \\times 10^{-6}\\ \\text{m}$.",
+      "image": "./images/solid-mechanics/01_Exercise_1/Q61/q61_img_1.png",
+      "imageAlt": "Steel plate of thickness 4 cm fixed at bottom with horizontal shear force F causing shift x"
+    },
+    {
+      "id": "sm-ex1-q62",
+      "subject": "Physics",
+      "topic": "Rigidity Modulus",
+      "question": "The spring balance does not read properly after its long use, because:",
+      "options": [
+        "the elasticity of spring increases",
+        "the elasticity decreases",
+        "its plastic power decreases",
+        "its plastic power increases"
+      ],
+      "answer": "B",
+      "explanation": "Repeated stretching and unloading over long use causes elastic fatigue, reducing the spring's elastic strength (elasticity decreases), so the spring no longer returns accurately to its original zero reading."
+    },
+    {
+      "id": "sm-ex1-q63",
+      "subject": "Physics",
+      "topic": "Rigidity Modulus",
+      "question": "The graph shown below gives the extension ($\\Delta l$) of a wire of length 1 m suspended from the top of a roof at one end with a load $W$ connected to the other end. If the cross-sectional area of the wire is $10^{-6}\\ \\text{m}^2$, calculate the Young's modulus of the material of the wire,",
+      "options": [
+        "$2 \\times 10^{11}\\ \\text{N/m}^2$",
+        "$2 \\times 10^{-11}\\ \\text{N/m}^2$",
+        "$2 \\times 10^{-12}\\ \\text{N/m}^2$",
+        "$2 \\times 10^{-13}\\ \\text{N/m}^2$"
+      ],
+      "answer": "A",
+      "explanation": "From the graph, for a load $W = 20\\ \\text{N}$, extension $\\Delta l = 1 \\times 10^{-4}\\ \\text{m}$ (and the linear slope is $\\frac{\\Delta l}{W} = \\frac{10^{-4}}{20}\\ \\text{m/N}$). With $L = 1\\ \\text{m}$ and $A = 10^{-6}\\ \\text{m}^2$: $Y = \\frac{WL}{A\\Delta l} = \\frac{20 \\times 1}{10^{-6} \\times 10^{-4}} = 2 \\times 10^{11}\\ \\text{N/m}^2$.",
+      "image": "./images/solid-mechanics/01_Exercise_1/Q63/q63_img_1.png",
+      "imageAlt": "Extension delta l versus load W graph for a wire up to 80 N"
+    },
+    {
+      "id": "sm-ex1-q64",
+      "subject": "Physics",
+      "topic": "Rigidity Modulus",
+      "question": "The shear strain is possible in",
+      "options": [
+        "Solids",
+        "Liquids",
+        "Gases",
+        "All of these"
+      ],
+      "answer": "A",
+      "explanation": "Only solids have a definite shape and non-zero modulus of rigidity to resist static shearing stresses; liquids and gases flow continuously under any shear stress and cannot sustain static shear strain."
+    },
+    {
+      "id": "sm-ex1-q65",
+      "subject": "Physics",
+      "topic": "Rigidity Modulus",
+      "question": "The figure shows the stress-strain graph of two materials $A$ and $B$. Which of the following is incorrect ?",
+      "options": [
+        "material $A$ has higher Young's modulus.",
+        "material $A$ more ductile.",
+        "material $B$ is less brittle.",
+        "material $A$ can withstand greater stress"
+      ],
+      "answer": "C",
+      "explanation": "From the graph: (1) $A$ has a steeper initial linear slope, so $A$ has a higher Young's modulus (true); (2) $A$ has a wider plastic region between ultimate strength and fracture, so $A$ is more ductile (true); (4) $A$ reaches a higher peak stress, so it can withstand greater stress (true). Because $B$ fractures sooner with a smaller plastic region than $A$, material $B$ is MORE brittle—making statement (3) 'material B is less brittle' incorrect.",
+      "image": "./images/solid-mechanics/01_Exercise_1/Q65/q65_img_1.png",
+      "imageAlt": "Stress versus strain curves for two materials A and B up to fracture"
+    },
+    {
+      "id": "sm-ex1-q66",
+      "subject": "Physics",
+      "topic": "Experimental Skill",
+      "question": "In a Searle's experiment for determination of Young's Modulus, when a load of 50 kg is added to a 3 meter long wire micrometer screw having pitch 1 mm, needs to be given a quarter turn in order to restore the horizontal position of spirit level. Young's modulus of the wire if its cross sectional area is $10^{-5}\\ \\text{m}^2$ is",
+      "options": [
+        "$5.88 \\times 10^{11}\\ \\text{N/m}^2$",
+        "$1.5 \\times 10^{11}\\ \\text{N/m}^2$",
+        "$3 \\times 10^{11}\\ \\text{N/m}^2$",
+        "None"
+      ],
+      "answer": "A",
+      "explanation": "A quarter turn of a micrometer screw of pitch $1\\ \\text{mm}$ corresponds to elongation $\\Delta l = \\frac{1}{4} \\times 1\\ \\text{mm} = 0.25\\ \\text{mm} = 2.5 \\times 10^{-4}\\ \\text{m}$. With $F = mg = 50 \\times 9.8 = 490\\ \\text{N}$, $L = 3\\ \\text{m}$, and $A = 10^{-5}\\ \\text{m}^2$: $Y = \\frac{FL}{A\\Delta l} = \\frac{490 \\times 3}{10^{-5} \\times 2.5 \\times 10^{-4}} = 5.88 \\times 10^{11}\\ \\text{N/m}^2$."
+    },
+    {
+      "id": "sm-ex1-q67",
+      "subject": "Physics",
+      "topic": "Experimental Skill",
+      "question": "In Searle's apparatus, when experimental wire is loaded and unloaded, the air bubble in spirit level gets shifted.",
+      "options": [
+        "towards reference wire while loading & towards experimental wire while unloading",
+        "towards experimental wire while loading & towards reference wire while unloading",
+        "towards experimental wire, both the times, during loading & unloading",
+        "towards reference wire both the times, during loading & unloading"
+      ],
+      "answer": "A",
+      "explanation": "An air bubble in a spirit level always moves towards the higher end. When the experimental wire is loaded, it stretches downward, making the reference-wire end higher—so the bubble shifts towards the reference wire. When unloaded, the experimental wire contracts upward, making the experimental-wire end higher—so the bubble shifts towards the experimental wire."
+    },
+    {
+      "id": "sm-ex1-q68",
+      "subject": "Physics",
+      "topic": "Experimental Skill",
+      "question": "The maximum load a test wire in Searle's experiment can withstand without breaking, when its length is reduced to half of its original length, will",
+      "options": [
+        "be double.",
+        "be half.",
+        "be four times.",
+        "remain same."
+      ],
+      "answer": "D",
+      "explanation": "Breaking load $F_{\\max} = \\text{Breaking stress} \\times A$. Breaking stress is an intrinsic property of the material and does not depend on wire length. Since cross-sectional area $A$ is unchanged, the maximum load remains the same."
+    },
+    {
+      "id": "sm-ex1-q69",
+      "subject": "Physics",
+      "topic": "Experimental Skill",
+      "question": "In order to determine the Young's Modulus of a wire of radius 0.2 cm (measured using a scale of least count $= 0.001\\ \text{cm}$) and length 1 m (measured using a scale of least count $= 1\\ \text{mm}$), a weight of mass 1 kg (measured using a scale of least count $= 1\\ \text{g}$) was hanged to get the elongation of 0.5 cm (measured using a scale of least count $0.001\\ \text{cm}$). What will be the fractional error in the value of Young's Modulus determined by this experiment ?",
+      "options": [
+        "0.14%",
+        "0.9%",
+        "9%",
+        "1.4%"
+      ],
+      "answer": "D",
+      "explanation": "From $Y = \\frac{mgL}{\\pi r^2 \\Delta l}$, the maximum fractional error is $\\frac{\\Delta Y}{Y} = \\frac{\\Delta m}{m} + \\frac{\\Delta L}{L} + 2\\frac{\\Delta r}{r} + \\frac{\\Delta(\\Delta l)}{\\Delta l}$. Substituting values: $\\frac{1\\ \\text{g}}{1000\\ \\text{g}} + \\frac{1\\ \\text{mm}}{1000\\ \\text{mm}} + 2\\left(\\frac{0.001}{0.2}\\right) + \\frac{0.001}{0.5} = 0.001 + 0.001 + 0.010 + 0.002 = 0.014 = 1.4\\%$."
+    }
+  ]
+}
